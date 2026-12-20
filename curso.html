@@ -1,0 +1,2477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neurobot — Entorno de Programación</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <script src="https://unpkg.com/blockly/blockly.min.js"></script>
+  <script src="https://unpkg.com/blockly/javascript_compressed.js"></script>
+  <script src="https://unpkg.com/blockly/msg/es.js"></script>
+
+  <script src="temario_1.js"></script>
+  <script src="temario_2.js"></script>
+  <script src="temario_3.js"></script>
+  <script src="temario_4.js"></script>
+  <script src="temario_5.js"></script>
+  <script src="temario_6.js"></script>
+  <script src="temario_7.js"></script>
+  <script src="temario_8.js"></script>
+  <script src="temario_9.js"></script>
+  <script src="temario_10.js"></script>
+</head>
+
+<body>
+
+  <!-- =========================================================
+       SECCIÓN 1: INFORMACIÓN
+       ========================================================= -->
+
+  <header class="section-info">
+    <div class="info-top-row">
+
+      <div class="brand">
+        <h1>🤖 Neurobot</h1>
+        <span class="badge" id="levelBadge">Cargando tema...</span>
+      </div>
+
+      <div class="selectors-group">
+
+        <button
+          type="button"
+          class="nav-back-btn"
+          onclick="volverASeleccionTemas()"
+          title="Volver a la selección de temas"
+          aria-label="Volver a la selección de temas"
+          style="
+            padding: 9px 14px;
+            border: 1px solid #475569;
+            border-radius: 9px;
+            background: #1e293b;
+            color: #f8fafc;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+          "
+        >
+          ← Temas
+        </button>
+
+        <label>
+          Tema:
+          <select
+            class="nav-select"
+            id="topicSelect"
+            onchange="cambiarTema(Number(this.value))"
+          ></select>
+        </label>
+
+        <div class="level-pills" id="levelPills"></div>
+
+      </div>
+    </div>
+
+    <div class="info-bottom-row">
+      <div class="lesson-text">
+        <strong id="levelTitle">Título del nivel</strong>
+        <p id="levelDesc">Descripción de la lección...</p>
+        <span class="goal" id="levelGoal">🎯 Reto: ...</span>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- =========================================================
+       SECCIONES 2 Y 3
+       ========================================================= -->
+
+  <main class="workspace-grid">
+
+    <!-- SECCIÓN 2: ÁREA DE PROGRAMACIÓN -->
+
+    <section class="section-code">
+
+      <div class="section-header">
+
+        <span>Área de Programación</span>
+
+        <div style="
+          display:flex;
+          align-items:center;
+          gap:10px;
+          flex-wrap:wrap;
+        ">
+
+          <span class="block-count" id="blockCountLabel">
+            0 bloques en uso
+          </span>
+
+          <button
+            type="button"
+            id="btnDescargarPNG"
+            onclick="descargarProgramaPNG()"
+            title="Descargar el programa construido como imagen PNG"
+            aria-label="Descargar programa como imagen PNG"
+            style="
+              padding:7px 11px;
+              border:1px solid #0ea5e9;
+              border-radius:7px;
+              background:#075985;
+              color:#ffffff;
+              font-size:0.76rem;
+              font-weight:700;
+              cursor:pointer;
+              white-space:nowrap;
+              transition:background 0.15s, opacity 0.15s;
+            "
+          >
+            📷 Descargar PNG
+          </button>
+
+        </div>
+      </div>
+
+      <div class="blockly-shell" id="blocklyShell">
+
+        <nav
+          class="scratch-rail"
+          id="scratchRail"
+          aria-label="Categorías de bloques"
+        ></nav>
+
+        <div id="blocklyDiv"></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SECCIÓN 3: VISTA DEL RESULTADO -->
+
+    <section class="section-result">
+
+      <div class="section-header">
+
+        <div class="stage-controls">
+
+          <button
+            type="button"
+            class="stage-btn play-btn"
+            onclick="ejecutarCodigo()"
+            title="Ejecutar algoritmo"
+            aria-label="Ejecutar algoritmo"
+          >▶</button>
+
+          <button
+            type="button"
+            class="stage-btn trash-btn"
+            onclick="limpiarWorkspace()"
+            title="Limpiar el área de programación"
+            aria-label="Limpiar bloques"
+          >🗑</button>
+
+        </div>
+
+        <span id="progressLabel">0 / 0 completados</span>
+
+      </div>
+
+      <div class="stage-subheader">
+
+        <div class="view-switcher">
+
+          <button
+            class="view-btn active"
+            data-vista="consola"
+            onclick="cambiarTipoVista('consola')"
+          >Consola</button>
+
+          <button
+            class="view-btn"
+            data-vista="pistas"
+            onclick="cambiarTipoVista('pistas')"
+          >Pistas</button>
+
+          <button
+            class="view-btn"
+            data-vista="robot"
+            onclick="cambiarTipoVista('robot')"
+          >Neurobot</button>
+
+          <button
+            class="view-btn"
+            data-vista="codigo"
+            onclick="cambiarTipoVista('codigo')"
+          >Código JS</button>
+
+        </div>
+
+      </div>
+
+      <div id="resultContainer">
+        <span class="empty-msg">
+          Esperando instrucciones para Neurobot...
+        </span>
+      </div>
+
+      <div id="statusMsg" class="status-box">
+        <span>
+          Construye tu programa con bloques y pulsa ▶ para probarlo.
+        </span>
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <script>
+
+    // =========================================================================
+    // 1. DEFINICIÓN DE BLOQUES PERSONALIZADOS DE NEUROBOT
+    // =========================================================================
+
+    Blockly.Blocks['nb_comentario'] = {
+      init: function() {
+
+        this.appendDummyInput()
+          .appendField('📝 nota:')
+          .appendField(
+            new Blockly.FieldTextInput(
+              'Explica tu algoritmo aquí...'
+            ),
+            'TEXTO'
+          );
+
+        this.setPreviousStatement(true, null);
+        this.setNextStatement(true, null);
+        this.setColour('#64748b');
+
+      }
+    };
+
+    javascript.javascriptGenerator.forBlock['nb_comentario'] = (b) =>
+      `// Nota: ${b.getFieldValue('TEXTO')}\n`;
+
+
+    Blockly.Blocks['nb_separador'] = {
+      init: function() {
+
+        this.appendDummyInput()
+          .appendField('── imprimir separador ──');
+
+        this.setPreviousStatement(true, null);
+        this.setNextStatement(true, null);
+        this.setColour('#0ea5e9');
+
+      }
+    };
+
+    javascript.javascriptGenerator.forBlock['nb_separador'] = () =>
+      `enviar('──────────');\n`;
+
+
+    Blockly.Blocks['nb_enviar'] = {
+      init: function() {
+
+        this.appendValueInput('VAL')
+          .setCheck(null)
+          .appendField('enviar a salida');
+
+        this.setPreviousStatement(true, null);
+        this.setNextStatement(true, null);
+        this.setColour('#0ea5e9');
+
+      }
+    };
+
+    javascript.javascriptGenerator.forBlock['nb_enviar'] = (b, g) =>
+      `enviar(${g.valueToCode(b, 'VAL', javascript.Order.ATOMIC) || "''"});\n`;
+
+
+    Blockly.Blocks['nb_guardar_var'] = {
+      init: function() {
+
+        this.appendValueInput('VAL')
+          .setCheck(null)
+          .appendField('guardar en memoria')
+          .appendField(
+            new Blockly.FieldDropdown([
+              ['a', 'a'],
+              ['b', 'b'],
+              ['energia', 'energia'],
+              ['contador', 'contador'],
+              ['suma', 'suma'],
+              ['resultado', 'resultado']
+            ]),
+            'VAR'
+          )
+          .appendField('=');
+
+        this.setPreviousStatement(true, null);
+        this.setNextStatement(true, null);
+        this.setColour('#ec4899');
+
+      }
+    };
+
+    javascript.javascriptGenerator.forBlock['nb_guardar_var'] = (b, g) =>
+      `memoria['${b.getFieldValue('VAR')}'] = ${
+        g.valueToCode(b, 'VAL', javascript.Order.ATOMIC) || '0'
+      };\n`;
+
+
+    Blockly.Blocks['nb_sumar_var'] = {
+      init: function() {
+
+        this.appendValueInput('VAL')
+          .setCheck('Number')
+          .appendField('sumar a memoria')
+          .appendField(
+            new Blockly.FieldDropdown([
+              ['a', 'a'],
+              ['b', 'b'],
+              ['energia', 'energia'],
+              ['contador', 'contador'],
+              ['suma', 'suma'],
+              ['resultado', 'resultado']
+            ]),
+            'VAR'
+          )
+          .appendField('+=');
+
+        this.setPreviousStatement(true, null);
+        this.setNextStatement(true, null);
+        this.setColour('#ec4899');
+
+      }
+    };
+
+    javascript.javascriptGenerator.forBlock['nb_sumar_var'] = (b, g) => {
+
+      const v = b.getFieldValue('VAR');
+
+      return `memoria['${v}'] = Number(memoria['${v}'] ?? 0) + Number(${
+        g.valueToCode(b, 'VAL', javascript.Order.ATOMIC) || '0'
+      });\n`;
+
+    };
+
+
+    Blockly.Blocks['nb_leer_var'] = {
+      init: function() {
+
+        this.appendDummyInput()
+          .appendField('leer memoria')
+          .appendField(
+            new Blockly.FieldDropdown([
+              ['a', 'a'],
+              ['b', 'b'],
+              ['energia', 'energia'],
+              ['contador', 'contador'],
+              ['suma', 'suma'],
+              ['resultado', 'resultado']
+            ]),
+            'VAR'
+          );
+
+        this.setOutput(true, null);
+        this.setColour('#ec4899');
+
+      }
+    };
+
+    javascript.javascriptGenerator.forBlock['nb_leer_var'] = (b) =>
+      [
+        `(memoria['${b.getFieldValue('VAR')}'] ?? 0)`,
+        javascript.Order.ATOMIC
+      ];
+
+
+    Blockly.Blocks['nb_sensor'] = {
+      init: function() {
+
+        this.appendDummyInput()
+          .appendField('sensor')
+          .appendField(
+            new Blockly.FieldDropdown([
+              ['batería (%)', 'bateria'],
+              ['temperatura (°C)', 'temperatura'],
+              ['distancia (cm)', 'distancia']
+            ]),
+            'TIPO'
+          );
+
+        this.setOutput(true, 'Number');
+        this.setColour('#f97316');
+
+      }
+    };
+
+    javascript.javascriptGenerator.forBlock['nb_sensor'] = (b) =>
+      [
+        `sensores['${b.getFieldValue('TIPO')}']`,
+        javascript.Order.ATOMIC
+      ];
+
+
+    Blockly.Blocks['nb_accion'] = {
+      init: function() {
+
+        this.appendDummyInput()
+          .appendField('acción Neurobot:')
+          .appendField(
+            new Blockly.FieldDropdown([
+              ['ALERTA', 'ALERTA'],
+              ['NORMAL', 'NORMAL'],
+              ['AHORRO', 'AHORRO'],
+              ['PULSO', 'PULSO'],
+              ['AVANZAR', 'AVANZAR'],
+              ['GIRAR', 'GIRAR']
+            ]),
+            'ACT'
+          );
+
+        this.setPreviousStatement(true, null);
+        this.setNextStatement(true, null);
+        this.setColour('#0ea5e9');
+
+      }
+    };
+
+    javascript.javascriptGenerator.forBlock['nb_accion'] = (b) =>
+      `enviar('${b.getFieldValue('ACT')}');\n`;
+
+
+    // =========================================================================
+    // 2. CATEGORÍAS ESTILO SCRATCH
+    // =========================================================================
+
+    const CATEGORIAS_SCRATCH = [
+
+      {
+        id: 'salida',
+        nombre: 'Salida',
+        color: '#0ea5e9',
+        xml: `
+          <label text="── 🚀 SALIDA Y ACCIONES ──" web-class="nb-flyout-label"></label>
+          <block type="nb_enviar"></block>
+          <block type="nb_accion"></block>
+          <block type="nb_separador"></block>
+        `
+      },
+
+      {
+        id: 'texto',
+        nombre: 'Texto',
+        color: '#8DB08D',
+        xml: `
+          <label text="── 💬 TEXTO Y CADENAS ──" web-class="nb-flyout-label"></label>
+          <block type="text"><field name="TEXT">Hola Neurobot</field></block>
+          <block type="text_join"></block>
+          <block type="text_length"></block>
+          <block type="text_changeCase"></block>
+          <block type="text_isEmpty"></block>
+          <block type="text_trim"></block>
+        `
+      },
+
+      {
+        id: 'mate',
+        nombre: 'Cálculos',
+        color: '#6366f1',
+        xml: `
+          <label text="── 🔢 MATEMÁTICAS ──" web-class="nb-flyout-label"></label>
+          <block type="math_number"><field name="NUM">10</field></block>
+          <block type="math_arithmetic"></block>
+          <block type="math_single"></block>
+          <block type="math_round"></block>
+          <block type="math_modulo"></block>
+          <block type="math_constrain"></block>
+          <block type="math_random_int">
+            <value name="FROM">
+              <shadow type="math_number">
+                <field name="NUM">1</field>
+              </shadow>
+            </value>
+            <value name="TO">
+              <shadow type="math_number">
+                <field name="NUM">10</field>
+              </shadow>
+            </value>
+          </block>
+        `
+      },
+
+      {
+        id: 'memoria',
+        nombre: 'Memoria',
+        color: '#ec4899',
+        xml: `
+          <label text="── 💾 VARIABLES Y MEMORIA ──" web-class="nb-flyout-label"></label>
+          <block type="nb_guardar_var"></block>
+          <block type="nb_sumar_var"></block>
+          <block type="nb_leer_var"></block>
+        `
+      },
+
+      {
+        id: 'logica',
+        nombre: 'Lógica',
+        color: '#8D9EB0',
+        xml: `
+          <label text="── 🔀 CONDICIONALES Y LÓGICA ──" web-class="nb-flyout-label"></label>
+          <block type="controls_if"></block>
+          <block type="controls_if">
+            <mutation else="1"></mutation>
+          </block>
+          <block type="logic_compare"></block>
+          <block type="logic_operation"></block>
+          <block type="logic_negate"></block>
+          <block type="logic_boolean"></block>
+          <block type="logic_ternary"></block>
+          <block type="nb_sensor"></block>
+        `
+      },
+
+      {
+        id: 'bucles',
+        nombre: 'Bucles',
+        color: '#22c55e',
+        xml: `
+          <label text="── 🔁 BUCLES E ITERACIÓN ──" web-class="nb-flyout-label"></label>
+          <block type="controls_repeat_ext">
+            <value name="TIMES">
+              <shadow type="math_number">
+                <field name="NUM">5</field>
+              </shadow>
+            </value>
+          </block>
+          <block type="controls_whileUntil"></block>
+          <block type="controls_for">
+            <value name="FROM">
+              <shadow type="math_number">
+                <field name="NUM">1</field>
+              </shadow>
+            </value>
+            <value name="TO">
+              <shadow type="math_number">
+                <field name="NUM">5</field>
+              </shadow>
+            </value>
+            <value name="BY">
+              <shadow type="math_number">
+                <field name="NUM">1</field>
+              </shadow>
+            </value>
+          </block>
+          <block type="controls_flow_statements"></block>
+        `
+      },
+
+      {
+        id: 'listas',
+        nombre: 'Listas',
+        color: '#a855f7',
+        xml: `
+          <label text="── 📚 LISTAS Y ARREGLOS ──" web-class="nb-flyout-label"></label>
+          <block type="lists_create_with"></block>
+          <block type="lists_length"></block>
+          <block type="lists_isEmpty"></block>
+          <block type="lists_getIndex"></block>
+          <block type="lists_setIndex"></block>
+          <block type="lists_indexOf"></block>
+          <block type="lists_sort"></block>
+        `
+      },
+
+      {
+        id: 'notas',
+        nombre: 'Notas',
+        color: '#64748b',
+        xml: `
+          <label text="── 📝 NOTAS Y COMENTARIOS ──" web-class="nb-flyout-label"></label>
+          <block type="nb_comentario"></block>
+        `
+      }
+
+    ];
+
+
+    // =========================================================================
+    // 3. CARGA AUTOMÁTICA DE LOS 10 ARCHIVOS DE TEMARIO
+    // =========================================================================
+
+    const TEMAS_CARGADOS = Array.isArray(window.TEMARIO_COMPLETO)
+      ? window.TEMARIO_COMPLETO
+      : [];
+
+    const TEMAS = TEMAS_CARGADOS
+
+      .filter(tema =>
+        tema &&
+        Array.isArray(tema.niveles) &&
+        tema.niveles.length > 0
+      )
+
+      .map((tema, tIdx) => ({
+
+        id: tema.id ?? (tIdx + 1),
+
+        nombre: tema.nombre || `Tema ${tIdx + 1}`,
+
+        niveles: tema.niveles.map((niv, nIdx) => {
+
+          const numero = niv.numero ?? (nIdx + 1);
+
+          return {
+            key: `T${tIdx + 1}-N${numero}`,
+            numero,
+            badge: `Tema ${tema.id ?? (tIdx + 1)} • Nivel ${numero}/${tema.niveles.length}`,
+            title: niv.title,
+            desc: niv.desc,
+            goal: niv.goal,
+            pista: niv.pista || null,
+            validar: niv.validar
+          };
+
+        })
+
+      }));
+
+
+    const TOTAL_NIVELES = TEMAS.reduce(
+      (acc, tema) => acc + tema.niveles.length,
+      0
+    );
+
+
+    const VARIABLES_MEMORIA = [
+      'a',
+      'b',
+      'energia',
+      'contador',
+      'suma',
+      'resultado'
+    ];
+
+
+    let temaActual = 0;
+    let nivelActual = 0;
+    let tipoVistaActual = 'consola';
+    let ultimasSalidas = null;
+    let ultimaMemoria = null;
+    let ultimoEstado = 'idle';
+
+    const completados = new Set();
+
+
+    // =========================================================================
+    // 3A. CONFIGURACIÓN DE NIVELES DE LA PANTALLA INICIAL
+    // =========================================================================
+
+    const RANGOS_NIVELES = {
+
+      basico: {
+        inicio: 1,
+        fin: 10
+      },
+
+      intermedio: {
+        inicio: 11,
+        fin: 20
+      },
+
+      avanzado: {
+        inicio: 21,
+        fin: 30
+      }
+
+    };
+
+
+    const parametrosURL = new URLSearchParams(
+      window.location.search
+    );
+
+    const temaSolicitado = Number(
+      parametrosURL.get('tema')
+    );
+
+    const nivelSolicitado = parametrosURL.get('nivel');
+
+
+    function obtenerIndiceTemaInicial() {
+
+      if (
+        !Number.isInteger(temaSolicitado) ||
+        temaSolicitado < 1
+      ) {
+        return 0;
+      }
+
+      const indice = TEMAS.findIndex(
+        tema => Number(tema.id) === temaSolicitado
+      );
+
+      if (indice >= 0) return indice;
+
+      if (temaSolicitado <= TEMAS.length) {
+        return temaSolicitado - 1;
+      }
+
+      return 0;
+    }
+
+
+    function obtenerNivelDeTema(numeroTema) {
+
+      for (const [clave, rango] of Object.entries(RANGOS_NIVELES)) {
+
+        if (
+          numeroTema >= rango.inicio &&
+          numeroTema <= rango.fin
+        ) {
+          return clave;
+        }
+
+      }
+
+      return 'basico';
+    }
+
+
+    function obtenerNivelSeleccionado() {
+
+      const numeroTema = Number(
+        TEMAS[temaActual]?.id
+      );
+
+      const nivelCalculado = obtenerNivelDeTema(
+        numeroTema
+      );
+
+      const rango = RANGOS_NIVELES[nivelSolicitado];
+
+      if (
+        rango &&
+        numeroTema >= rango.inicio &&
+        numeroTema <= rango.fin
+      ) {
+        return nivelSolicitado;
+      }
+
+      return nivelCalculado;
+    }
+
+
+    let nivelSeleccionado = 'basico';
+
+
+    // =========================================================================
+    // 4. INICIALIZACIÓN DE BLOCKLY
+    // =========================================================================
+
+    const workspace = Blockly.inject('blocklyDiv', {
+
+      toolbox: `<xml>${CATEGORIAS_SCRATCH[0].xml}</xml>`,
+
+      grid: {
+        spacing: 20,
+        length: 3,
+        colour: 'rgba(51, 65, 85, 0.5)',
+        snap: true
+      },
+
+      trashcan: true,
+
+      move: {
+
+        scrollbars: {
+          horizontal: true,
+          vertical: true
+        },
+
+        drag: true,
+        wheel: false
+
+      },
+
+      zoom: {
+        controls: true,
+        wheel: false
+      }
+
+    });
+
+
+    const flyout = workspace.getFlyout();
+
+    if (flyout) {
+      flyout.autoClose = false;
+      flyout.hide();
+    }
+
+
+    // =========================================================================
+    // 4A. AJUSTE DEL LIENZO
+    // =========================================================================
+
+    let resizeTimer = null;
+
+
+    function ajustarBlockly() {
+
+      clearTimeout(resizeTimer);
+
+      resizeTimer = setTimeout(() => {
+        Blockly.svgResize(workspace);
+      }, 100);
+
+    }
+
+
+    window.addEventListener('resize', ajustarBlockly);
+    window.addEventListener('orientationchange', ajustarBlockly);
+
+
+    // =========================================================================
+    // 4B. CATEGORÍAS: APERTURA Y CIERRE MEDIANTE CLIC
+    // =========================================================================
+
+    let categoriaActiva = -1;
+
+
+    function abrirCategoria(index) {
+
+      const cat = CATEGORIAS_SCRATCH[index];
+
+      if (!cat) return;
+
+      if (categoriaActiva === index) {
+
+        workspace.getFlyout()?.hide();
+
+        categoriaActiva = -1;
+
+        document.querySelectorAll('.scratch-cat-btn').forEach(btn => {
+          btn.classList.remove('active');
+        });
+
+        return;
+      }
+
+
+      workspace.updateToolbox(
+        `<xml>${cat.xml}</xml>`
+      );
+
+      const currentFlyout = workspace.getFlyout();
+
+      if (currentFlyout) {
+        currentFlyout.autoClose = false;
+        currentFlyout.setVisible(true);
+      }
+
+      categoriaActiva = index;
+
+      document.querySelectorAll('.scratch-cat-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+      });
+
+    }
+
+
+    function initScratchRail() {
+
+      const rail = document.getElementById('scratchRail');
+
+      rail.innerHTML = CATEGORIAS_SCRATCH.map((cat, idx) => `
+
+        <button
+          type="button"
+          class="scratch-cat-btn"
+          style="--cat-color: ${cat.color}"
+          onclick="abrirCategoria(${idx})"
+          title="${cat.nombre}"
+          aria-label="Abrir categoría ${cat.nombre}"
+        >
+
+          <span class="scratch-dot"></span>
+          <span class="scratch-label">${cat.nombre}</span>
+
+        </button>
+
+      `).join('');
+
+    }
+
+
+    // =========================================================================
+    // 4C. CONTADOR DE BLOQUES
+    // =========================================================================
+
+    workspace.addChangeListener(() => {
+
+      const total = workspace.getAllBlocks(false).length;
+
+      document.getElementById('blockCountLabel').textContent =
+        `${total} ${total === 1 ? 'bloque' : 'bloques'} en uso`;
+
+      if (tipoVistaActual === 'codigo') {
+        renderSalidas();
+      }
+
+    });
+
+
+    // =========================================================================
+    // 4D. EXPORTAR PROGRAMA BLOCKLY COMO IMAGEN PNG
+    // =========================================================================
+
+    async function descargarProgramaPNG() {
+
+      const bloques = workspace.getAllBlocks(false);
+
+      if (!bloques.length) {
+        alert(
+          'Primero construye tu programa con bloques para poder descargarlo.'
+        );
+        return;
+      }
+
+      const boton = document.getElementById('btnDescargarPNG');
+
+      const textoOriginal = boton.innerHTML;
+
+      try {
+
+        boton.disabled = true;
+        boton.innerHTML = '⏳ Generando PNG...';
+        boton.style.opacity = '0.7';
+        boton.style.cursor = 'wait';
+
+        // ---------------------------------------------------------------
+        // 1. OBTENER EL SVG Y EL LIENZO DE BLOQUES
+        // ---------------------------------------------------------------
+
+        const svgOriginal = workspace.getParentSvg();
+        const canvasOriginal = workspace.getCanvas();
+
+        if (!svgOriginal || !canvasOriginal) {
+          throw new Error(
+            'No se pudo acceder al espacio de programación.'
+          );
+        }
+
+        const limites = canvasOriginal.getBBox();
+
+        if (
+          !Number.isFinite(limites.x) ||
+          !Number.isFinite(limites.y) ||
+          !Number.isFinite(limites.width) ||
+          !Number.isFinite(limites.height) ||
+          limites.width <= 0 ||
+          limites.height <= 0
+        ) {
+          throw new Error(
+            'No se pudieron calcular las dimensiones de los bloques.'
+          );
+        }
+
+        // ---------------------------------------------------------------
+        // 2. CALCULAR LA POSICIÓN Y ESCALA REAL DEL LIENZO
+        // ---------------------------------------------------------------
+
+        const matriz = canvasOriginal.getCTM();
+
+        if (!matriz) {
+          throw new Error(
+            'No se pudo calcular la posición del lienzo.'
+          );
+        }
+
+        const puntos = [
+
+          new DOMPoint(limites.x, limites.y),
+
+          new DOMPoint(
+            limites.x + limites.width,
+            limites.y
+          ),
+
+          new DOMPoint(
+            limites.x,
+            limites.y + limites.height
+          ),
+
+          new DOMPoint(
+            limites.x + limites.width,
+            limites.y + limites.height
+          )
+
+        ].map(punto => punto.matrixTransform(matriz));
+
+
+        const minX = Math.min(...puntos.map(p => p.x));
+        const minY = Math.min(...puntos.map(p => p.y));
+        const maxX = Math.max(...puntos.map(p => p.x));
+        const maxY = Math.max(...puntos.map(p => p.y));
+
+        const margen = 35;
+
+        const anchoReal = maxX - minX + margen * 2;
+        const altoReal = maxY - minY + margen * 2;
+
+        if (
+          anchoReal <= 0 ||
+          altoReal <= 0
+        ) {
+          throw new Error(
+            'Las dimensiones calculadas no son válidas.'
+          );
+        }
+
+        // ---------------------------------------------------------------
+        // 3. CALCULAR RESOLUCIÓN PNG
+        // ---------------------------------------------------------------
+
+        let escala = 2;
+
+        const maxDimension = 12000;
+        const maxPixels = 50000000;
+
+        escala = Math.min(
+          escala,
+          maxDimension / anchoReal,
+          maxDimension / altoReal,
+          Math.sqrt(maxPixels / (anchoReal * altoReal))
+        );
+
+        const anchoPNG = Math.max(
+          1,
+          Math.ceil(anchoReal * escala)
+        );
+
+        const altoPNG = Math.max(
+          1,
+          Math.ceil(altoReal * escala)
+        );
+
+        // ---------------------------------------------------------------
+        // 4. CREAR SVG DE EXPORTACIÓN
+        // ---------------------------------------------------------------
+
+        const svgExportacion = document.createElementNS(
+          'http://www.w3.org/2000/svg',
+          'svg'
+        );
+
+        svgExportacion.setAttribute(
+          'xmlns',
+          'http://www.w3.org/2000/svg'
+        );
+
+        svgExportacion.setAttribute(
+          'width',
+          String(anchoPNG)
+        );
+
+        svgExportacion.setAttribute(
+          'height',
+          String(altoPNG)
+        );
+
+        svgExportacion.setAttribute(
+          'viewBox',
+          `${minX - margen} ${minY - margen} ${anchoReal} ${altoReal}`
+        );
+
+        svgExportacion.setAttribute('version', '1.1');
+
+        // ---------------------------------------------------------------
+        // 5. COPIAR DEFINICIONES SVG ORIGINALES
+        // ---------------------------------------------------------------
+
+        const defsOriginales = svgOriginal.querySelector('defs');
+
+        if (defsOriginales) {
+
+          svgExportacion.appendChild(
+            defsOriginales.cloneNode(true)
+          );
+
+        }
+
+        // ---------------------------------------------------------------
+        // 6. CREAR FONDO SÓLIDO Y CUADRÍCULA DE PUNTOS
+        // ---------------------------------------------------------------
+
+        // El fondo PNG es uniforme.
+        // No se utiliza el degradado del área de programación.
+
+        const fondo = document.createElementNS(
+          'http://www.w3.org/2000/svg',
+          'rect'
+        );
+
+        fondo.setAttribute('x', String(minX - margen));
+        fondo.setAttribute('y', String(minY - margen));
+        fondo.setAttribute('width', String(anchoReal));
+        fondo.setAttribute('height', String(altoReal));
+        fondo.setAttribute('fill', '#EDEDED');
+
+        svgExportacion.appendChild(fondo);
+
+
+        // Crear un patrón de puntos similar a la cuadrícula de Blockly.
+        const defsCuadricula = document.createElementNS(
+          'http://www.w3.org/2000/svg',
+          'defs'
+        );
+
+        const patron = document.createElementNS(
+          'http://www.w3.org/2000/svg',
+          'pattern'
+        );
+
+        patron.setAttribute('id', 'cuadriculaNeurobotPNG');
+        patron.setAttribute('patternUnits', 'userSpaceOnUse');
+        patron.setAttribute('width', '20');
+        patron.setAttribute('height', '20');
+
+        const punto = document.createElementNS(
+          'http://www.w3.org/2000/svg',
+          'circle'
+        );
+
+        punto.setAttribute('cx', '1.5');
+        punto.setAttribute('cy', '1.5');
+        punto.setAttribute('r', '1.5');
+        punto.setAttribute('fill', '#334155');
+        punto.setAttribute('opacity', '0.5');
+
+        patron.appendChild(punto);
+        defsCuadricula.appendChild(patron);
+
+        svgExportacion.appendChild(defsCuadricula);
+
+
+        // Aplicar la cuadrícula sobre el fondo sólido.
+        const capaCuadricula = document.createElementNS(
+          'http://www.w3.org/2000/svg',
+          'rect'
+        );
+
+        capaCuadricula.setAttribute('x', String(minX - margen));
+        capaCuadricula.setAttribute('y', String(minY - margen));
+        capaCuadricula.setAttribute('width', String(anchoReal));
+        capaCuadricula.setAttribute('height', String(altoReal));
+        capaCuadricula.setAttribute(
+          'fill',
+          'url(#cuadriculaNeurobotPNG)'
+        );
+
+        svgExportacion.appendChild(capaCuadricula);
+
+        // ---------------------------------------------------------------
+        // 7. COPIAR EL LIENZO DE BLOQUES
+        // ---------------------------------------------------------------
+
+        const grupoExportacion = document.createElementNS(
+          'http://www.w3.org/2000/svg',
+          'g'
+        );
+
+        function copiarEstilosSVG(origen, destino) {
+
+          if (
+            origen.nodeType !== 1 ||
+            destino.nodeType !== 1
+          ) {
+            return;
+          }
+
+          const estilos = window.getComputedStyle(origen);
+
+          let estiloFinal = '';
+
+          for (let i = 0; i < estilos.length; i++) {
+
+            const propiedad = estilos[i];
+            const valor = estilos.getPropertyValue(propiedad);
+
+            if (valor) {
+              estiloFinal += `${propiedad}:${valor};`;
+            }
+
+          }
+
+          if (estiloFinal) {
+            destino.setAttribute('style', estiloFinal);
+          }
+
+          const hijosOrigen = origen.children;
+          const hijosDestino = destino.children;
+
+          const cantidad = Math.min(
+            hijosOrigen.length,
+            hijosDestino.length
+          );
+
+          for (let i = 0; i < cantidad; i++) {
+
+            copiarEstilosSVG(
+              hijosOrigen[i],
+              hijosDestino[i]
+            );
+
+          }
+
+        }
+
+
+        const lienzoClonado = canvasOriginal.cloneNode(true);
+
+        copiarEstilosSVG(
+          canvasOriginal,
+          lienzoClonado
+        );
+
+        grupoExportacion.appendChild(lienzoClonado);
+
+        svgExportacion.appendChild(grupoExportacion);
+
+        // ---------------------------------------------------------------
+        // 8. SERIALIZAR EL SVG
+        // ---------------------------------------------------------------
+
+        const contenidoSVG = new XMLSerializer().serializeToString(
+          svgExportacion
+        );
+
+        const archivoSVG = new Blob(
+          [contenidoSVG],
+          {
+            type: 'image/svg+xml;charset=utf-8'
+          }
+        );
+
+        const urlSVG = URL.createObjectURL(archivoSVG);
+
+        // ---------------------------------------------------------------
+        // 9. CARGAR SVG COMO IMAGEN
+        // ---------------------------------------------------------------
+
+        const imagen = new Image();
+
+        try {
+
+          await new Promise((resolve, reject) => {
+
+            imagen.onload = resolve;
+
+            imagen.onerror = () => {
+              reject(
+                new Error(
+                  'No se pudo procesar el SVG de Blockly.'
+                )
+              );
+            };
+
+            imagen.src = urlSVG;
+
+          });
+
+        } finally {
+
+          URL.revokeObjectURL(urlSVG);
+
+        }
+
+        // ---------------------------------------------------------------
+        // 10. DIBUJAR PNG
+        // ---------------------------------------------------------------
+
+        const canvas = document.createElement('canvas');
+
+        canvas.width = anchoPNG;
+        canvas.height = altoPNG;
+
+        const contexto = canvas.getContext('2d');
+
+        if (!contexto) {
+          throw new Error(
+            'No se pudo crear el espacio de conversión de imagen.'
+          );
+        }
+
+        contexto.drawImage(
+          imagen,
+          0,
+          0,
+          anchoPNG,
+          altoPNG
+        );
+
+        // ---------------------------------------------------------------
+        // 11. GENERAR ARCHIVO PNG
+        // ---------------------------------------------------------------
+
+        const archivoPNG = await new Promise((resolve, reject) => {
+
+          canvas.toBlob(blob => {
+
+            if (!blob) {
+              reject(
+                new Error('No se pudo generar el archivo PNG.')
+              );
+
+              return;
+            }
+
+            resolve(blob);
+
+          }, 'image/png');
+
+        });
+
+        // ---------------------------------------------------------------
+        // 12. DESCARGAR IMAGEN
+        // ---------------------------------------------------------------
+
+        const urlPNG = URL.createObjectURL(archivoPNG);
+
+        const numeroTema = TEMAS[temaActual]?.id ?? 'X';
+
+        const numeroNivel =
+          TEMAS[temaActual]?.niveles[nivelActual]?.numero ?? 'X';
+
+        const nombreArchivo =
+          `NEUROBOT_Tema_${numeroTema}_Nivel_${numeroNivel}_Programa.png`;
+
+        const enlace = document.createElement('a');
+
+        enlace.href = urlPNG;
+        enlace.download = nombreArchivo;
+
+        document.body.appendChild(enlace);
+        enlace.click();
+        enlace.remove();
+
+        setTimeout(() => {
+          URL.revokeObjectURL(urlPNG);
+        }, 3000);
+
+        console.info(
+          'NEUROBOT: Programa exportado.',
+          {
+            archivo: nombreArchivo,
+            ancho: anchoPNG,
+            alto: altoPNG,
+            bloques: bloques.length
+          }
+        );
+
+      } catch (error) {
+
+        console.error(
+          'NEUROBOT: Error al exportar el programa.',
+          error
+        );
+
+        alert(
+          'No se pudo generar la imagen del programa.\n\n' +
+          error.message
+        );
+
+      } finally {
+
+        boton.disabled = false;
+        boton.innerHTML = textoOriginal;
+        boton.style.opacity = '1';
+        boton.style.cursor = 'pointer';
+
+      }
+
+    }
+
+
+    // =========================================================================
+    // 5. NAVEGACIÓN DE TEMAS Y NIVELES
+    // =========================================================================
+
+    function initTopicSelector() {
+
+      const sel = document.getElementById('topicSelect');
+
+      if (TEMAS.length === 0) {
+
+        sel.innerHTML =
+          '<option value="0">Sin archivos temario_X.js</option>';
+
+        return;
+      }
+
+      sel.innerHTML = TEMAS.map((tema, idx) =>
+        `<option value="${idx}">${tema.id}. ${escaparHtml(tema.nombre)}</option>`
+      ).join('');
+
+    }
+
+
+    function renderLevelPills() {
+
+      const container = document.getElementById('levelPills');
+
+      if (TEMAS.length === 0) {
+
+        container.innerHTML = '';
+
+        document.getElementById('progressLabel').textContent =
+          '0 / 0 completados';
+
+        return;
+      }
+
+      const tema = TEMAS[temaActual];
+
+      container.innerHTML = '';
+
+      tema.niveles.forEach((niv, idx) => {
+
+        const btn = document.createElement('button');
+
+        const isDone = completados.has(niv.key);
+
+        btn.className =
+          `level-pill ${idx === nivelActual ? 'active' : ''} ${isDone ? 'completed' : ''}`;
+
+        btn.textContent = niv.numero;
+        btn.title = niv.title;
+        btn.onclick = () => cargarNivel(idx);
+
+        container.appendChild(btn);
+
+      });
+
+      document.getElementById('progressLabel').textContent =
+        `${completados.size} / ${TOTAL_NIVELES} completados`;
+
+    }
+
+
+    function cambiarTema(tIdx) {
+
+      if (TEMAS.length === 0) return;
+
+      if (
+        !Number.isInteger(tIdx) ||
+        tIdx < 0 ||
+        tIdx >= TEMAS.length
+      ) {
+        return;
+      }
+
+      temaActual = tIdx;
+      nivelActual = 0;
+
+      nivelSeleccionado = obtenerNivelDeTema(
+        Number(TEMAS[temaActual].id)
+      );
+
+      cargarNivel(0);
+
+    }
+
+
+    function cargarNivel(nIdx) {
+
+      if (TEMAS.length === 0) return;
+
+      const tema = TEMAS[temaActual];
+
+      if (!tema || !tema.niveles[nIdx]) return;
+
+      nivelActual = nIdx;
+
+      const niv = tema.niveles[nIdx];
+
+      document.getElementById('topicSelect').value =
+        String(temaActual);
+
+      document.getElementById('levelBadge').textContent =
+        niv.badge;
+
+      document.getElementById('levelTitle').textContent =
+        niv.title;
+
+      document.getElementById('levelDesc').textContent =
+        niv.desc;
+
+      document.getElementById('levelGoal').textContent =
+        niv.goal;
+
+      ultimasSalidas = null;
+      ultimaMemoria = null;
+      ultimoEstado = 'idle';
+
+      renderSalidas();
+
+      const statusEl = document.getElementById('statusMsg');
+
+      statusEl.className = 'status-box';
+
+      statusEl.innerHTML =
+        '<span>Construye tu programa con bloques y pulsa ▶ para probarlo.</span>';
+
+      workspace.clear();
+
+      workspace.getFlyout()?.hide();
+
+      categoriaActiva = -1;
+
+      document.querySelectorAll('.scratch-cat-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      renderLevelPills();
+      ajustarBlockly();
+
+    }
+
+
+    function limpiarWorkspace() {
+
+      workspace.clear();
+
+      ultimasSalidas = null;
+      ultimaMemoria = null;
+      ultimoEstado = 'idle';
+
+      renderSalidas();
+
+      const statusEl = document.getElementById('statusMsg');
+
+      statusEl.className = 'status-box';
+
+      statusEl.innerHTML =
+        '<span>Área limpia. Inténtalo de nuevo.</span>';
+
+    }
+
+
+    // =========================================================================
+    // 5A. REGRESAR A LA SELECCIÓN DE TEMAS
+    // =========================================================================
+
+    function volverASeleccionTemas() {
+
+      const nivel = obtenerNivelSeleccionado();
+
+      const destino = new URL(
+        'index.html',
+        window.location.href
+      );
+
+      destino.searchParams.set('nivel', nivel);
+      destino.searchParams.set('mostrarTemas', '1');
+
+      window.location.href = destino.toString();
+
+    }
+
+
+    // =========================================================================
+    // 6. VISTAS DEL PANEL 3
+    // =========================================================================
+
+    function escaparHtml(str) {
+
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+    }
+
+
+    // =========================================================================
+    // 6A. CATEGORÍAS RECOMENDADAS
+    // =========================================================================
+
+    const AYUDA_CATEGORIAS = {
+
+      'Salida': {
+        icono: '🚀',
+        uso: 'Sirve para mostrar mensajes, resultados o acciones de Neurobot.',
+        ejemplo: 'Enviar un saludo, mostrar un número o indicar AVANZAR.'
+      },
+
+      'Texto': {
+        icono: '💬',
+        uso: 'Sirve para escribir, unir, contar o cambiar palabras y frases.',
+        ejemplo: 'Crear “Hola”, unir dos palabras o contar sus letras.'
+      },
+
+      'Cálculos': {
+        icono: '🔢',
+        uso: 'Sirve para trabajar con números y realizar operaciones.',
+        ejemplo: 'Sumar, restar, multiplicar, dividir o hallar un residuo.'
+      },
+
+      'Memoria': {
+        icono: '💾',
+        uso: 'Sirve para guardar un dato y volver a utilizarlo más adelante.',
+        ejemplo: 'Guardar un contador, una suma o un resultado.'
+      },
+
+      'Lógica': {
+        icono: '🔀',
+        uso: 'Sirve para comparar datos y tomar decisiones.',
+        ejemplo: 'Comprobar si un número es mayor o si un sensor detecta algo.'
+      },
+
+      'Bucles': {
+        icono: '🔁',
+        uso: 'Sirve para repetir instrucciones sin colocar el mismo bloque muchas veces.',
+        ejemplo: 'Repetir cinco pasos o contar desde 1 hasta 5.'
+      },
+
+      'Listas': {
+        icono: '📚',
+        uso: 'Sirve para guardar varios datos en un solo grupo y trabajar con ellos.',
+        ejemplo: 'Crear una lista, leer un elemento u ordenar sus datos.'
+      },
+
+      'Notas': {
+        icono: '📝',
+        uso: 'Sirve para escribir una explicación dentro del programa. No genera una salida.',
+        ejemplo: 'Dejar una nota para recordar qué hace una parte del algoritmo.'
+      }
+
+    };
+
+
+    const ALIAS_CATEGORIAS = {
+
+      'matematicas': 'Cálculos',
+      'matemáticas': 'Cálculos',
+      'mate': 'Cálculos',
+      'calculo': 'Cálculos',
+      'cálculo': 'Cálculos',
+      'variables': 'Memoria',
+      'memoria y variables': 'Memoria',
+      'condicionales': 'Lógica',
+      'condicional': 'Lógica',
+      'repeticiones': 'Bucles',
+      'bucles e iteración': 'Bucles',
+      'arreglos': 'Listas',
+      'comentarios': 'Notas',
+      'comentario': 'Notas'
+
+    };
+
+
+    function normalizarNombreCategoria(nombre) {
+
+      const original = String(nombre || '').trim();
+
+      if (!original) return null;
+
+      const clave = original.toLocaleLowerCase('es');
+
+      const alias = ALIAS_CATEGORIAS[clave];
+
+      if (alias) return alias;
+
+      return Object.keys(AYUDA_CATEGORIAS).find(
+        categoria =>
+          categoria.toLocaleLowerCase('es') === clave
+      ) || null;
+
+    }
+
+
+    function detectarCategoriasSugeridas(texto) {
+
+      const t = String(texto || '').toLocaleLowerCase('es');
+
+      const sugeridas = [];
+
+      const agregar = categoria => {
+
+        if (
+          AYUDA_CATEGORIAS[categoria] &&
+          !sugeridas.includes(categoria)
+        ) {
+          sugeridas.push(categoria);
+        }
+
+      };
+
+
+      if (/\b(enviar|mostrar|muestra|imprimir|salida|mensaje|resultado|avanzar|girar|alerta|pulso|acción|accion|separador)\b/.test(t)) {
+        agregar('Salida');
+      }
+
+      if (/\b(texto|palabra|frase|cadena|letra|subcadena|mayúscula|minúscula|longitud|unir|concatenar|recortar)\b/.test(t)) {
+        agregar('Texto');
+      }
+
+      if (/\b(calcula|calcular|suma|sumar|resta|restar|multiplica|multiplicar|divide|dividir|promedio|residuo|módulo|modulo|redondea|número|numero|pares|impares|factorial|potencia)\b/.test(t)) {
+        agregar('Cálculos');
+      }
+
+      if (/\b(memoria|guardar|variable|contador|acumulador|energía|energia|resultado guardado|intercambiar)\b/.test(t)) {
+        agregar('Memoria');
+      }
+
+      if (/\b(si |si\(|condición|condicion|comparar|mayor que|menor que|igual a|booleano|sensor|batería|bateria|temperatura|distancia|verdadero|falso|y lógico|o lógico)\b/.test(t)) {
+        agregar('Lógica');
+      }
+
+      if (/\b(repite|repetir|bucle|mientras|iterar|iteración|iteracion|contar con|for|break|continue)\b/.test(t)) {
+        agregar('Bucles');
+      }
+
+      if (/\b(lista|listas|arreglo|elemento|posición|posicion|índice|indice|ordenar|ordenamiento|sublista|recorrer|filtrar|buscar)\b/.test(t)) {
+        agregar('Listas');
+      }
+
+      if (/\b(nota:|comentario|documenta|documentar|explicación del programa|explicacion del programa)\b/.test(t)) {
+        agregar('Notas');
+      }
+
+      return sugeridas.length ? sugeridas : ['Salida'];
+
+    }
+
+
+    function obtenerCategoriasDelReto(niv) {
+
+      const declaradas =
+        niv.pista && Array.isArray(niv.pista.categorias)
+          ? niv.pista.categorias
+          : [];
+
+      const normalizadas =
+        declaradas.map(normalizarNombreCategoria).filter(Boolean);
+
+      const unicas = [...new Set(normalizadas)];
+
+      return unicas.length
+        ? unicas
+        : detectarCategoriasSugeridas(
+            `${niv.title || ''} ${niv.desc || ''} ${niv.goal || ''} ${
+              (niv.pista && niv.pista.bloques || []).join(' ')
+            }`
+          );
+
+    }
+
+
+    function cambiarTipoVista(tipo) {
+
+      tipoVistaActual = tipo;
+
+      document.querySelectorAll('.view-btn').forEach(btn => {
+
+        btn.classList.toggle(
+          'active',
+          btn.dataset.vista === tipo
+        );
+
+      });
+
+      renderSalidas();
+
+    }
+
+
+    // =========================================================================
+    // 6B. RENDERIZAR SALIDAS
+    // =========================================================================
+
+    function renderSalidas() {
+
+      const container = document.getElementById('resultContainer');
+
+
+      // VISTA: CÓDIGO JS
+
+      if (tipoVistaActual === 'codigo') {
+
+        const code =
+          javascript.javascriptGenerator.workspaceToCode(workspace).trimEnd();
+
+        if (!code) {
+
+          container.innerHTML = `
+            <div class="code-editor">
+              <div class="code-line">
+                <span class="line-num">1</span>
+                <span class="line-content">// Arrastra bloques para ver el código JavaScript generado...</span>
+              </div>
+            </div>
+          `;
+
+          return;
+        }
+
+        const lineas = code.split('\n');
+
+        container.innerHTML = `
+          <div class="code-editor">
+            ${lineas.map((linea, i) => `
+              <div class="code-line">
+                <span class="line-num">${i + 1}</span>
+                <span class="line-content">${escaparHtml(linea)}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        return;
+
+      }
+
+
+      // VISTA: PISTAS
+
+      if (tipoVistaActual === 'pistas') {
+
+        if (TEMAS.length === 0) {
+
+          container.innerHTML =
+            '<span class="empty-msg">Todavía no hay temas cargados. Revisa los archivos temario_1.js a temario_10.js.</span>';
+
+          return;
+        }
+
+        const niv = TEMAS[temaActual].niveles[nivelActual];
+
+        const p =
+          niv.pista && typeof niv.pista === 'object'
+            ? niv.pista
+            : {};
+
+        const categorias = obtenerCategoriasDelReto(niv);
+
+        const bloques = Array.isArray(p.bloques)
+          ? p.bloques.filter(Boolean)
+          : [];
+
+        const pasos = Array.isArray(p.pasos)
+          ? p.pasos.filter(Boolean)
+          : [];
+
+        const consejo =
+          p.tip ||
+          'Comprueba que tus bloques estén conectados y que el resultado sea igual al que pide la meta.';
+
+
+        const categoriasHtml = categorias.map((categoria, index) => {
+
+          const info = AYUDA_CATEGORIAS[categoria];
+
+          return `
+            <li class="hint-category-item">
+
+              <span class="hint-category-icon">
+                ${info.icono}
+              </span>
+
+              <div>
+                <strong>
+                  ${index + 1}. ${escaparHtml(categoria)}
+                </strong>
+
+                <p>${escaparHtml(info.uso)}</p>
+
+                <small>
+                  Ejemplo: ${escaparHtml(info.ejemplo)}
+                </small>
+              </div>
+
+            </li>
+          `;
+
+        }).join('');
+
+
+        const bloquesHtml = bloques.length
+
+          ? `
+            <section class="hint-card">
+
+              <h3>🧱 3. Bloques que vas a utilizar</h3>
+
+              <p class="hint-intro">
+                Busca estos bloques por su nombre. La flecha indica en qué categoría se encuentran.
+              </p>
+
+              <ol class="hint-block-list">
+
+                ${bloques.map(bloque =>
+                  `<li>${escaparHtml(bloque)}</li>`
+                ).join('')}
+
+              </ol>
+
+            </section>
+          `
+
+          : `
+            <section class="hint-card">
+
+              <h3>🧱 3. Elige los bloques</h3>
+
+              <p>
+                Abre las categorías recomendadas y busca los bloques que permitan cumplir la meta. Lee el nombre de cada bloque antes de arrastrarlo.
+              </p>
+
+            </section>
+          `;
+
+
+        const guia = [
+
+          'Lee la meta completa. Identifica qué resultado debe aparecer o qué acción debe realizar Neurobot.',
+
+          `Abre la categoría ${categorias.join(', ')} y revisa los bloques que contiene.`,
+
+          ...pasos.slice(0, 6).map(paso => String(paso)),
+
+          'Revisa tu programa de arriba hacia abajo. Comprueba que los bloques estén unidos y que los datos estén escritos correctamente.',
+
+          'Pulsa el botón verde ▶ Ejecutar y compara lo que aparece en la Consola con la meta. Si no coincide, revisa el orden, los números, las palabras y los espacios.'
+
+        ];
+
+
+        const guiaLimitada = guia.slice(0, 10);
+
+
+        const guiaHtml = guiaLimitada.map((paso, idx) => `
+
+          <li>
+            <span class="hint-step-number">
+              ${idx + 1}
+            </span>
+
+            <span>
+              ${escaparHtml(paso)}
+            </span>
+          </li>
+
+        `).join('');
+
+
+        container.innerHTML = `
+
+          <div class="hints-panel hints-panel-child">
+
+            <div class="hint-welcome">
+
+              <span class="hint-welcome-icon">🧭</span>
+
+              <div>
+
+                <strong>¡Vamos paso a paso!</strong>
+
+                <p>
+                  No tienes que resolverlo todo de memoria. Lee una indicación, realiza ese paso y continúa con el siguiente.
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <section class="hint-card hint-goal-card">
+
+              <h3>🎯 1. ¿Qué debes conseguir?</h3>
+
+              <p class="hint-goal-text">
+                ${escaparHtml(niv.goal || 'Completa el reto siguiendo las indicaciones.')}
+              </p>
+
+              <p class="hint-intro">
+                Primero entiende qué debe hacer Neurobot. Después comenzarás a colocar los bloques.
+              </p>
+
+            </section>
+
+
+            <section class="hint-card">
+
+              <h3>🧩 2. Categorías recomendadas</h3>
+
+              <p class="hint-intro">
+                Estas son las secciones que debes revisar. Cada una contiene bloques para una tarea diferente.
+              </p>
+
+              <ol class="hint-category-list">
+                ${categoriasHtml}
+              </ol>
+
+            </section>
+
+
+            ${bloquesHtml}
+
+
+            <section class="hint-card hint-guide-card">
+
+              <h3>🪜 4. Guía para resolver el reto</h3>
+
+              <p class="hint-intro">
+                Sigue las indicaciones en orden. Cuando termines una, continúa con la siguiente.
+              </p>
+
+              <ol class="hint-steps-list">
+                ${guiaHtml}
+              </ol>
+
+            </section>
+
+
+            <section class="hint-card hint-tip-card">
+
+              <h3>✨ 5. Consejo de Neurobot</h3>
+
+              <p>${escaparHtml(consejo)}</p>
+
+            </section>
+
+          </div>
+
+        `;
+
+        return;
+
+      }
+
+
+      // VISTA: CONSOLA
+
+      if (tipoVistaActual === 'consola') {
+
+        if (ultimasSalidas === null) {
+
+          container.innerHTML =
+            '<span class="empty-msg">Esperando instrucciones para Neurobot...</span>';
+
+          return;
+        }
+
+        const salidaHtml = ultimasSalidas.length === 0
+
+          ? '<span class="empty-msg">(No se generó ninguna salida)</span>'
+
+          : ultimasSalidas
+              .map((s, i) =>
+                `<div class="console-line"><span class="console-index">[${i + 1}]</span>${escaparHtml(s)}</div>`
+              )
+              .join('');
+
+
+        const memObj = ultimaMemoria || {};
+
+
+        const memHtml = `
+
+          <div class="memory-panel">
+
+            <div class="memory-title">
+              💾 Estado final de la memoria
+            </div>
+
+            <div class="memory-grid">
+
+              ${VARIABLES_MEMORIA.map(nombre => {
+
+                const tieneValor =
+                  Object.prototype.hasOwnProperty.call(memObj, nombre);
+
+                const valTexto = tieneValor
+
+                  ? (
+                      Array.isArray(memObj[nombre])
+                        ? `[${memObj[nombre].join(', ')}]`
+                        : String(memObj[nombre])
+                    )
+
+                  : '—';
+
+                return `
+
+                  <div class="memory-chip ${tieneValor ? '' : 'empty-var'}">
+
+                    <span class="mem-name">
+                      ${nombre}
+                    </span>
+
+                    <span class="mem-val">
+                      ${escaparHtml(valTexto)}
+                    </span>
+
+                  </div>
+
+                `;
+
+              }).join('')}
+
+            </div>
+
+          </div>
+
+        `;
+
+        container.innerHTML = salidaHtml + memHtml;
+
+        return;
+
+      }
+
+
+      // VISTA: NEUROBOT
+
+      if (tipoVistaActual === 'robot') {
+
+        if (ultimasSalidas === null) {
+
+          container.innerHTML = `
+
+            <div class="robot-stage">
+
+              <div class="robot-avatar">🤖</div>
+
+              <span class="robot-status-pill">
+                En espera
+              </span>
+
+              <div class="robot-bubble">
+                Esperando instrucciones...
+              </div>
+
+            </div>
+
+          `;
+
+          return;
+        }
+
+
+        const listaStr =
+          ultimasSalidas.map(x => String(x).toUpperCase());
+
+        const tieneAlerta =
+          listaStr.some(x => x.includes('ALERTA'));
+
+        const tieneAvanzar =
+          listaStr.some(x => x.includes('AVANZAR'));
+
+        const tieneGirar =
+          listaStr.some(x => x.includes('GIRAR'));
+
+        const tienePulso =
+          listaStr.some(x => x.includes('PULSO'));
+
+
+        let emoji = '🤖';
+        let estadoTxt = 'Ejecutado';
+
+        const clases = ['robot-avatar'];
+
+
+        if (ultimoEstado === 'success') {
+
+          emoji = '🥳';
+          estadoTxt = '¡Reto superado!';
+          clases.push('mood-success');
+
+        } else if (ultimoEstado === 'error') {
+
+          emoji = '😕';
+          estadoTxt = 'Aún no coincide';
+          clases.push('mood-error');
+
+        }
+
+
+        if (tieneAlerta) {
+
+          clases.push('mood-alert');
+
+          if (ultimoEstado !== 'success') {
+            estadoTxt = '¡ALERTA activada!';
+          }
+
+        } else if (tieneGirar) {
+
+          clases.push('action-spin');
+
+          if (ultimoEstado === 'idle') {
+            estadoTxt = 'Girando...';
+          }
+
+        } else if (tieneAvanzar) {
+
+          clases.push('action-move');
+
+          if (ultimoEstado === 'idle') {
+            estadoTxt = 'Avanzando...';
+          }
+
+        } else if (tienePulso) {
+
+          clases.push('action-pulse');
+
+          if (ultimoEstado === 'idle') {
+            estadoTxt = 'Emitiendo pulso';
+          }
+
+        }
+
+
+        const bubbleHtml = ultimasSalidas.length === 0
+
+          ? '<div>"(Sin salidas)"</div>'
+
+          : ultimasSalidas
+              .map(s => `<div>"${escaparHtml(s)}"</div>`)
+              .join('');
+
+
+        container.innerHTML = `
+
+          <div class="robot-stage">
+
+            <div class="${clases.join(' ')}">
+              ${emoji}
+            </div>
+
+            <span class="robot-status-pill">
+              ${estadoTxt}
+            </span>
+
+            <div class="robot-bubble">
+              ${bubbleHtml}
+            </div>
+
+          </div>
+
+        `;
+
+      }
+
+    }
+
+
+    // =========================================================================
+    // 7. EJECUCIÓN Y VALIDACIÓN
+    // =========================================================================
+
+    function ejecutarCodigo() {
+
+      if (TEMAS.length === 0) return;
+
+      const code =
+        javascript.javascriptGenerator.workspaceToCode(workspace);
+
+      const statusEl = document.getElementById('statusMsg');
+
+      const salidas = [];
+      const memoria = {};
+
+      const sensores = {
+        bateria: 15,
+        temperatura: 28,
+        distancia: 40
+      };
+
+      const enviar = (valor) => {
+
+        if (salidas.length < 500) {
+          salidas.push(valor);
+        }
+
+      };
+
+
+      try {
+
+        const ejecutar =
+          new Function('enviar', 'memoria', 'sensores', code);
+
+        ejecutar(enviar, memoria, sensores);
+
+        ultimasSalidas = salidas;
+        ultimaMemoria = { ...memoria };
+
+        const tema = TEMAS[temaActual];
+        const niv = tema.niveles[nivelActual];
+
+
+        if (niv.validar(salidas, code, memoria, sensores)) {
+
+          ultimoEstado = 'success';
+
+          completados.add(niv.key);
+
+          renderLevelPills();
+
+          statusEl.className = 'status-box success';
+
+
+          if (nivelActual < tema.niveles.length - 1) {
+
+            statusEl.innerHTML = `
+
+              <span>
+                ✅ ¡Nivel ${niv.numero} completado!
+              </span>
+
+              <button
+                class="next-btn"
+                onclick="cargarNivel(${nivelActual + 1})"
+              >
+                Siguiente nivel →
+              </button>
+
+            `;
+
+          } else if (temaActual < TEMAS.length - 1) {
+
+            statusEl.innerHTML = `
+
+              <span>
+                🏆 ¡Tema ${temaActual + 1} completado!
+              </span>
+
+              <button
+                class="next-btn"
+                onclick="cambiarTema(${temaActual + 1})"
+              >
+                Siguiente tema →
+              </button>
+
+            `;
+
+          } else {
+
+            statusEl.innerHTML = `
+
+              <span>
+                🎉 ¡Completaste los ${TOTAL_NIVELES} niveles disponibles de Neurobot!
+              </span>
+
+            `;
+
+          }
+
+        } else {
+
+          ultimoEstado = 'error';
+
+          statusEl.className = 'status-box error';
+
+          statusEl.innerHTML =
+            '<span>❌ El resultado aún no coincide con el reto. Revisa tus bloques.</span>';
+
+        }
+
+        renderSalidas();
+
+      } catch (err) {
+
+        ultimasSalidas = null;
+        ultimaMemoria = null;
+        ultimoEstado = 'error';
+
+        document.getElementById('resultContainer').innerHTML =
+          `<span style="color: var(--error); font-family: monospace;">Error: ${escaparHtml(err.message)}</span>`;
+
+        statusEl.className = 'status-box error';
+
+        statusEl.innerHTML =
+          '<span>❌ Hubo un error al ejecutar los bloques.</span>';
+
+      }
+
+    }
+
+
+    // =========================================================================
+    // 8. INICIO DE NEUROBOT
+    // =========================================================================
+
+    function iniciarNeurobot() {
+
+      initScratchRail();
+      initTopicSelector();
+
+      if (TEMAS.length === 0) {
+
+        document.getElementById('levelBadge').textContent =
+          'No hay temas disponibles';
+
+        document.getElementById('levelTitle').textContent =
+          'No se encontraron temas';
+
+        document.getElementById('levelDesc').textContent =
+          'Revisa que los archivos temario_1.js a temario_10.js estén cargados correctamente.';
+
+        document.getElementById('levelGoal').textContent = '';
+
+        document.getElementById('progressLabel').textContent =
+          '0 / 0 completados';
+
+        console.error(
+          'NEUROBOT: No se encontraron temas en window.TEMARIO_COMPLETO.'
+        );
+
+        return;
+
+      }
+
+
+      temaActual = obtenerIndiceTemaInicial();
+
+      nivelSeleccionado = obtenerNivelDeTema(
+        Number(TEMAS[temaActual].id)
+      );
+
+      cargarNivel(0);
+
+
+      console.info('NEUROBOT iniciado correctamente.');
+
+      console.info(
+        'Tema seleccionado:',
+        TEMAS[temaActual].nombre
+      );
+
+      console.info(
+        'ID del tema:',
+        TEMAS[temaActual].id
+      );
+
+      console.info(
+        'Nivel general:',
+        nivelSeleccionado
+      );
+
+    }
+
+
+    iniciarNeurobot();
+
+  </script>
+
+</body>
+</html>

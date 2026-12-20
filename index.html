@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="NEUROBOT - Academia de Algoritmos. Aprende programación mediante retos interactivos."
+  >
+
+  <title>NEUROBOT — Academia de Algoritmos</title>
+
+  <!-- ESTILOS EXCLUSIVOS DE LA PANTALLA PRINCIPAL -->
+  <link rel="stylesheet" href="style-index.css">
+</head>
+
+<body>
+
+  <!-- =====================================================
+       PANTALLA 1: PRESENTACIÓN Y SELECCIÓN DE NIVEL
+  ====================================================== -->
+
+  <main id="pantallaInicio" class="screen screen-home">
+
+    <header class="home-header">
+
+      <div class="brand">
+
+        <!--
+          LOGO DE NEUROBOT:
+          Para colocar tu propio logo, reemplaza el contenido
+          de .brand-logo por:
+          <img src="logo.png" alt="NEUROBOT">
+        -->
+
+        <div class="brand-logo">
+          <span>N</span>
+        </div>
+
+        <div class="brand-info">
+          <h1>NEUROBOT</h1>
+          <p>ACADEMIA DE ALGORITMOS</p>
+        </div>
+
+      </div>
+
+    </header>
+
+
+    <section class="home-content">
+
+      <div class="welcome-content">
+
+        <span class="section-eyebrow">
+          APRENDE · CREA · RESUELVE
+        </span>
+
+        <h2>
+          ¡Bienvenido a tu<br>
+          mundo de algoritmos!
+        </h2>
+
+        <p>
+          Aprende a programar paso a paso, resuelve desafíos
+          y desarrolla tu pensamiento lógico.
+        </p>
+
+      </div>
+
+
+      <div class="level-section">
+
+        <div class="section-heading">
+          <h3>Selecciona tu nivel</h3>
+          <p>Elige una etapa para comenzar tu aventura.</p>
+        </div>
+
+
+        <div class="level-grid">
+
+          <!-- NIVEL BÁSICO -->
+          <button
+            class="level-card level-basic"
+            type="button"
+            data-level="basico"
+          >
+
+            <span class="level-icon">🌱</span>
+
+            <span class="level-name">Básico</span>
+
+            <span class="level-range">Temas 1 al 10</span>
+
+            <span class="level-description">
+              Comienza desde cero y aprende paso a paso.
+            </span>
+
+            <span class="level-action">
+              Explorar temas <span>→</span>
+            </span>
+
+          </button>
+
+
+          <!-- NIVEL INTERMEDIO -->
+          <button
+            class="level-card level-intermediate"
+            type="button"
+            data-level="intermedio"
+          >
+
+            <span class="level-icon">🚀</span>
+
+            <span class="level-name">Intermedio</span>
+
+            <span class="level-range">Temas 11 al 20</span>
+
+            <span class="level-description">
+              Resuelve retos y combina instrucciones.
+            </span>
+
+            <span class="level-action">
+              Explorar temas <span>→</span>
+            </span>
+
+          </button>
+
+
+          <!-- NIVEL AVANZADO -->
+          <button
+            class="level-card level-advanced"
+            type="button"
+            data-level="avanzado"
+          >
+
+            <span class="level-icon">🏆</span>
+
+            <span class="level-name">Avanzado</span>
+
+            <span class="level-range">Temas 21 al 30</span>
+
+            <span class="level-description">
+              Desarrolla algoritmos con mayor dificultad.
+            </span>
+
+            <span class="level-action">
+              Explorar temas <span>→</span>
+            </span>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <footer class="home-footer">
+      <p>NEUROBOT © Academia de Algoritmos</p>
+      <span>Aprender programación es una aventura.</span>
+    </footer>
+
+  </main>
+
+
+
+  <!-- =====================================================
+       PANTALLA 2: SELECCIÓN DE LOS 10 TEMAS
+  ====================================================== -->
+
+  <main id="pantallaTemas" class="screen screen-topics" hidden>
+
+    <header class="topics-header">
+
+      <div class="topics-navigation">
+
+        <button
+          id="btnVolverInicio"
+          class="btn-back"
+          type="button"
+        >
+          <span>←</span>
+          Volver
+        </button>
+
+        <div class="topics-heading">
+
+          <span id="nivelIcono" class="topics-level-icon">
+            🌱
+          </span>
+
+          <div>
+            <h1 id="tituloNivel">Nivel Básico</h1>
+            <p id="descripcionNivel">
+              Selecciona uno de los temas para comenzar.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+
+    <section class="topics-content">
+
+      <div class="topics-intro">
+
+        <div>
+          <span class="section-eyebrow">TU RUTA DE APRENDIZAJE</span>
+          <h2>Explora los temas</h2>
+          <p>
+            Selecciona un tema para acceder a sus actividades
+            y comenzar a programar.
+          </p>
+        </div>
+
+        <div class="topics-counter">
+          <span id="contadorTemas">10</span>
+          <small>Temas disponibles</small>
+        </div>
+
+      </div>
+
+
+      <!-- LOS 10 TEMAS SE GENERAN AUTOMÁTICAMENTE -->
+      <div
+        id="listaTemas"
+        class="topics-grid"
+        aria-live="polite"
+      >
+
+        <p class="topics-loading">
+          Cargando temas...
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <footer class="home-footer">
+      <p>NEUROBOT © Academia de Algoritmos</p>
+      <span>Aprender programación es una aventura.</span>
+    </footer>
+
+  </main>
+
+
+
+  <!-- =====================================================
+       CARGA DE LOS 10 ARCHIVOS DEL TEMARIO
+       Cada archivo contiene 3 temas.
+       Total: 30 temas.
+  ====================================================== -->
+
+  <script src="temario_1.js"></script>
+  <script src="temario_2.js"></script>
+  <script src="temario_3.js"></script>
+  <script src="temario_4.js"></script>
+  <script src="temario_5.js"></script>
+  <script src="temario_6.js"></script>
+  <script src="temario_7.js"></script>
+  <script src="temario_8.js"></script>
+  <script src="temario_9.js"></script>
+  <script src="temario_10.js"></script>
+
+
+
+  <!-- =====================================================
+       LÓGICA DE NAVEGACIÓN DE LA PANTALLA PRINCIPAL
+  ====================================================== -->
+
+  <script>
+
+    // -----------------------------------------------------
+    // 1. CONFIGURACIÓN DE LOS NIVELES
+    // -----------------------------------------------------
+
+    const CONFIG_NIVELES = {
+
+      basico: {
+        nombre: "Básico",
+        icono: "🌱",
+        descripcion: "Comienza desde cero y aprende paso a paso.",
+        inicio: 1,
+        fin: 10
+      },
+
+      intermedio: {
+        nombre: "Intermedio",
+        icono: "🚀",
+        descripcion: "Resuelve retos y combina instrucciones.",
+        inicio: 11,
+        fin: 20
+      },
+
+      avanzado: {
+        nombre: "Avanzado",
+        icono: "🏆",
+        descripcion: "Desarrolla algoritmos con mayor dificultad.",
+        inicio: 21,
+        fin: 30
+      }
+
+    };
+
+
+    // -----------------------------------------------------
+    // 2. REFERENCIAS DE ELEMENTOS HTML
+    // -----------------------------------------------------
+
+    const pantallaInicio = document.getElementById("pantallaInicio");
+    const pantallaTemas = document.getElementById("pantallaTemas");
+
+    const tituloNivel = document.getElementById("tituloNivel");
+    const descripcionNivel = document.getElementById("descripcionNivel");
+    const nivelIcono = document.getElementById("nivelIcono");
+
+    const listaTemas = document.getElementById("listaTemas");
+    const contadorTemas = document.getElementById("contadorTemas");
+
+    const btnVolverInicio = document.getElementById("btnVolverInicio");
+
+
+    // -----------------------------------------------------
+    // 3. ESTADO ACTUAL
+    // -----------------------------------------------------
+
+    let nivelSeleccionado = null;
+
+
+    // -----------------------------------------------------
+    // 4. OBTENER LOS TEMAS
+    // -----------------------------------------------------
+
+    function obtenerTemasDelNivel(nivel) {
+
+      const configuracion = CONFIG_NIVELES[nivel];
+
+      if (!configuracion) {
+        return [];
+      }
+
+      // Verificar que los archivos del temario estén cargados.
+      if (!Array.isArray(window.TEMARIO_COMPLETO)) {
+        return [];
+      }
+
+      // Los temas están organizados por su ID.
+      return window.TEMARIO_COMPLETO
+        .filter(tema => {
+          const id = Number(tema.id);
+
+          return (
+            Number.isInteger(id) &&
+            id >= configuracion.inicio &&
+            id <= configuracion.fin
+          );
+        })
+        .sort((a, b) => Number(a.id) - Number(b.id));
+
+    }
+
+
+    // -----------------------------------------------------
+    // 5. ABRIR LA PANTALLA DE TEMAS
+    // -----------------------------------------------------
+
+    function abrirNivel(nivel) {
+
+      const configuracion = CONFIG_NIVELES[nivel];
+
+      if (!configuracion) {
+        return;
+      }
+
+      nivelSeleccionado = nivel;
+
+      const temas = obtenerTemasDelNivel(nivel);
+
+      // Actualizar encabezado.
+      tituloNivel.textContent = "Nivel " + configuracion.nombre;
+      descripcionNivel.textContent = configuracion.descripcion;
+      nivelIcono.textContent = configuracion.icono;
+
+      // Actualizar contador.
+      contadorTemas.textContent = temas.length;
+
+      // Generar tarjetas.
+      renderizarTemas(temas);
+
+      // Cambiar de pantalla.
+      pantallaInicio.hidden = true;
+      pantallaTemas.hidden = false;
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+
+    // -----------------------------------------------------
+    // 6. GENERAR LAS TARJETAS DE LOS TEMAS
+    // -----------------------------------------------------
+
+    function renderizarTemas(temas) {
+
+      listaTemas.innerHTML = "";
+
+      if (temas.length === 0) {
+
+        listaTemas.innerHTML = `
+          <div class="topics-error">
+            <span>⚠️</span>
+            <h3>No se encontraron temas</h3>
+            <p>
+              Verifica que los archivos temario_1.js
+              hasta temario_10.js estén cargados correctamente.
+            </p>
+          </div>
+        `;
+
+        return;
+      }
+
+      temas.forEach((tema, indice) => {
+
+        const numeroTema = Number(tema.id);
+
+        const tarjeta = document.createElement("button");
+
+        tarjeta.type = "button";
+        tarjeta.className = "topic-card";
+
+        tarjeta.dataset.tema = numeroTema;
+
+        const numeroFormateado = String(numeroTema).padStart(2, "0");
+
+        const nombreTema = document.createElement("span");
+        nombreTema.className = "topic-number";
+        nombreTema.textContent = "TEMA " + numeroFormateado;
+
+        const tituloTema = document.createElement("span");
+        tituloTema.className = "topic-name";
+        tituloTema.textContent = tema.nombre || "Tema sin título";
+
+        const descripcionTema = document.createElement("span");
+        descripcionTema.className = "topic-description";
+        descripcionTema.textContent =
+          "10 actividades para desarrollar tus habilidades.";
+
+        const accionTema = document.createElement("span");
+        accionTema.className = "topic-action";
+        accionTema.textContent = "Comenzar tema →";
+
+        tarjeta.append(
+          nombreTema,
+          tituloTema,
+          descripcionTema,
+          accionTema
+        );
+
+        tarjeta.addEventListener("click", () => {
+          abrirTema(numeroTema);
+        });
+
+        listaTemas.appendChild(tarjeta);
+
+      });
+
+    }
+
+
+    // -----------------------------------------------------
+    // 7. ABRIR UN TEMA EN EL ENTORNO DE PROGRAMACIÓN
+    // -----------------------------------------------------
+
+    function abrirTema(numeroTema) {
+
+      const temas = obtenerTemasDelNivel(nivelSeleccionado);
+
+      // Comprobar que el tema pertenece al nivel elegido.
+      const temaValido = temas.some(
+        tema => Number(tema.id) === Number(numeroTema)
+      );
+
+      if (!temaValido) {
+        console.error("El tema seleccionado no pertenece al nivel.");
+        return;
+      }
+
+      // Enviar el ID del tema a curso.html.
+      const parametros = new URLSearchParams({
+        tema: numeroTema,
+        nivel: nivelSeleccionado
+      });
+
+      window.location.href = "curso.html?" + parametros.toString();
+
+    }
+
+
+    // -----------------------------------------------------
+    // 8. VOLVER A LA SELECCIÓN DE NIVELES
+    // -----------------------------------------------------
+
+    function volverInicio() {
+
+      pantallaTemas.hidden = true;
+      pantallaInicio.hidden = false;
+
+      nivelSeleccionado = null;
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+
+    // -----------------------------------------------------
+    // 9. EVENTOS DE LOS TRES NIVELES
+    // -----------------------------------------------------
+
+    document.querySelectorAll(".level-card").forEach(boton => {
+
+      boton.addEventListener("click", () => {
+
+        const nivel = boton.dataset.level;
+
+        abrirNivel(nivel);
+
+      });
+
+    });
+
+
+    // Botón volver.
+    btnVolverInicio.addEventListener("click", volverInicio);
+
+
+    // -----------------------------------------------------
+    // 10. VERIFICACIÓN INICIAL DEL TEMARIO
+    // -----------------------------------------------------
+
+    function verificarTemario() {
+
+      const totalTemas = Array.isArray(window.TEMARIO_COMPLETO)
+        ? window.TEMARIO_COMPLETO.length
+        : 0;
+
+      if (totalTemas !== 30) {
+
+        console.warn(
+          "NEUROBOT: se esperaban 30 temas y se encontraron " +
+          totalTemas + "."
+        );
+
+      } else {
+
+        console.log(
+          "NEUROBOT: los 30 temas se cargaron correctamente."
+        );
+
+      }
+
+    }
+
+    verificarTemario();
+
+  </script>
+
+</body>
+</html>
