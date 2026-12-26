@@ -55,3 +55,8 @@ La revisión de workspaces admite archivos XML Blockly de hasta 256 KiB y un má
 - Aprobación pedagógica: continúa pending-human-review; el harness no convierte la validación técnica en aprobación curricular.
 
 El CI del commit anterior terminó correctamente tanto en push como en pull_request. Se mantuvieron las comprobaciones anteriores: 11/11 seguridad, 300/300 retos y 948 comprobaciones, 17/17 pruebas de endurecimiento, 14 patrones Worker, 20 pruebas de política y 10 pruebas de tema visual.
+
+
+### Banco inicial de medición del Worker
+
+Se añadió un banco reproducible en Chromium con tres cargas representativas (aritmética, listas y texto/memoria), siete repeticiones por carga y registro de tiempo informado por el Worker y pasos interpretados. El CI comprueba 21 ejecuciones y resultados deterministas. Estas métricas son una línea base de laboratorio: no miden el heap real, no calibran dispositivos de bajo rendimiento y no justifican cambiar los límites provisionales. La calibración permanece pendiente de mediciones en hardware objetivo.
