@@ -60,3 +60,8 @@ El workflow `.github/workflows/seguridad-motor.yml` instala Chromium y Playwrigh
 
 - `tests/regresion-bloques.html` ejecuta 14 patrones representativos (salida/texto, matemáticas, condicionales, bucles, listas, búsqueda/ordenación, texto, memoria y sensores) directamente en el Worker.
 - Los 14 patrones no sustituyen fixtures de Blockly generados desde cada uno de los 300 retos; son cobertura representativa del intérprete.
+
+## Auditorías curriculares complementarias
+- [Matriz de compatibilidad de los 300 retos](MATRIZ-COMPATIBILIDAD-RETOS.md): categorías, bloques declarados y candidatos ausentes de la toolbox.
+- [Auditoría estática de validadores](AUDITORIA-VALIDADORES.md): requisitos de comentarios y comparaciones parciales de separadores.
+- Estas auditorías son análisis estáticos; no sustituyen fixtures Blockly de referencia ni regresión funcional individual de los 300 retos.
