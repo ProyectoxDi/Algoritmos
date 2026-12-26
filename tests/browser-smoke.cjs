@@ -221,7 +221,12 @@ const path = require("node:path");
       mimeType: "text/xml",
       buffer: Buffer.from(referenceXml, "utf8")
     });
-    await reviewPage.waitForFunction(() => document.querySelector("#reviewStatus").textContent.includes("XML importado"));
+    await reviewPage.waitForFunction(() => document.querySelector("#xmlImport").value === "", { timeout: 10000 });
+    const importStatus = await reviewPage.locator("#reviewStatus").textContent();
+    console.log("Estado de importación XML: " + importStatus);
+    if (!importStatus.includes("XML importado")) {
+      throw new Error("No se pudo importar XML: " + importStatus + " / " + await reviewPage.locator("#reviewEvidence").textContent());
+    }
     if (!(await reviewPage.locator("#exportXml").isDisabled())) {
       throw new Error("Importar XML no debe conservar aprobación previa.");
     }
@@ -242,7 +247,11 @@ const path = require("node:path");
       mimeType: "text/xml",
       buffer: Buffer.from("<xml><block>", "utf8")
     });
-    await reviewPage.waitForFunction(() => document.querySelector("#reviewStatus").textContent.includes("XML rechazado"));
+    await reviewPage.waitForFunction(() => document.querySelector("#xmlImport").value === "", { timeout: 10000 });
+    const malformedStatus = await reviewPage.locator("#reviewStatus").textContent();
+    if (!malformedStatus.includes("XML rechazado")) {
+      throw new Error("El XML malformado no fue rechazado: " + malformedStatus);
+    }
     if (!(await reviewPage.locator("#exportXml").isDisabled())) {
       throw new Error("Un XML inválido no debe permitir exportación.");
     }
