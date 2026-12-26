@@ -98,10 +98,9 @@ const path = require("node:path");
     const themeErrors = [];
     themePage.on("pageerror", error => themeErrors.push(error.message));
     await themePage.goto("http://127.0.0.1:4173/tests/theme-mode.html");
-    await themePage.waitForFunction(() => !!window.THEME_TEST_RESULT);
-    const themeResult = await themePage.evaluate(() => window.THEME_TEST_RESULT);
-    console.log("Tema visual: " + JSON.stringify(themeResult));
-    if (themeResult.passed !== themeResult.total || themeErrors.length) {
+    const themeResult = await themePage.evaluate(() => window.THEME_TEST_RESULT || null);
+    console.log("Tema visual: " + JSON.stringify({ themeResult, themeErrors }));
+    if (!themeResult || themeResult.passed !== themeResult.total || themeErrors.length) {
       throw new Error(JSON.stringify({ themeResult, themeErrors }, null, 2));
     }
     console.log(themeResult.total + " pruebas de preferencia y alternancia de tema aprobadas.");
