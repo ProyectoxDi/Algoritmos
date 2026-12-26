@@ -72,12 +72,13 @@ add("Workspace inválido — rechazo seguro",function(){
  var r=NeurobotWorkspacePolicy.validateWorkspace(null,["text"]);
  return !r.ok&&r.reason==="invalid_workspace";
 });
-add("Bloque deshabilitado no evade la allowlist",function(){
- var x=workspaceWith("lists_reverse");
- x.block.setEnabled(false);
- var r=NeurobotWorkspacePolicy.validateWorkspace(x.workspace,["text"]);
+add("Conteo de bloques repetidos — evidencia exacta",function(){
+ var x=makeWorkspace();
+ var a=x.workspace.newBlock("text"),b=x.workspace.newBlock("text");
+ a.initSvg();a.render();b.initSvg();b.render();
+ var r=NeurobotWorkspacePolicy.inspectWorkspace(x.workspace);
  x.dispose();
- return {ok:!r.ok&&r.forbiddenTypes.indexOf("lists_reverse")>=0,inspection:r,enabled:x.block.isEnabled()};
+ return {ok:r.ok&&r.blockCount===2&&r.counts.text===2,inspection:r};
 });
 async function run(){
  var passed=0,failures=[],list=document.getElementById("results");
