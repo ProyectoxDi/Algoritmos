@@ -258,6 +258,23 @@ const path = require("node:path");
     console.log("Importación XML: round-trip y validación aprobados; XML malformado rechazado; aprobación pedagógica sigue pendiente.");
 
 
+    const performancePage = await browser.newPage();
+    const performanceErrors = [];
+    performancePage.on("pageerror", error => performanceErrors.push(error.message));
+    await performancePage.goto("http://127.0.0.1:4173/tests/worker-performance.html");
+    await performancePage.locator("#run").click();
+    await performancePage.waitForFunction(() => !!window.WORKER_PERFORMANCE_RESULT, { timeout: 90000 });
+    const performanceResult = await performancePage.evaluate(() => window.WORKER_PERFORMANCE_RESULT);
+    console.log("Rendimiento Worker: " + JSON.stringify(performanceResult));
+    if (!performanceResult.summary || performanceResult.summary.passed !== performanceResult.summary.total ||
+        performanceResult.summary.workerRuns !== 21 || performanceResult.failures.length ||
+        performanceResult.limitsChanged !== false || performanceResult.calibration !== "not-calibrated" ||
+        performanceErrors.length) {
+      throw new Error(JSON.stringify({ performanceResult, performanceErrors }, null, 2));
+    }
+    console.log("Banco de rendimiento: 21 ejecuciones aprobadas; medición registrada sin alterar límites.");
+
+
 
   } finally {
     if (browser) await browser.close();
