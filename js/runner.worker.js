@@ -1,5 +1,5 @@
 importScripts("../vendor/js-interpreter/acorn_interpreter.js");
-var L={steps:100000,time:2000,chunk:1000,bytes:8388608,check:500,code:100000,outputs:500,outChars:4096,array:1000,keys:100};
+var L={steps:100000,time:2000,chunk:1000,bytes:8388608,check:25,code:100000,outputs:500,outChars:4096,array:1000,keys:100};
 var active=null, MEM=["a","b","energia","contador","suma","resultado"], SENS={bateria:15,temperatura:28,distancia:40};
 function result(id,status,extra){var p={type:"RESULT",runId:id,status:status};if(extra)Object.keys(extra).forEach(function(k){p[k]=extra[k];});self.postMessage(p);}
 function clean(v,d,seen){if(v===null||typeof v==="boolean")return v;if(typeof v==="string"){if(v.length>L.outChars)throw Error("Texto demasiado grande.");return v;}if(typeof v==="number"){if(!isFinite(v))throw Error("Número no finito.");return v;}if(d>5||typeof v!=="object")throw Error("Tipo o profundidad no permitidos.");if(seen.has(v))throw Error("Referencia circular.");seen.add(v);var r;if(Array.isArray(v)){if(v.length>L.array)throw Error("Lista demasiado grande.");r=v.map(function(x){return clean(x,d+1,seen);});}else{var ks=Object.keys(v);if(ks.length>L.keys)throw Error("Objeto demasiado grande.");r=Object.create(null);ks.forEach(function(k){if(k!=="__proto__"&&k!=="prototype"&&k!=="constructor")r[k]=clean(v[k],d+1,seen);});}seen.delete(v);return r;}
