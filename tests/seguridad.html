@@ -6,6 +6,9 @@ var cases=[
 {name:"Puente de memoria",code:"memoria.a=7;enviar(memoria.a);",ok:function(r){return r.status==="completed"&&r.memoria.a===7;}},
 {name:"Sin APIs del navegador",code:"enviar(typeof window+'|'+typeof document+'|'+typeof fetch);",ok:function(r){return r.status==="completed"&&r.salidas[0]==="undefined|undefined|undefined";}},
 {name:"Bucle infinito limitado",code:"while(true){}",timeout:8000,ok:function(r){return r.status==="step_limit"||r.status==="timeout";}},
+{name:"Bomba de memoria limitada",code:"var x='x';while(true){x=x+x;}",timeout:8000,ok:function(r){return r.status==="memory_limit"||r.status==="step_limit"||r.status==="timeout";}},
+{name:"Sin APIs del Worker anfitrión",code:"enviar(typeof self+'|'+typeof postMessage+'|'+typeof importScripts+'|'+typeof XMLHttpRequest);",ok:function(r){return r.status==="completed"&&r.salidas[0]==="undefined|undefined|undefined|undefined";}},
+{name:"Límite de tamaño de código",code:new Array(100002).join(" "),ok:function(r){return r.status==="invalid_data";}},
 {name:"Límite de salidas",code:"for(var i=0;i<501;i++){enviar(i);}",ok:function(r){return r.status==="runtime_error"&&/límite de salidas/i.test(r.message);}},
 {name:"Error de sintaxis",code:"var = ;",ok:function(r){return r.status==="syntax_error";}},
 {name:"Cancelar ejecución",code:"while(true){}",timeout:3000,after:function(w,id){setTimeout(function(){w.postMessage({type:"CANCEL",runId:id});},40);},ok:function(r){return r.status==="cancelled";}}
