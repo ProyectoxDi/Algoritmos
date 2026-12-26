@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regresión curricular NEUROBOT</title>
+<style>
+body{font:16px system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;background:#0f172a;color:#e2e8f0}
+h1{font-size:1.5rem}#summary{font-weight:700;margin:1rem 0}li{padding:.35rem 0}li.fail{color:#fca5a5}li.pass{color:#86efac}
+</style>
+<script src="../temario_1.js"></script><script src="../temario_2.js"></script>
+<script src="../temario_3.js"></script><script src="../temario_4.js"></script>
+<script src="../temario_5.js"></script><script src="../temario_6.js"></script>
+<script src="../temario_7.js"></script><script src="../temario_8.js"></script>
+<script src="../temario_9.js"></script><script src="../temario_10.js"></script>
+</head>
+<body>
+<h1>Regresión de integridad curricular — NEUROBOT</h1>
+<p>Comprueba estructura, metadatos y contrato de los validadores de los 300 retos.</p>
+<div id="summary">Ejecutando…</div><ol id="results"></ol>
+<script>
+(function(){
+  var topics=window.TEMARIO_COMPLETO||[];
+  var results=[];
+  var total=0;
+  function add(name,ok,detail){
+    results.push({name:name,ok:!!ok,detail:detail||""});
+  }
+  add("30 temas cargados",topics.length===30,"Detectados: "+topics.length);
+  var topicIds={};
+  topics.forEach(function(topic,ti){
+    var topicOk=!!topic&&Number.isInteger(topic.id)&&!!topic.nombre&&Array.isArray(topic.niveles)&&topic.niveles.length===10;
+    add("Tema "+(topic&&topic.id||ti+1)+" — estructura",topicOk,"Debe tener ID, nombre y 10 retos.");
+    if(topic&&topic.id!=null){
+      if(topicIds[topic.id]) add("Tema "+topic.id+" — ID único",false,"ID duplicado.");
+      topicIds[topic.id]=true;
+    }
+    (topic&&Array.isArray(topic.niveles)?topic.niveles:[]).forEach(function(level,li){
+      total++;
+      var prefix="T"+(topic.id||ti+1)+"-R"+(level.numero||li+1);
+      var metadata=!!level&&Number.isInteger(level.numero)&&!!level.title&&!!level.desc&&!!level.goal;
+      add(prefix+" — contenido básico",metadata,"Título, descripción, objetivo y número.");
+      var hint=level&&level.pista;
+      var hintOk=!!hint&&Array.isArray(hint.categorias)&&hint.categorias.length>0&&
+        Array.isArray(hint.bloques)&&hint.bloques.length>0&&
+        Array.isArray(hint.pasos)&&hint.pasos.length>0&&!!hint.tip;
+      add(prefix+" — pista estructurada",hintOk,"Categorías, bloques, pasos y consejo.");
+      var validatorOk=!!level&&typeof level.validar==="function";
+      if(validatorOk){
+        try{
+          var result=level.validar([], "", Object.create(null));
+          validatorOk=typeof result==="boolean";
+          if(!validatorOk) add(prefix+" — contrato del validador",false,"El validador no devolvió booleano con entrada neutral.");
+          else add(prefix+" — contrato del validador",true,"Invocable; resultado booleano.");
+        }catch(error){
+          validatorOk=false;
+          add(prefix+" — contrato del validador",false,String(error&&error.message||error));
+        }
+      }else add(prefix+" — contrato del validador",false,"Falta función validar.");
+    });
+  });
+  var failures=results.filter(function(x){return !x.ok;});
+  var summary=document.getElementById("summary");
+  summary.textContent=failures.length===0&&total===300
+    ? "300 / 300 retos inspeccionados; "+results.length+" comprobaciones aprobadas."
+    : "FALLO: "+failures.length+" comprobaciones; retos detectados: "+total+" / 300.";
+  var list=document.getElementById("results");
+  results.forEach(function(item){
+    var li=document.createElement("li");
+    li.className=item.ok?"pass":"fail";
+    li.textContent=(item.ok?"APROBADO — ":"FALLIDO — ")+item.name+(item.detail?" ("+item.detail+")":"");
+    list.appendChild(li);
+  });
+  window.REGRESSION_RESULT={total:total,checks:results.length,failures:failures.map(function(x){return x.name+": "+x.detail;}),summary:summary.textContent};
+})();
+</script>
+</body>
+</html>
