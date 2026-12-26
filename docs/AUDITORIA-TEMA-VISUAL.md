@@ -26,3 +26,16 @@ Implementar el cambio como una capa de presentación independiente:
 6. Verificar Blockly (fondo del workspace, toolbox, flyout, menús, campos, scrollbars y diálogos) en Chromium y al menos otro navegador.
 
 No se modificó el tema de producción en esta entrega: la solicitud fue auditar su existencia. La implementación debe tratarse como un bloque separado y probarse sin alterar la superficie de seguridad del motor.
+
+
+## Implementación en la rama de trabajo
+
+La auditoría dio lugar a una implementación inicial en `feat/fase-1-motor-seguro`:
+
+- `js/theme.js` aplica la preferencia del sistema al primer ingreso y permite alternar entre claro y oscuro.
+- La preferencia manual se guarda bajo la clave local `neurobot-theme`; no se guardan datos del reto ni del workspace.
+- `curso.html` incluye un control accesible con nombre, estado `aria-pressed` y foco visible.
+- `style.css` define tokens semánticos para las superficies de la aplicación, el editor y los elementos principales de Blockly.
+- `tests/theme-mode.html` y el smoke test de Chromium comprueban la alternancia y la integración con el curso.
+
+Estado: implementado en la rama, pendiente de ejecución CI y revisión visual de contraste en dispositivos/navegadores adicionales. No está desplegado en `main` mientras el PR siga sin fusionar.
