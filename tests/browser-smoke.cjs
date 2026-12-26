@@ -48,6 +48,18 @@ const path = require("node:path");
       throw new Error(JSON.stringify({ regression, regressionErrors }, null, 2));
     }
     console.log("300 retos: estructura, pistas y contratos de validadores inspeccionados.");
+
+    const blocksPage = await browser.newPage();
+    const blocksErrors = [];
+    blocksPage.on("pageerror", error => blocksErrors.push(error.message));
+    await blocksPage.goto("http://127.0.0.1:4173/tests/regresion-bloques.html");
+    await blocksPage.waitForFunction(() => !!window.BLOCK_REGRESSION_RESULT, { timeout: 90000 });
+    const blockRegression = await blocksPage.evaluate(() => window.BLOCK_REGRESSION_RESULT);
+    console.log("Compatibilidad de bloques: " + JSON.stringify(blockRegression));
+    if (blockRegression.passed !== blockRegression.total || blocksErrors.length) {
+      throw new Error(JSON.stringify({ blockRegression, blocksErrors }, null, 2));
+    }
+    console.log(blockRegression.total + " patrones de bloques ejecutados en el Worker real.");
   } finally {
     if (browser) await browser.close();
     server.kill();
