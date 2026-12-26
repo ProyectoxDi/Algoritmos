@@ -77,6 +77,23 @@ const path = require("node:path");
     }
     console.log("Blockly fijado; disponibilidad y generadores inspeccionados sin errores.");
 
+    const policyPage = await browser.newPage();
+    const policyErrors = [];
+    policyPage.on("pageerror", error => policyErrors.push(error.message));
+    policyPage.on("requestfailed", request => {
+      if (request.url().includes("unpkg.com/blockly@13.5.1/")) {
+        policyErrors.push("No se pudo cargar " + request.url());
+      }
+    });
+    await policyPage.goto("http://127.0.0.1:4173/tests/workspace-policy.html", { waitUntil: "networkidle" });
+    await policyPage.waitForFunction(() => !!window.WORKSPACE_POLICY_RESULT, { timeout: 90000 });
+    const workspacePolicy = await policyPage.evaluate(() => window.WORKSPACE_POLICY_RESULT);
+    console.log("Política de workspace: " + JSON.stringify(workspacePolicy));
+    if (workspacePolicy.passed !== workspacePolicy.total || policyErrors.length) {
+      throw new Error(JSON.stringify({ workspacePolicy, policyErrors }, null, 2));
+    }
+    console.log(workspacePolicy.total + " pruebas de evidencia y allowlist Blockly aprobadas.");
+
   } finally {
     if (browser) await browser.close();
     server.kill();
