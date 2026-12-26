@@ -44,10 +44,10 @@ const path = require("node:path");
     await regressionPage.waitForFunction(() => !!window.REGRESSION_RESULT);
     const regression = await regressionPage.evaluate(() => window.REGRESSION_RESULT);
     console.log("Regresión curricular: " + JSON.stringify(regression));
-    if (regression.total !== 300 || regression.failures.length || regressionErrors.length) {
+    if (regression.total !== 300 || regression.failures.length || regressionErrors.length || regression.hardeningPassed !== regression.hardeningTotal || regression.hardeningTotal !== 17) {
       throw new Error(JSON.stringify({ regression, regressionErrors }, null, 2));
     }
-    console.log("300 retos: estructura, pistas y contratos de validadores inspeccionados.");
+    console.log("300 retos: estructura, pistas y contratos; endurecimiento: " + regression.hardeningPassed + "/" + regression.hardeningTotal + ".");
 
     const blocksPage = await browser.newPage();
     const blocksErrors = [];
