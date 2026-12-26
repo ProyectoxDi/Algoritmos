@@ -60,6 +60,7 @@
   var xmlImport = document.getElementById("xmlImport");
   var approvedChallenge = null;
   var sourceKind = "manual-workspace";
+  var suppressWorkspaceChanges = false;
   var MAX_XML_BYTES = 256 * 1024;
   var MAX_IMPORTED_BLOCKS = 300;
   var status = document.getElementById("reviewStatus");
@@ -252,6 +253,7 @@
         if (xmlDom.querySelectorAll("*").length > MAX_IMPORTED_BLOCKS * 8) {
           throw new Error("El documento contiene demasiados nodos.");
         }
+        suppressWorkspaceChanges = true;
         workspace.clear();
         Blockly.Xml.domToWorkspace(xmlDom, workspace);
         var inspection = NeurobotWorkspacePolicy.inspectWorkspace(workspace);
@@ -259,6 +261,7 @@
           workspace.clear();
           throw new Error("El XML debe contener entre 1 y " + MAX_IMPORTED_BLOCKS + " bloques Blockly válidos.");
         }
+        suppressWorkspaceChanges = false;
         sourceKind = "imported-xml";
         resetApproval("XML importado. Todavía no está aprobado: ejecuta el Worker y el validador del reto.");
         evidence.textContent = JSON.stringify({
@@ -271,11 +274,14 @@
           executionApproval: "not-run"
         }, null, 2);
       } catch (error) {
+        suppressWorkspaceChanges = true;
         workspace.clear();
+        suppressWorkspaceChanges = false;
         sourceKind = "imported-xml";
         resetApproval("XML rechazado. Importa un XML Blockly válido y vuelve a intentarlo.");
         evidence.textContent = "Importación rechazada: " + error.message;
       } finally {
+        suppressWorkspaceChanges = false;
         xmlImport.value = "";
       }
     };
@@ -362,7 +368,7 @@
     evidence.textContent = "Todavía no hay una solución validada.";
   });
   workspace.addChangeListener(function (event) {
-    if (event.isUiEvent) return;
+    if (event.isUiEvent || suppressWorkspaceChanges) return;
     resetApproval("Workspace modificado. Ejecuta otra vez antes de exportar.");
   });
 
