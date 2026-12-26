@@ -58,3 +58,5 @@ El workflow `.github/workflows/seguridad-motor.yml` instala Chromium y Playwrigh
 - La regresión funcional completa requiere disponer de una solución de referencia reproducible (workspace XML o JavaScript generado) para cada reto. No se deben inventar esas soluciones ni convertir las pistas en oráculos sin revisión.
 - El smoke test de seguridad (11 casos) y esta auditoría curricular se ejecutan en Chromium mediante `tests/browser-smoke.cjs`.
 
+- `tests/regresion-bloques.html` ejecuta 14 patrones representativos (salida/texto, matemáticas, condicionales, bucles, listas, búsqueda/ordenación, texto, memoria y sensores) directamente en el Worker.
+- Los 14 patrones no sustituyen fixtures de Blockly generados desde cada uno de los 300 retos; son cobertura representativa del intérprete.
