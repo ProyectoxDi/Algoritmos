@@ -1,6 +1,6 @@
 # Matriz de compatibilidad curricular — NEUROBOT
 
-**Base auditada:** rama `feat/fase-1-motor-seguro`, commit `f8c62d6499861b8e6fc4d99c9ad38eae9a20440c`.  
+**Rama de trabajo:** `feat/fase-1-motor-seguro`.  
 **Alcance:** inventario estático de 300 retos, categorías y bloques descritos en las pistas, comparado con la toolbox y generadores definidos en `curso.html`. No es una prueba de solución funcional ni certifica que un reto pueda completarse.
 
 ## Resultado ejecutivo
@@ -10,8 +10,9 @@
 - **99/300** pistas incluyen al menos un bloque concreto en `pista.bloques`; los restantes 201 tienen ese inventario vacío. La categoría pedagógica por sí sola no permite deducir qué bloque exacto debe estar disponible.
 - La toolbox contiene 8 bloques personalizados con definición y generador: `nb_comentario`, `nb_separador`, `nb_enviar`, `nb_guardar_var`, `nb_sumar_var`, `nb_leer_var`, `nb_sensor`, `nb_accion`.
 - Bloques estándar actualmente expuestos en la toolbox: `text`, `text_join`, `text_length`, `text_changeCase`, `text_isEmpty`, `text_trim`, `math_number`, `math_arithmetic`, `math_single`, `math_round`, `math_modulo`, `math_constrain`, `math_random_int`, `controls_if`, `logic_compare`, `logic_operation`, `logic_negate`, `logic_boolean`, `logic_ternary`, `controls_repeat_ext`, `controls_whileUntil`, `controls_for`, `controls_flow_statements`, `lists_create_with`, `lists_length`, `lists_isEmpty`, `lists_getIndex`, `lists_setIndex`, `lists_indexOf`, `lists_sort`.
-- Se identifican **8 tipos estándar ausentes de la toolbox** que deben revisarse contra los retos y la versión efectiva de Blockly: `lists_repeat`, `lists_reverse`, `lists_split`, `lists_getSublist`, `math_on_list`, `text_charAt`, `text_getSubstring`, `text_indexOf`.
-- La importación de Blockly en `curso.html` usa URLs CDN sin versión explícita. Por tanto, esta auditoría no afirma que los generadores de los 8 tipos ausentes estén presentes en la versión cargada en producción. La versión debe fijarse antes de certificar compatibilidad reproducible.
+- Se mantienen **8 tipos estándar candidatos** para revisión curricular: `lists_repeat`, `lists_reverse`, `lists_split`, `lists_getSublist`, `math_on_list`, `text_charAt`, `text_getSubstring`, `text_indexOf`. Son candidatos inferidos, no requisitos confirmados ni bloques habilitados automáticamente.
+- Los candidatos corresponden a **34 asociaciones en 32 retos distintos**; algunos retos se asocian a más de un tipo. Se corrigieron inferencias previas de `text_charAt` en T2-N3, T23-N5 y T26-N5, y se incorporó `math_on_list` en T30-N8.
+- `curso.html` fija ahora las cuatro importaciones de Blockly en **13.5.1**. `tests/blockly-compat.html` verifica definición, inicialización y generador de cada candidato; `tests/browser-smoke.cjs` ejecuta esa comprobación en Chromium. La prueba debe considerarse pendiente hasta que CI confirme el resultado del commit que contiene la corrección del test.
 
 ## Bloques ausentes: señales de uso detectadas
 
@@ -34,7 +35,8 @@ Las cifras siguientes son coincidencias heurísticas con título, objetivo y pas
 2. **Bloques declarados** = `pista.bloques`; se conserva el texto original, incluidos multiplicadores y descripciones didácticas.
 3. **Candidato ausente** = heurística sobre título/objetivo/pasos. Debe validarse leyendo el reto y el validador antes de modificar la toolbox.
 4. Un bloque puede ser requerido por el objetivo aunque no aparezca en `pista.bloques`; por eso no se interpreta el inventario de pistas como cobertura exhaustiva.
-5. Los bloques estándar de Blockly no tienen generadores propios en `curso.html`; dependen de la versión externa cargada. Los ocho bloques `nb_*` sí están definidos y tienen generador local.
+5. Los bloques estándar de Blockly dependen de los generadores incluidos en la versión externa fijada (13.5.1). Los ocho bloques `nb_*` sí están definidos y tienen generador local.
+6. La prueba de compatibilidad no convierte la ausencia de un tipo en fallo: registra los tipos no disponibles por separado. Solo fallan errores de carga, inicialización o generación de tipos presentes. Ningún candidato se añade a la toolbox por esta auditoría.
 
 ## Matriz completa
 
