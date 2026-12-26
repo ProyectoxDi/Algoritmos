@@ -115,7 +115,12 @@ const path = require("node:path");
       }
     });
     await courseThemePage.emulateMedia({ colorScheme: "dark" });
-    await courseThemePage.addInitScript(() => localStorage.removeItem("neurobot-theme"));
+    await courseThemePage.addInitScript(() => {
+      if (!sessionStorage.getItem("neurobot-theme-test-started")) {
+        localStorage.removeItem("neurobot-theme");
+        sessionStorage.setItem("neurobot-theme-test-started", "1");
+      }
+    });
     await courseThemePage.goto("http://127.0.0.1:4173/curso.html", { waitUntil: "networkidle" });
     await courseThemePage.waitForFunction(() => !!document.querySelector(".blocklyMainBackground"));
     const initialCourseTheme = await courseThemePage.evaluate(() => ({
