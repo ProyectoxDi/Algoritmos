@@ -211,6 +211,44 @@ const path = require("node:path");
     }
     console.log("T16-N4/T16-N8: propuestas ejecutadas y validadas; aprobación pedagógica sigue pendiente.");
 
+    const referenceEvidence = await reviewPage.locator("#reviewEvidence").textContent();
+    const referenceXml = JSON.parse(referenceEvidence).workspaceXml;
+    if (!referenceXml || referenceXml.indexOf("<xml") === -1) {
+      throw new Error("No se pudo obtener XML real desde el workspace de referencia.");
+    }
+    await reviewPage.locator("#xmlImport").setInputFiles({
+      name: "t16-n8-import.xml",
+      mimeType: "text/xml",
+      buffer: Buffer.from(referenceXml, "utf8")
+    });
+    await reviewPage.waitForFunction(() => document.querySelector("#reviewStatus").textContent.includes("XML importado"));
+    if (!(await reviewPage.locator("#exportXml").isDisabled())) {
+      throw new Error("Importar XML no debe conservar aprobación previa.");
+    }
+    const importedEvidence = JSON.parse(await reviewPage.locator("#reviewEvidence").textContent());
+    if (importedEvidence.source !== "imported-xml" || importedEvidence.executionApproval !== "not-run") {
+      throw new Error("La evidencia de importación no identifica correctamente el estado pendiente.");
+    }
+    await reviewPage.locator("#runReview").click();
+    await reviewPage.waitForFunction(() => !document.querySelector("#runReview").disabled, { timeout: 20000 });
+    const importedValidation = JSON.parse(await reviewPage.locator("#reviewEvidence").textContent());
+    if (!importedValidation.passed || importedValidation.source !== "imported-xml" ||
+        importedValidation.pedagogicalApproval !== "pending-human-review" ||
+        (await reviewPage.locator("#exportXml").isDisabled())) {
+      throw new Error("El XML importado no completó correctamente la validación del Worker.");
+    }
+    await reviewPage.locator("#xmlImport").setInputFiles({
+      name: "malformed.xml",
+      mimeType: "text/xml",
+      buffer: Buffer.from("<xml><block>", "utf8")
+    });
+    await reviewPage.waitForFunction(() => document.querySelector("#reviewStatus").textContent.includes("XML rechazado"));
+    if (!(await reviewPage.locator("#exportXml").isDisabled())) {
+      throw new Error("Un XML inválido no debe permitir exportación.");
+    }
+    console.log("Importación XML: round-trip y validación aprobados; XML malformado rechazado; aprobación pedagógica sigue pendiente.");
+
+
 
   } finally {
     if (browser) await browser.close();
