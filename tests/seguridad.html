@@ -7,7 +7,7 @@ var cases=[
 {name:"Sin APIs del navegador",code:"enviar(typeof window.document+'|'+typeof window.localStorage+'|'+typeof window.fetch+'|'+typeof self.postMessage+'|'+typeof self.importScripts+'|'+typeof XMLHttpRequest);",ok:function(r){return r.status==="completed"&&r.salidas[0]==="undefined|undefined|undefined|undefined|undefined|undefined";}},
 {name:"Bucle infinito limitado",code:"while(true){}",timeout:8000,ok:function(r){return r.status==="step_limit"||r.status==="timeout";}},
 {name:"Bomba de memoria limitada",code:"var x='x';while(true){x=x+x;}",timeout:8000,ok:function(r){return r.status==="memory_limit"||r.status==="step_limit"||r.status==="timeout";}},
-{name:"Sin APIs del Worker anfitrión",code:"enviar(typeof self+'|'+typeof postMessage+'|'+typeof importScripts+'|'+typeof XMLHttpRequest);",ok:function(r){return r.status==="completed"&&r.salidas[0]==="undefined|undefined|undefined|undefined";}},
+ {name:"Sin APIs del Worker anfitrión",code:"enviar(typeof self.postMessage+'|'+typeof self.importScripts+'|'+typeof postMessage+'|'+typeof importScripts+'|'+typeof XMLHttpRequest);",ok:function(r){return r.status==="completed"&&r.salidas[0]==="undefined|undefined|undefined|undefined|undefined";}},
 {name:"Constructor dinámico confinado al intérprete",code:"enviar(Function('return typeof window.document + \"|\" + typeof window.fetch')());",ok:function(r){return r.status==="completed"&&r.salidas[0]==="undefined|undefined";}},
 {name:"Límite de tamaño de código",code:new Array(100002).join(" "),ok:function(r){return r.status==="invalid_data";}},
 {name:"Límite de salidas",code:"for(var i=0;i<501;i++){enviar(i);}",ok:function(r){return r.status==="runtime_error"&&/límite de salidas/i.test(r.message);}},
