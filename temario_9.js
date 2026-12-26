@@ -27,7 +27,7 @@ window.TEMARIO_COMPLETO.push(
           ],
           tip: "Asegúrate de respetar las mayúsculas exactas."
         },
-        validar: (s, code) => code.includes("// Nota:") && s.length === 2 && String(s[0]).trim() === "NEUROBOT ONLINE" && String(s[1]).includes("─")
+        validar: (s, code, memoria, sensores, blockTypes) => Array.isArray(blockTypes) && blockTypes.indexOf("nb_comentario") !== -1 && s.length === 2 && String(s[0]).trim() === "NEUROBOT ONLINE" && String(s[1]) === "──────────"
       },
       {
         numero: 2,
@@ -215,7 +215,7 @@ window.TEMARIO_COMPLETO.push(
           ],
           tip: "Escribe MISION COMPLETADA en mayúsculas y sin tilde. ¡Eres un programador estrella!"
         },
-        validar: (s, code) => code.includes("// Nota:") && s.length === 3 && s[0] === "PULSO" && String(s[1]).includes("─") && String(s[2]).trim() === "MISION COMPLETADA"
+        validar: (s, code, memoria, sensores, blockTypes) => Array.isArray(blockTypes) && blockTypes.indexOf("nb_comentario") !== -1 && s.length === 3 && s[0] === "PULSO" && String(s[1]) === "──────────" && String(s[2]).trim() === "MISION COMPLETADA"
       }
     ]
   },
