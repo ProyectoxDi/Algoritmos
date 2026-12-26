@@ -59,6 +59,37 @@ h1{font-size:1.5rem}#summary{font-weight:700;margin:1rem 0}li{padding:.35rem 0}l
       }else add(prefix+" — contrato del validador",false,"Falta función validar.");
     });
   });
+
+  var hardeningPassed=0, hardeningTotal=0;
+  function hardening(name,topicId,levelNo,outputs,code,types,expected){
+    hardeningTotal++;
+    var topic=topics.find(function(t){return t.id===topicId;});
+    var level=topic&&topic.niveles.find(function(n){return n.numero===levelNo;});
+    var actual=false;
+    try{actual=!!level&&level.validar(outputs,code,{}, {},types)===true;}catch(e){actual=false;}
+    var ok=actual===expected;
+    if(ok)hardeningPassed++;
+    add("Endurecimiento — "+name,ok,"Esperado "+expected+", obtenido "+actual+".");
+  }
+  var fakeComment='var texto = "// Nota:";';
+  hardening("T1-N7 comentario literal",1,7,["Listo"],fakeComment,[],false);
+  hardening("T1-N7 bloque nota",1,7,["Listo"],"",["nb_comentario"],true);
+  hardening("T25-N1 comentario literal",25,1,["NEUROBOT ONLINE","──────────"],fakeComment,[],false);
+  hardening("T25-N1 bloque nota",25,1,["NEUROBOT ONLINE","──────────"],"",["nb_comentario"],true);
+  hardening("T25-N10 comentario literal",25,10,["PULSO","──────────","MISION COMPLETADA"],fakeComment,[],false);
+  hardening("T25-N10 bloque nota",25,10,["PULSO","──────────","MISION COMPLETADA"],"",["nb_comentario"],true);
+  hardening("T30-N10 comentario literal",30,10,["AVANZAR","GIRAR","PULSO","──────────","GRAN MAESTRO"],fakeComment,[],false);
+  hardening("T30-N10 bloque nota",30,10,["AVANZAR","GIRAR","PULSO","──────────","GRAN MAESTRO"],"",["nb_comentario"],true);
+  hardening("T1-N4 separador parcial",1,4,["Inicio","texto ────────── adicional","Fin"],"",[],false);
+  hardening("T1-N4 separador exacto",1,4,["Inicio","──────────","Fin"],"",[],true);
+  hardening("T1-N10 separador parcial",1,10,[3,2,1,"DESPEGUE","────────── extra"],"",[],false);
+  hardening("T1-N10 separador exacto",1,10,[3,2,1,"DESPEGUE","──────────"],"",[],true);
+  hardening("T11-N5 separadores parciales",11,5,["─ uno","dos ─","─ tres"],"",[],false);
+  hardening("T11-N5 separadores exactos",11,5,["──────────","──────────","──────────"],"",[],true);
+  hardening("T25-N1 separador parcial",25,1,["NEUROBOT ONLINE","prefijo ────────── sufijo"],"",["nb_comentario"],false);
+  hardening("T25-N10 separador parcial",25,10,["PULSO","prefijo ────────── sufijo","MISION COMPLETADA"],"",["nb_comentario"],false);
+  hardening("T30-N10 separador parcial",30,10,["AVANZAR","GIRAR","PULSO","prefijo ────────── sufijo","GRAN MAESTRO"],"",["nb_comentario"],false);
+
   var failures=results.filter(function(x){return !x.ok;});
   var summary=document.getElementById("summary");
   summary.textContent=failures.length===0&&total===300
@@ -71,7 +102,7 @@ h1{font-size:1.5rem}#summary{font-weight:700;margin:1rem 0}li{padding:.35rem 0}l
     li.textContent=(item.ok?"APROBADO — ":"FALLIDO — ")+item.name+(item.detail?" ("+item.detail+")":"");
     list.appendChild(li);
   });
-  window.REGRESSION_RESULT={total:total,checks:results.length,failures:failures.map(function(x){return x.name+": "+x.detail;}),summary:summary.textContent};
+  window.REGRESSION_RESULT={total:total,checks:results.length,failures:failures.map(function(x){return x.name+": "+x.detail;}),hardeningPassed:hardeningPassed,hardeningTotal:hardeningTotal,summary:summary.textContent};
 })();
 </script>
 </body>
