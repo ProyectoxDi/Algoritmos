@@ -22,6 +22,12 @@ La política es una primitiva técnica y todavía **no se conecta a `ejecutarCod
 - Una allowlist ausente y un workspace inválido fallan de forma cerrada.
 - El conteo de tipos repetidos coincide con los bloques reales del workspace.
 
+## Verificación automatizada
+
+La ejecución Chromium del commit `228cd31469c668ac0fafbbae01ade08fffaed7ee` aprobó **20/20 pruebas** de evidencia y allowlist. El job también mantuvo aprobadas las 11 pruebas de seguridad, las 931 comprobaciones estructurales de los 300 retos, los 14 patrones del Worker y los 8 generadores candidatos de Blockly.
+
+Esta aprobación cubre la primitiva de inspección y la detección de tipos en workspaces sintéticos. No equivale a fixtures curriculares de referencia ni a una activación de la política en producción.
+
 ## Criterio para fixtures curriculares reales
 
 Para convertir una entrada del inventario en fixture de referencia deben reunirse, por reto:
