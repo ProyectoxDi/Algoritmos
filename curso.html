@@ -6,6 +6,7 @@
   <title>Neurobot — Entorno de Programación</title>
 
   <link rel="stylesheet" href="style.css" />
+  <script src="js/theme.js"></script>
 
   <!-- Blockly fijado: no usar alias latest ni rangos flotantes. -->
   <script src="https://unpkg.com/blockly@13.5.1/blockly_compressed.js"></script>
@@ -47,19 +48,11 @@
           onclick="volverASeleccionTemas()"
           title="Volver a la selección de temas"
           aria-label="Volver a la selección de temas"
-          style="
-            padding: 9px 14px;
-            border: 1px solid #475569;
-            border-radius: 9px;
-            background: #1e293b;
-            color: #f8fafc;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-          "
         >
           ← Temas
         </button>
+
+        <button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false" aria-label="Cambiar tema visual">☀️ Modo claro</button>
 
         <label>
           Tema:
@@ -230,6 +223,9 @@
 
 
   <script>
+
+    // La preferencia visual se inicializa antes de crear el workspace Blockly.
+    NeurobotTheme.init();
 
     // =========================================================================
     // 1. DEFINICIÓN DE BLOQUES PERSONALIZADOS DE NEUROBOT
