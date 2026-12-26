@@ -135,6 +135,12 @@ const path = require("node:path");
       throw new Error(JSON.stringify({ initialCourseTheme, changedCourseTheme, courseThemeErrors }, null, 2));
     }
     console.log("Tema del curso alterna sin errores de carga de Blockly.");
+    await courseThemePage.reload({ waitUntil: "networkidle" });
+    const persistedCourseTheme = await courseThemePage.evaluate(() => document.documentElement.getAttribute("data-theme"));
+    if (persistedCourseTheme !== "light") {
+      throw new Error("La preferencia manual no prevaleció tras recargar el curso: " + persistedCourseTheme);
+    }
+    console.log("La preferencia manual del tema persiste tras recargar.");
 
     const homeThemePage = await browser.newPage();
     const homeThemeErrors = [];
