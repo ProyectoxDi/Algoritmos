@@ -1,7 +1,7 @@
 # Estado de avance — Fase 1 NEUROBOT
 
 **Rama:** feat/fase-1-motor-seguro  
-**Última verificación:** pendiente de CI del bloque de importación XML  
+**Última verificación:** commit c06afaf577a103ee86e367c42197fa0eef0efb3b; CI push y pull_request aprobados  
 **Estado de integración:** PR #1 abierto como borrador; main no se ha modificado.
 
 ## Resumen cuantificado
@@ -43,3 +43,15 @@ El porcentaje de completitud de esta lista de trabajo es 66,7 %. No equivale a d
 ### Nueva cobertura del harness XML
 
 La revisión de workspaces admite archivos XML Blockly de hasta 256 KiB y un máximo de 300 bloques. Un XML importado invalida cualquier aprobación anterior y exige nueva ejecución en el Worker y el validador del reto. XML malformados, vacíos, excesivos o sin bloques válidos se rechazan. La aprobación pedagógica continúa separada del resultado técnico.
+
+
+### Evidencia del bloque de importación XML (CI Chromium)
+
+- Importación de XML Blockly de referencia: aprobada.
+- Al importar, se invalida la aprobación técnica anterior y se exige volver a ejecutar el Worker y el validador.
+- XML malformado: rechazado; exportación permanece deshabilitada.
+- Límites: 256 KiB por archivo y 300 bloques por workspace.
+- Round-trip XML → workspace → Worker/validador: aprobado.
+- Aprobación pedagógica: continúa pending-human-review; el harness no convierte la validación técnica en aprobación curricular.
+
+El CI del commit anterior terminó correctamente tanto en push como en pull_request. Se mantuvieron las comprobaciones anteriores: 11/11 seguridad, 300/300 retos y 948 comprobaciones, 17/17 pruebas de endurecimiento, 14 patrones Worker, 20 pruebas de política y 10 pruebas de tema visual.
