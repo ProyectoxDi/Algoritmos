@@ -36,8 +36,9 @@
   <main class="review-panel">
     <div id="reviewWorkspace"></div>
     <div class="review-actions">
+      <button id="loadCandidate" type="button">Cargar solución propuesta</button>
       <button id="runReview" type="button">Ejecutar y validar</button>
-      <button id="exportXml" type="button" disabled>Exportar XML validado</button>
+      <button id="exportXml" type="button" disabled>Exportar XML validado para revisión</button>
       <button id="clearWorkspace" type="button">Limpiar workspace</button>
     </div>
     <p id="reviewStatus" role="status" aria-live="polite">Carga Blockly para comenzar.</p>
@@ -51,6 +52,7 @@
   "use strict";
   var select = document.getElementById("challengeSelect");
   var runButton = document.getElementById("runReview");
+  var loadCandidateButton = document.getElementById("loadCandidate");
   var exportButton = document.getElementById("exportXml");
   var clearButton = document.getElementById("clearWorkspace");
   var status = document.getElementById("reviewStatus");
@@ -148,6 +150,75 @@
     });
   }
 
+  function createNumber(value) {
+    var block = workspace.newBlock("math_number");
+    block.setFieldValue(String(value), "NUM");
+    block.initSvg();
+    block.render();
+    return block;
+  }
+
+  function connectValue(parent, inputName, child) {
+    parent.getInput(inputName).connection.connect(child.outputConnection);
+  }
+
+  function loadCandidate(id) {
+    workspace.clear();
+    var save = workspace.newBlock("nb_guardar_var");
+    save.setFieldValue("a", "VAR");
+    save.initSvg();
+    save.render();
+
+    if (id === "T16-N4") {
+      var repeat = workspace.newBlock("lists_repeat");
+      repeat.initSvg();
+      repeat.render();
+      connectValue(repeat, "ITEM", createNumber(5));
+      connectValue(repeat, "NUM", createNumber(4));
+      connectValue(save, "VAL", repeat);
+    } else if (id === "T16-N8") {
+      var list = workspace.newBlock("lists_create_with");
+      var mutation = document.createElement("mutation");
+      mutation.setAttribute("items", "3");
+      list.domToMutation(mutation);
+      list.initSvg();
+      list.render();
+      connectValue(list, "ADD0", createNumber(1));
+      connectValue(list, "ADD1", createNumber(2));
+      connectValue(list, "ADD2", createNumber(3));
+      connectValue(save, "VAL", list);
+    } else {
+      throw new Error("No existe una propuesta para " + id);
+    }
+
+    var output = workspace.newBlock("nb_enviar");
+    output.initSvg();
+    output.render();
+    var read = workspace.newBlock("nb_leer_var");
+    read.setFieldValue("a", "VAR");
+    read.initSvg();
+    read.render();
+
+    if (id === "T16-N8") {
+      var reverse = workspace.newBlock("lists_reverse");
+      reverse.initSvg();
+      reverse.render();
+      connectValue(reverse, "LIST", read);
+      connectValue(output, "VAL", reverse);
+    } else {
+      connectValue(output, "VAL", read);
+    }
+    save.nextConnection.connect(output.previousConnection);
+    workspace.render();
+    resetApproval("Propuesta cargada para " + id + ". Es una solución candidata; revisa los bloques y ejecuta el Worker antes de exportar.");
+    evidence.textContent = "Propuesta generada desde la consigna. Aprobación pedagógica humana: pendiente.";
+  }
+
+  loadCandidateButton.addEventListener("click", function () {
+    try { loadCandidate(select.value); }
+    catch (error) { resetApproval("No se pudo cargar la propuesta: " + error.message); }
+  });
+
   runButton.addEventListener("click", async function () {
     runButton.disabled = true;
     resetApproval("Ejecutando el JavaScript generado en el Worker seguro…");
@@ -221,6 +292,8 @@
 
   window.REFERENCE_REVIEW_READY = {
     challenges: ["T16-N4", "T16-N8"],
+    candidateLoader: true,
+    candidateStatus: "proposal-only; human pedagogical approval required",
     blockTypes: ["nb_guardar_var", "nb_leer_var", "nb_enviar", "lists_repeat", "lists_reverse", "math_number"],
     validatorSource: "temario_6.js",
     workerSource: "../js/runner.worker.js",
