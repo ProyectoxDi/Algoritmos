@@ -366,7 +366,7 @@ window.TEMARIO_COMPLETO.push(
           ],
           tip: "No necesitas escribir guiones manualmente. Utiliza el bloque especial 'imprimir separador'."
         },
-        validar: (s) => s.length === 3 && s.every(x => String(x).includes("─"))
+        validar: (s) => s.length === 3 && s.every(x => String(x) === "──────────")
       },
       {
         numero: 6,
