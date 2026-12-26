@@ -136,6 +136,25 @@ const path = require("node:path");
     }
     console.log("Tema del curso alterna sin errores de carga de Blockly.");
 
+    const reviewPage = await browser.newPage();
+    const reviewErrors = [];
+    reviewPage.on("pageerror", error => reviewErrors.push(error.message));
+    reviewPage.on("requestfailed", request => {
+      if (request.url().includes("unpkg.com/blockly@13.5.1/")) {
+        reviewErrors.push("No se pudo cargar " + request.url());
+      }
+    });
+    await reviewPage.goto("http://127.0.0.1:4173/tests/reference-workspace-review.html", { waitUntil: "networkidle" });
+    await reviewPage.waitForFunction(() => !!window.REFERENCE_REVIEW_READY, { timeout: 90000 });
+    const reviewReady = await reviewPage.evaluate(() => window.REFERENCE_REVIEW_READY);
+    const exportInitiallyDisabled = await reviewPage.locator("#exportXml").isDisabled();
+    console.log("Harness de workspaces de referencia: " + JSON.stringify(reviewReady));
+    if (!reviewReady.exportRequiresValidation || reviewReady.challenges.length !== 2 ||
+        !exportInitiallyDisabled || reviewErrors.length) {
+      throw new Error(JSON.stringify({ reviewReady, exportInitiallyDisabled, reviewErrors }, null, 2));
+    }
+    console.log("Harness listo: T16-N4/T16-N8; exportación bloqueada hasta validar.");
+
   } finally {
     if (browser) await browser.close();
     server.kill();
