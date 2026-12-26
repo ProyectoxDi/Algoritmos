@@ -40,3 +40,18 @@ Para convertir una entrada del inventario en fixture de referencia deben reunirs
 6. Aprobación explícita de si el tipo es obligatorio, recomendado o solo una alternativa.
 
 Hasta completar esa revisión, `requirement: "candidate"` en el manifiesto es deliberadamente no vinculante.
+
+
+## Harness de revisión para T16-N4 y T16-N8
+
+Se añadió `tests/reference-workspace-review.html` como herramienta de captura y validación. La página carga Blockly 13.5.1, las definiciones de memoria/salida utilizadas por el curso, los validadores originales de `temario_6.js` y el Worker seguro.
+
+Flujo de revisión:
+1. Seleccionar T16-N4 o T16-N8.
+2. Construir manualmente el programa en el workspace; el harness no inserta una solución ni fabrica XML.
+3. Ejecutar el JavaScript generado en el Worker.
+4. Comparar salidas y memoria con el validador curricular original.
+5. Revisar evidencia (tipos usados, código, salidas, memoria y XML).
+6. Exportar XML solo cuando el validador aprueba. Cualquier cambio posterior invalida la aprobación y bloquea la exportación hasta volver a ejecutar.
+
+El harness no equivale a fixtures ya aceptados: el XML exportado requiere revisión pedagógica y de estructura antes de incorporarse al repositorio. Mientras no existan esos archivos revisados, `referenceWorkspaceStatus` permanece `pending` y no se activan allowlists de ejecución.
