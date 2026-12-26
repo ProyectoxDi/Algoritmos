@@ -136,6 +136,28 @@ const path = require("node:path");
     }
     console.log("Tema del curso alterna sin errores de carga de Blockly.");
 
+    const homeThemePage = await browser.newPage();
+    const homeThemeErrors = [];
+    homeThemePage.on("pageerror", error => homeThemeErrors.push(error.message));
+    await homeThemePage.emulateMedia({ colorScheme: "light" });
+    await homeThemePage.addInitScript(() => localStorage.removeItem("neurobot-theme"));
+    await homeThemePage.goto("http://127.0.0.1:4173/index.html", { waitUntil: "networkidle" });
+    const initialHomeTheme = await homeThemePage.evaluate(() => ({
+      theme: document.documentElement.getAttribute("data-theme"),
+      background: getComputedStyle(document.body).backgroundColor
+    }));
+    await homeThemePage.getByRole("button", { name: /Cambiar tema visual/ }).click();
+    const changedHomeTheme = await homeThemePage.evaluate(() => ({
+      theme: document.documentElement.getAttribute("data-theme"),
+      background: getComputedStyle(document.body).backgroundColor
+    }));
+    console.log("Portada y selección de temas: " + JSON.stringify({ initialHomeTheme, changedHomeTheme }));
+    if (initialHomeTheme.theme !== "light" || changedHomeTheme.theme !== "dark" ||
+        initialHomeTheme.background === changedHomeTheme.background || homeThemeErrors.length) {
+      throw new Error(JSON.stringify({ initialHomeTheme, changedHomeTheme, homeThemeErrors }, null, 2));
+    }
+    console.log("Portada y selección de temas también alternan correctamente.");
+
     const reviewPage = await browser.newPage();
     const reviewErrors = [];
     reviewPage.on("pageerror", error => reviewErrors.push(error.message));
