@@ -13,9 +13,12 @@
 
   <!-- ESTILOS EXCLUSIVOS DE LA PANTALLA PRINCIPAL -->
   <link rel="stylesheet" href="style-index.css">
+  <script src="js/theme.js"></script>
 </head>
 
 <body>
+
+  <button type="button" id="themeToggle" class="theme-toggle theme-toggle-floating" aria-pressed="false" aria-label="Cambiar tema visual">☀️ Modo claro</button>
 
   <!-- =====================================================
        PANTALLA 1: PRESENTACIÓN Y SELECCIÓN DE NIVEL
@@ -275,6 +278,8 @@
   ====================================================== -->
 
   <script>
+
+    NeurobotTheme.init();
 
     // -----------------------------------------------------
     // 1. CONFIGURACIÓN DE LOS NIVELES
