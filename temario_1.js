@@ -91,7 +91,7 @@ window.TEMARIO_COMPLETO.push(
           ],
           tip: "No necesitas escribir los guiones. Utiliza el bloque especial de separador."
         },
-        validar: (s) => s.length === 3 && String(s[0]).trim() === "Inicio" && String(s[1]).includes("─") && String(s[2]).trim() === "Fin"
+        validar: (s) => s.length === 3 && String(s[0]).trim() === "Inicio" && String(s[1]) === "──────────" && String(s[2]).trim() === "Fin"
       },
       {
         numero: 5,
@@ -158,7 +158,7 @@ window.TEMARIO_COMPLETO.push(
           ],
           tip: "Si abres la pestaña Código JS, podrás observar que la nota aparece como un comentario que comienza con //."
         },
-        validar: (s, code) => code.includes("// Nota:") && s.length === 1 && String(s[0]).trim() === "Listo"
+        validar: (s, code, memoria, sensores, blockTypes) => Array.isArray(blockTypes) && blockTypes.indexOf("nb_comentario") !== -1 && s.length === 1 && String(s[0]).trim() === "Listo"
       },
       {
         numero: 8,
@@ -225,7 +225,7 @@ window.TEMARIO_COMPLETO.push(
           ],
           tip: "El resultado debe tener exactamente cinco líneas: 3, 2, 1, DESPEGUE y el separador."
         },
-        validar: (s) => s.length === 5 && Number(s[0]) === 3 && Number(s[1]) === 2 && Number(s[2]) === 1 && String(s[3]).trim() === "DESPEGUE" && String(s[4]).includes("─")
+        validar: (s) => s.length === 5 && Number(s[0]) === 3 && Number(s[1]) === 2 && Number(s[2]) === 1 && String(s[3]).trim() === "DESPEGUE" && String(s[4]) === "──────────"
       }
     ]
   },
