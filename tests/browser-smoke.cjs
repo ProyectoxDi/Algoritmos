@@ -94,6 +94,48 @@ const path = require("node:path");
     }
     console.log(workspacePolicy.total + " pruebas de evidencia y allowlist Blockly aprobadas.");
 
+    const themePage = await browser.newPage();
+    const themeErrors = [];
+    themePage.on("pageerror", error => themeErrors.push(error.message));
+    await themePage.goto("http://127.0.0.1:4173/tests/theme-mode.html");
+    await themePage.waitForFunction(() => !!window.THEME_TEST_RESULT);
+    const themeResult = await themePage.evaluate(() => window.THEME_TEST_RESULT);
+    console.log("Tema visual: " + JSON.stringify(themeResult));
+    if (themeResult.passed !== themeResult.total || themeErrors.length) {
+      throw new Error(JSON.stringify({ themeResult, themeErrors }, null, 2));
+    }
+    console.log(themeResult.total + " pruebas de preferencia y alternancia de tema aprobadas.");
+
+    const courseThemePage = await browser.newPage();
+    const courseThemeErrors = [];
+    courseThemePage.on("pageerror", error => courseThemeErrors.push(error.message));
+    courseThemePage.on("requestfailed", request => {
+      if (request.url().includes("unpkg.com/blockly@13.5.1/")) {
+        courseThemeErrors.push("No se pudo cargar " + request.url());
+      }
+    });
+    await courseThemePage.emulateMedia({ colorScheme: "dark" });
+    await courseThemePage.addInitScript(() => localStorage.removeItem("neurobot-theme"));
+    await courseThemePage.goto("http://127.0.0.1:4173/curso.html", { waitUntil: "networkidle" });
+    await courseThemePage.waitForFunction(() => !!document.querySelector(".blocklyMainBackground"));
+    const initialCourseTheme = await courseThemePage.evaluate(() => ({
+      theme: document.documentElement.getAttribute("data-theme"),
+      background: getComputedStyle(document.body).backgroundColor
+    }));
+    await courseThemePage.getByRole("button", { name: /Cambiar tema visual/ }).click();
+    const changedCourseTheme = await courseThemePage.evaluate(() => ({
+      theme: document.documentElement.getAttribute("data-theme"),
+      background: getComputedStyle(document.body).backgroundColor,
+      workspaceBackground: getComputedStyle(document.querySelector(".blocklyMainBackground")).fill
+    }));
+    console.log("Curso y Blockly con alternancia: " + JSON.stringify({ initialCourseTheme, changedCourseTheme }));
+    if (initialCourseTheme.theme !== "dark" || changedCourseTheme.theme !== "light" ||
+        initialCourseTheme.background === changedCourseTheme.background ||
+        courseThemeErrors.length) {
+      throw new Error(JSON.stringify({ initialCourseTheme, changedCourseTheme, courseThemeErrors }, null, 2));
+    }
+    console.log("Tema del curso alterna sin errores de carga de Blockly.");
+
   } finally {
     if (browser) await browser.close();
     server.kill();
