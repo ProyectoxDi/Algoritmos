@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEUROBOT — Auditoría de workspace Blockly</title>
+<style>
+body{font:16px system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;background:#0f172a;color:#e2e8f0}
+.pass{color:#86efac}.fail{color:#fca5a5}li{padding:.3rem 0}#summary{font-weight:700}
+</style>
+<script src="https://unpkg.com/blockly@13.5.1/blockly_compressed.js"></script>
+<script src="https://unpkg.com/blockly@13.5.1/blocks_compressed.js"></script>
+<script src="https://unpkg.com/blockly@13.5.1/javascript_compressed.js"></script>
+<script src="../js/workspace-policy.js"></script>
+</head>
+<body>
+<h1>Auditoría de workspace Blockly</h1>
+<p>Comprueba extracción de evidencia del workspace y detección de bloques fuera de una allowlist. No evalúa soluciones de retos.</p>
+<div id="summary">Ejecutando…</div><ol id="results"></ol>
+<script>
+(function(){
+"use strict";
+var TYPES=["lists_repeat","lists_reverse","lists_split","lists_getSublist","math_on_list","text_charAt","text_getSubstring","text_indexOf"];
+var cases=[];
+function add(name,fn){cases.push({name:name,run:fn});}
+function workspaceWith(type){
+ var ws=new Blockly.Workspace();
+ var block=ws.newBlock(type);
+ block.initSvg(); block.render();
+ return {workspace:ws,block:block};
+}
+TYPES.forEach(function(type){
+ add(type+" — permitido",function(){
+  var x=workspaceWith(type);
+  var result=NeurobotWorkspacePolicy.validateWorkspace(x.workspace,[type,"math_number"]);
+  x.workspace.dispose();
+  return result.ok&&result.usedTypes.indexOf(type)>=0;
+ });
+ add(type+" — bloque prohibido detectado",function(){
+  var x=workspaceWith(type);
+  var result=NeurobotWorkspacePolicy.validateWorkspace(x.workspace,["math_number"]);
+  x.workspace.dispose();
+  return !result.ok&&result.reason==="forbidden_blocks"&&result.forbiddenTypes.indexOf(type)>=0;
+ });
+});
+add("Workspace con tipos mezclados — detecta el tipo no permitido",function(){
+ var ws=new Blockly.Workspace();
+ ws.newBlock("text").initSvg();
+ ws.newBlock("lists_reverse").initSvg();
+ var r=NeurobotWorkspacePolicy.validateWorkspace(ws,["text"]);
+ ws.dispose();
+ return !r.ok&&r.forbiddenTypes.length===1&&r.forbiddenTypes[0]==="lists_reverse";
+});
+add("Allowlist ausente — rechazo seguro",function(){
+ var x=workspaceWith("text");
+ var r=NeurobotWorkspacePolicy.validateWorkspace(x.workspace,null);
+ x.workspace.dispose();
+ return !r.ok&&r.reason==="invalid_allowlist";
+});
+add("Workspace inválido — rechazo seguro",function(){
+ var r=NeurobotWorkspacePolicy.validateWorkspace(null,["text"]);
+ return !r.ok&&r.reason==="invalid_workspace";
+});
+add("Bloque deshabilitado no evade la allowlist",function(){
+ var x=workspaceWith("lists_reverse");
+ x.block.setEnabled(false);
+ var r=NeurobotWorkspacePolicy.validateWorkspace(x.workspace,["text"]);
+ x.workspace.dispose();
+ return !r.ok&&r.forbiddenTypes.indexOf("lists_reverse")>=0;
+});
+async function run(){
+ var passed=0,failures=[],list=document.getElementById("results");
+ for(var i=0;i<cases.length;i++){
+  var item=cases[i],li=document.createElement("li");
+  try{
+   var ok=item.run()===true;
+   li.textContent=item.name+" — "+(ok?"APROBADA":"FALLIDA");
+   li.className=ok?"pass":"fail";
+   if(ok)passed++;else failures.push(item.name);
+  }catch(error){
+   li.textContent=item.name+" — ERROR: "+String(error&&error.message||error);
+   li.className="fail";failures.push(item.name);
+  }
+  list.appendChild(li);
+ }
+ window.WORKSPACE_POLICY_RESULT={passed:passed,total:cases.length,failures:failures};
+ document.getElementById("summary").textContent=passed+" / "+cases.length+" pruebas aprobadas.";
+}
+run();
+}());
+</script>
+</body></html>
