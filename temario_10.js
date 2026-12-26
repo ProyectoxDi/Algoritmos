@@ -702,13 +702,14 @@ window.TEMARIO_COMPLETO.push(
           ],
           tip: "¡Felicitaciones totales! Completaste toda la ruta de Neurobot."
         },
-        validar: (s, code) =>
-          code.includes("// Nota:") &&
+        validar: (s, code, memoria, sensores, blockTypes) =>
+          Array.isArray(blockTypes) &&
+          blockTypes.indexOf("nb_comentario") !== -1 &&
           s.length === 5 &&
           s[0] === "AVANZAR" &&
           s[1] === "GIRAR" &&
           s[2] === "PULSO" &&
-          String(s[3]).includes("─") &&
+          String(s[3]) === "──────────" &&
           String(s[4]).trim() === "GRAN MAESTRO"
       }
     ]
