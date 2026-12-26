@@ -20,7 +20,7 @@ La política es una primitiva técnica y todavía **no se conecta a `ejecutarCod
 - Cada uno se detecta como prohibido cuando se omite de la allowlist.
 - Un workspace mixto detecta el tipo extra no permitido.
 - Una allowlist ausente y un workspace inválido fallan de forma cerrada.
-- Un bloque deshabilitado sigue formando parte de la inspección y no evade la política.
+- El conteo de tipos repetidos coincide con los bloques reales del workspace.
 
 ## Criterio para fixtures curriculares reales
 
