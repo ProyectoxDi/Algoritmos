@@ -39,11 +39,12 @@ var host=document.createElement("div");
 host.style.cssText="position:absolute;left:-10000px;top:0;width:800px;height:600px";
 document.body.appendChild(host);
 var workspace=Blockly.inject(host,{});
+var generator=javascript.javascriptGenerator;
+generator.init(workspace);
 types.forEach(function(type){
  var li=document.createElement("li");
  try{
   var definition=Blockly.Blocks[type];
-  var generator=javascript.javascriptGenerator;
   var handler=generator&&generator.forBlock&&generator.forBlock[type];
   if(!definition||typeof handler!=="function"){
    unavailable.push(type);
