@@ -65,3 +65,6 @@ El workflow `.github/workflows/seguridad-motor.yml` instala Chromium y Playwrigh
 - [Matriz de compatibilidad de los 300 retos](MATRIZ-COMPATIBILIDAD-RETOS.md): categorías, bloques declarados y candidatos ausentes de la toolbox.
 - [Auditoría estática de validadores](AUDITORIA-VALIDADORES.md): requisitos de comentarios y comparaciones parciales de separadores.
 - Estas auditorías son análisis estáticos; no sustituyen fixtures Blockly de referencia ni regresión funcional individual de los 300 retos.
+
+- [Cruce de bloques candidatos y validadores](CRUCE-BLOQUES-VALIDADORES.md): 32 retos candidatos contrastados con sus validadores; ninguno acredita el tipo de bloque utilizado.
+- Blockly queda fijado en `13.5.1` mediante URLs versionadas; la suite Chromium verifica definición, inicialización y generador de los ocho tipos ausentes candidatos.
