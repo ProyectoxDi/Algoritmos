@@ -72,7 +72,7 @@ El workflow `.github/workflows/seguridad-motor.yml` instala Chromium y Playwrigh
 
 ## Política de tipos de bloque en workspace (capa inicial)
 - `js/workspace-policy.js` inspecciona el workspace anfitrión y compara los tipos de bloque con una allowlist explícita; falla de forma cerrada ante workspace o allowlist inválidos.
-- `tests/workspace-policy.html` prueba detección positiva/negativa de los ocho tipos candidatos, workspaces mixtos, allowlist ausente y bloques deshabilitados.
+- `tests/workspace-policy.html` prueba detección positiva/negativa de los ocho tipos candidatos, workspaces mixtos, allowlist ausente y conteo exacto de tipos repetidos.
 - `tests/fixtures/workspace-candidates.json` inventaría los 32 retos y 34 asociaciones candidatas sin convertirlas en requisitos obligatorios.
 - Esta primitiva **todavía no está conectada al flujo de ejecución**. No usar categorías inferidas desde pistas como allowlist de seguridad: antes hay que definir y revisar los bloques permitidos por reto.
 - [Criterios y límites de los fixtures de workspace](WORKSPACE-FIXTURES.md): exige XML real revisado, resultado funcional y casos negativos antes de marcar una referencia curricular como aprobada.
