@@ -35,7 +35,7 @@ var types=[
 ];
 var summary=document.getElementById("summary"),list=document.getElementById("results");
 var available=[],unavailable=[],failures=[];
-var workspace=Blockly.inject(document.createElement("div"),{});
+var host=document.createElement("div");\nhost.style.cssText="position:absolute;left:-10000px;top:0;width:800px;height:600px";\ndocument.body.appendChild(host);\nvar workspace=Blockly.inject(host,{});
 types.forEach(function(type){
  var li=document.createElement("li");
  try{
@@ -64,7 +64,7 @@ types.forEach(function(type){
  }
  list.appendChild(li);
 });
-workspace.dispose();
+workspace.dispose();\nhost.remove();
 window.BLOCKLY_COMPAT_RESULT={version:"13.5.1",total:types.length,available:available,unavailable:unavailable,failures:failures};
 summary.textContent="Blockly 13.5.1 — "+available.length+" disponibles; "+unavailable.length+" no disponibles; "+failures.length+" errores.";
 if(failures.length)summary.className="fail";
