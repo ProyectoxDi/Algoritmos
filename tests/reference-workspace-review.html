@@ -240,6 +240,8 @@
       var xml = Blockly.Xml.domToText(Blockly.Xml.workspaceToDom(workspace));
       evidence.textContent = JSON.stringify({
         challenge: select.value,
+        candidateGenerated: true,
+        pedagogicalApproval: "pending-human-review",
         passed: !!passed,
         status: result.status,
         outputs: result.salidas,
@@ -254,8 +256,8 @@
       }
       approvedXml = xml;
       exportButton.disabled = false;
-      status.textContent = "APROBADO por el validador original de " + select.value +
-        ". Revisa la evidencia y exporta el XML si confirmas que representa la estrategia enseñada.";
+      status.textContent = "EJECUCIÓN Y VALIDADOR APROBADOS para " + select.value +
+        ". El XML es una propuesta y requiere revisión pedagógica humana antes de aceptarse como referencia.";
     } catch (error) {
       status.textContent = "NO APROBADO: " + error.message;
     } finally {
