@@ -3,7 +3,7 @@ const { spawn } = require("node:child_process");
 const path = require("node:path");
 
 (async () => {
-  const root = path.resolve(__dirname, "..", "..");
+  const root = path.resolve(__dirname, "..");
   const server = spawn("python3", ["-m", "http.server", "4173", "--bind", "127.0.0.1"], {
     cwd: root,
     stdio: "ignore"
