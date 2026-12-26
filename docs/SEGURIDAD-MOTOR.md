@@ -50,3 +50,11 @@ Licencia del proyecto: Apache-2.0. El bundle contiene código Acorn con aviso SP
 
 ## Automatización en navegador
 El workflow `.github/workflows/seguridad-motor.yml` instala Chromium y Playwright y ejecuta `tests/browser-smoke.cjs` contra `tests/seguridad.html` servido por HTTP local. El job debe completar los 11 casos del smoke test sin errores de página. La ejecución del workflow en GitHub Actions está pendiente de confirmación; la mera presencia del workflow no constituye evidencia de aprobación.
+
+## Auditoría curricular automatizada (alcance actual)
+- `tests/regresion-retos.html` carga los diez archivos de temario y comprueba que existan 30 temas y 300 retos, con estructura, pistas y funciones validadoras.
+- Cada uno de los 300 validadores se invoca con una entrada neutral y debe terminar sin excepción y devolver un booleano.
+- Esta comprobación es una auditoría estructural/de contrato: **no demuestra que una solución Blockly correcta de cada reto produzca el resultado esperado**.
+- La regresión funcional completa requiere disponer de una solución de referencia reproducible (workspace XML o JavaScript generado) para cada reto. No se deben inventar esas soluciones ni convertir las pistas en oráculos sin revisión.
+- El smoke test de seguridad (11 casos) y esta auditoría curricular se ejecutan en Chromium mediante `tests/browser-smoke.cjs`.
+
