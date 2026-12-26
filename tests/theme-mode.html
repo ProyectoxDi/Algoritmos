@@ -22,6 +22,17 @@
       function check(name, condition) {
         results.push({ name: name, passed: !!condition });
       }
+      function luminance(color) {
+        var values = color.match(/[0-9.]+/g).slice(0, 3).map(Number).map(function (value) {
+          value /= 255;
+          return value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * values[0] + 0.7152 * values[1] + 0.0722 * values[2];
+      }
+      function contrast(foreground, background) {
+        var a = luminance(foreground), b = luminance(background);
+        return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      }
       try { localStorage.removeItem("neurobot-theme"); } catch (_) {}
       var originalMatchMedia = window.matchMedia;
       window.matchMedia = function () {
@@ -31,7 +42,11 @@
       check("El sistema claro se respeta como preferencia inicial", NeurobotTheme.getTheme() === "light");
       check("El atributo data-theme se aplica al documento", document.documentElement.getAttribute("data-theme") === "light");
       check("El botón anuncia el estado actual", document.getElementById("themeToggle").getAttribute("aria-pressed") === "true");
+      var lightContrast = contrast(getComputedStyle(document.body).color, getComputedStyle(document.body).backgroundColor);
+      check("El contraste de texto en modo claro cumple WCAG AA", lightContrast >= 4.5);
       NeurobotTheme.toggleTheme();
+      var darkContrast = contrast(getComputedStyle(document.body).color, getComputedStyle(document.body).backgroundColor);
+      check("El contraste de texto en modo oscuro cumple WCAG AA", darkContrast >= 4.5);
       check("El usuario puede cambiar a modo oscuro", NeurobotTheme.getTheme() === "dark");
       check("La preferencia manual se persiste", localStorage.getItem("neurobot-theme") === "dark");
       NeurobotTheme.toggleTheme();
@@ -45,7 +60,7 @@
       window.THEME_TEST_RESULT = { passed: results.filter(function (x) { return x.passed; }).length, total: results.length, failures: results.filter(function (x) { return !x.passed; }) };
       document.getElementById("results").textContent = JSON.stringify(window.THEME_TEST_RESULT, null, 2);
     } catch (error) {
-      window.THEME_TEST_RESULT = { passed: 0, total: 8, failures: [{ name: error.message }] };
+      window.THEME_TEST_RESULT = { passed: 0, total: 10, failures: [{ name: error.message }] };
       document.getElementById("results").textContent = JSON.stringify(window.THEME_TEST_RESULT, null, 2);
     }
   }());
