@@ -13,7 +13,7 @@ permissions:
 jobs:
   chromium-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Obtener código
         uses: actions/checkout@v4
@@ -23,7 +23,9 @@ jobs:
           node-version: 20
       - name: Instalar Chromium y Playwright
         run: |
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
+          npm install --no-save playwright axe-core
+          npx playwright install --with-deps chromium firefox webkit
       - name: Ejecutar smoke test en navegador real
         run: node tests/browser-smoke.cjs
+      - name: Accesibilidad y responsive en Chromium, Firefox y WebKit
+        run: node tests/accessibility-compat.cjs
