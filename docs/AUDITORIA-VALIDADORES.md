@@ -37,3 +37,8 @@ Los cuatro validadores de la sección anterior también usan `includes` para com
 ## Limitaciones
 
 Esta es una revisión estática de las expresiones y de sus patrones de comparación. No demuestra que todos los validadores restantes sean correctos ni que cada reto tenga una solución Blockly válida. Los validadores que comparan salidas con `Number(...)` o `String(...)` pueden ser deliberadamente tolerantes a tipos; cualquier endurecimiento debe preservar las soluciones válidas existentes y probarse con fixtures de referencia.
+
+
+## Corrección aplicada en la rama de trabajo
+
+Se endurecieron los seis validadores con coincidencia parcial de separadores y los cuatro requisitos de nota identificados. Los cuatro retos que exigen una nota reciben desde el curso anfitrión los tipos reales de bloque presentes en el workspace y exigen nb_comentario; una cadena literal // Nota: ya no satisface el requisito. Los seis validadores de separador comparan con la salida canónica exacta ──────────. La evidencia de tipos se pasa como quinto argumento; los demás validadores conservan sus argumentos anteriores. Se añadieron 17 pruebas dirigidas positivas y negativas a la regresión Chromium. No se establecen allowlists generales ni se modifica el Worker.
