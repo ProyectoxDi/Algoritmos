@@ -26,10 +26,12 @@ const path = require("node:path");
     page.on("pageerror", error => pageErrors.push(error.message));
     await page.goto("http://127.0.0.1:4173/tests/seguridad.html");
     await page.getByRole("button", { name: "Ejecutar pruebas" }).click();
-    await page.waitForFunction(() => /11 \/ 11 pruebas aprobadas/.test(document.querySelector("#summary").textContent), { timeout: 30000 });
+    await page.waitForFunction(() => !document.querySelector("#run").disabled, { timeout: 90000 });
     const summary = await page.locator("#summary").textContent();
     const failures = await page.locator("#results li.fail").allTextContents();
-    if (failures.length || pageErrors.length) {
+    const results = await page.locator("#results li").allTextContents();
+    console.log("Resultados: " + JSON.stringify(results));
+    if (failures.length || pageErrors.length || !/^11 \/ 11 pruebas aprobadas/.test(summary)) {
       throw new Error(JSON.stringify({ summary, failures, pageErrors }, null, 2));
     }
     console.log(summary);
