@@ -50,6 +50,13 @@
     return setTheme(current === "light" ? "dark" : "light", true);
   }
 
+  function applyInitialTheme() {
+    if (!root.document) return "dark";
+    var theme = readPreference() || systemTheme();
+    root.document.documentElement.setAttribute("data-theme", theme);
+    return theme;
+  }
+
   function init() {
     if (!root.document) return "dark";
     var saved = readPreference();
@@ -75,6 +82,7 @@
 
   root.NeurobotTheme = {
     init: init,
+    applyInitialTheme: applyInitialTheme,
     setTheme: setTheme,
     toggleTheme: toggleTheme,
     getTheme: function () {
