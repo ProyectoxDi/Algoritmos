@@ -8,7 +8,7 @@ Implementación inicial en rama de trabajo. Límites provisionales, pendientes d
 - js/runner.worker.js ejecuta con JS-Interpreter en un Worker dedicado.
 - vendor/js-interpreter/acorn_interpreter.js contiene el bundle fijado a un commit upstream.
 - El programa interpretado solo recibe enviar, memoria y sensores.
-- No recibe referencias a window, document, DOM, almacenamiento, red, Blockly ni validadores.
+- No recibe referencias al window/document anfitrión, DOM, almacenamiento, red, Blockly ni validadores. El intérprete puede exponer aliases virtuales window/self que representan únicamente su propio objeto global; sus propiedades de navegador y Worker no están disponibles.
 - Solo se evalúan ejecuciones completadas; errores, límites y cancelaciones no completan retos.
 
 ## Límites iniciales
