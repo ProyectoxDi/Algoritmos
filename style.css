@@ -29,6 +29,8 @@
   --badge-bg: #0284c7;
   --workspace-bg: #0f172a;
   --workspace-gradient-mid: #363814;
+  --theme-toggle-bg: #334155;
+  --theme-toggle-text: #f8fafc;
 }
 
 * {
@@ -254,9 +256,9 @@ select.nav-select:focus {
   /* Fondo degradado del área de programación */
   background: linear-gradient(
     135deg,
-    #0f172a 0%,
-    #363814 50%,
-    #0b1120 100%
+    var(--workspace-bg) 0%,
+    var(--workspace-gradient-mid) 50%,
+    var(--panel-dark) 100%
   );
 }
 
@@ -1290,6 +1292,8 @@ select.nav-select:focus {
   --badge-bg: #0369a1;
   --workspace-bg: #f8fafc;
   --workspace-gradient-mid: #e0f2fe;
+  --theme-toggle-bg: #e2e8f0;
+  --theme-toggle-text: #172033;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -1344,4 +1348,35 @@ select.nav-select:focus {
 }
 :root[data-theme="light"] .hint-tip-card p {
   color: var(--text);
+}
+
+.theme-toggle {
+  min-height: 36px;
+  padding: 7px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--theme-toggle-bg);
+  color: var(--theme-toggle-text);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+.theme-toggle:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.theme-toggle:focus-visible,
+.nav-back-btn:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .theme-toggle {
+    width: 100%;
+  }
 }
