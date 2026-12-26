@@ -26,7 +26,6 @@ function add(name,fn){cases.push({name:name,run:fn});}
 function workspaceWith(type){
  var ws=new Blockly.Workspace();
  var block=ws.newBlock(type);
- block.initSvg(); block.render();
  return {workspace:ws,block:block};
 }
 TYPES.forEach(function(type){
@@ -45,8 +44,8 @@ TYPES.forEach(function(type){
 });
 add("Workspace con tipos mezclados — detecta el tipo no permitido",function(){
  var ws=new Blockly.Workspace();
- ws.newBlock("text").initSvg();
- ws.newBlock("lists_reverse").initSvg();
+ ws.newBlock("text");
+ ws.newBlock("lists_reverse");
  var r=NeurobotWorkspacePolicy.validateWorkspace(ws,["text"]);
  ws.dispose();
  return !r.ok&&r.forbiddenTypes.length===1&&r.forbiddenTypes[0]==="lists_reverse";
