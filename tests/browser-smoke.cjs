@@ -36,6 +36,18 @@ const path = require("node:path");
     }
     console.log(summary);
     console.log("11 casos del smoke test aprobados en Chromium real.");
+
+    const regressionPage = await browser.newPage();
+    const regressionErrors = [];
+    regressionPage.on("pageerror", error => regressionErrors.push(error.message));
+    await regressionPage.goto("http://127.0.0.1:4173/tests/regresion-retos.html");
+    await regressionPage.waitForFunction(() => !!window.REGRESSION_RESULT);
+    const regression = await regressionPage.evaluate(() => window.REGRESSION_RESULT);
+    console.log("Regresión curricular: " + JSON.stringify(regression));
+    if (regression.total !== 300 || regression.failures.length || regressionErrors.length) {
+      throw new Error(JSON.stringify({ regression, regressionErrors }, null, 2));
+    }
+    console.log("300 retos: estructura, pistas y contratos de validadores inspeccionados.");
   } finally {
     if (browser) await browser.close();
     server.kill();
