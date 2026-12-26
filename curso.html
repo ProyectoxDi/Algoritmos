@@ -2334,7 +2334,8 @@
           statusEl.textContent = 'No se pudo verificar este reto.'; renderSalidas(); return;
         }
         let aprobado = false;
-        try { aprobado = niv.validar(salidas, code, memoria, sensores) === true; }
+        const tiposWorkspace = workspace.getAllBlocks(false).map((block) => block.type);
+        try { aprobado = niv.validar(salidas, code, memoria, sensores, tiposWorkspace) === true; }
         catch (error) { aprobado = false; }
         if (aprobado) {
           ultimoEstado = 'success'; completados.add(niv.key); renderLevelPills();
