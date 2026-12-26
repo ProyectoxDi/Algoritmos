@@ -252,8 +252,10 @@
       }
     };
 
-    javascript.javascriptGenerator.forBlock['nb_comentario'] = (b) =>
-      `// Nota: ${b.getFieldValue('TEXTO')}\n`;
+    javascript.javascriptGenerator.forBlock['nb_comentario'] = (b) => {
+      const texto = String(b.getFieldValue('TEXTO') || '').replace(/[\r\n\u2028\u2029]/g, ' ');
+      return '// Nota: ' + texto + '\n';
+    };
 
 
     Blockly.Blocks['nb_separador'] = {
@@ -353,7 +355,7 @@
 
       const v = b.getFieldValue('VAR');
 
-      return `memoria['${v}'] = Number(memoria['${v}'] ?? 0) + Number(${
+      return `memoria['${v}'] = Number(memoria['${v}'] == null ? 0 : memoria['${v}']) + Number(${
         g.valueToCode(b, 'VAL', javascript.Order.ATOMIC) || '0'
       });\n`;
 
@@ -383,11 +385,10 @@
       }
     };
 
-    javascript.javascriptGenerator.forBlock['nb_leer_var'] = (b) =>
-      [
-        `(memoria['${b.getFieldValue('VAR')}'] ?? 0)`,
-        javascript.Order.ATOMIC
-      ];
+    javascript.javascriptGenerator.forBlock['nb_leer_var'] = (b) => {
+      const variable = b.getFieldValue('VAR');
+      return ["(memoria['" + variable + "'] == null ? 0 : memoria['" + variable + "'])", javascript.Order.ATOMIC];
+    };
 
 
     Blockly.Blocks['nb_sensor'] = {
@@ -666,6 +667,14 @@
     let ultimoEstado = 'idle';
 
     const completados = new Set();
+
+    let workerNeurobot = null;
+    let idEjecucionNeurobot = 0;
+    function cancelarEjecucionNeurobot() {
+      idEjecucionNeurobot += 1;
+      if (workerNeurobot) { workerNeurobot.terminate(); workerNeurobot = null; }
+    }
+
 
 
     // =========================================================================
@@ -1489,6 +1498,7 @@
 
     function cargarNivel(nIdx) {
 
+      cancelarEjecucionNeurobot();
       if (TEMAS.length === 0) return;
 
       const tema = TEMAS[temaActual];
@@ -1545,6 +1555,7 @@
 
     function limpiarWorkspace() {
 
+      cancelarEjecucionNeurobot();
       workspace.clear();
 
       ultimasSalidas = null;
@@ -2277,132 +2288,82 @@
     // =========================================================================
 
     function ejecutarCodigo() {
-
       if (TEMAS.length === 0) return;
-
-      const code =
-        javascript.javascriptGenerator.workspaceToCode(workspace);
-
+      const code = javascript.javascriptGenerator.workspaceToCode(workspace);
       const statusEl = document.getElementById('statusMsg');
-
-      const salidas = [];
-      const memoria = {};
-
-      const sensores = {
-        bateria: 15,
-        temperatura: 28,
-        distancia: 40
-      };
-
-      const enviar = (valor) => {
-
-        if (salidas.length < 500) {
-          salidas.push(valor);
-        }
-
-      };
-
-
-      try {
-
-        const ejecutar =
-          new Function('enviar', 'memoria', 'sensores', code);
-
-        ejecutar(enviar, memoria, sensores);
-
-        ultimasSalidas = salidas;
-        ultimaMemoria = { ...memoria };
-
-        const tema = TEMAS[temaActual];
-        const niv = tema.niveles[nivelActual];
-
-
-        if (niv.validar(salidas, code, memoria, sensores)) {
-
-          ultimoEstado = 'success';
-
-          completados.add(niv.key);
-
-          renderLevelPills();
-
-          statusEl.className = 'status-box success';
-
-
-          if (nivelActual < tema.niveles.length - 1) {
-
-            statusEl.innerHTML = `
-
-              <span>
-                ✅ ¡Nivel ${niv.numero} completado!
-              </span>
-
-              <button
-                class="next-btn"
-                onclick="cargarNivel(${nivelActual + 1})"
-              >
-                Siguiente nivel →
-              </button>
-
-            `;
-
-          } else if (temaActual < TEMAS.length - 1) {
-
-            statusEl.innerHTML = `
-
-              <span>
-                🏆 ¡Tema ${temaActual + 1} completado!
-              </span>
-
-              <button
-                class="next-btn"
-                onclick="cambiarTema(${temaActual + 1})"
-              >
-                Siguiente tema →
-              </button>
-
-            `;
-
-          } else {
-
-            statusEl.innerHTML = `
-
-              <span>
-                🎉 ¡Completaste los ${TOTAL_NIVELES} niveles disponibles de Neurobot!
-              </span>
-
-            `;
-
-          }
-
-        } else {
-
-          ultimoEstado = 'error';
-
-          statusEl.className = 'status-box error';
-
-          statusEl.innerHTML =
-            '<span>❌ El resultado aún no coincide con el reto. Revisa tus bloques.</span>';
-
-        }
-
-        renderSalidas();
-
-      } catch (err) {
-
-        ultimasSalidas = null;
-        ultimaMemoria = null;
-        ultimoEstado = 'error';
-
-        document.getElementById('resultContainer').innerHTML =
-          `<span style="color: var(--error); font-family: monospace;">Error: ${escaparHtml(err.message)}</span>`;
-
-        statusEl.className = 'status-box error';
-
-        statusEl.innerHTML =
-          '<span>❌ Hubo un error al ejecutar los bloques.</span>';
-
+      const sensores = { bateria: 15, temperatura: 28, distancia: 40 };
+      cancelarEjecucionNeurobot();
+      const runId = idEjecucionNeurobot;
+      if (code.length > 100000) {
+        ultimoEstado = 'error'; statusEl.className = 'status-box error';
+        statusEl.textContent = 'El programa supera el tamaño permitido.'; return;
       }
-
+      let worker;
+      try { worker = new Worker('js/runner.worker.js'); }
+      catch (error) {
+        ultimoEstado = 'error'; statusEl.className = 'status-box error';
+        statusEl.textContent = 'No se pudo iniciar el motor seguro.'; return;
+      }
+      workerNeurobot = worker;
+      statusEl.className = 'status-box'; statusEl.textContent = 'Ejecutando en entorno aislado…';
+      worker.onmessage = (event) => {
+        const result = event.data || {};
+        if (result.runId !== runId || runId !== idEjecucionNeurobot) return;
+        worker.terminate(); if (workerNeurobot === worker) workerNeurobot = null;
+        if (result.type !== 'RESULT' || result.status !== 'completed') {
+          ultimasSalidas = null; ultimaMemoria = null; ultimoEstado = 'error';
+          const messages = {
+            syntax_error: 'El programa contiene una instrucción no compatible.',
+            runtime_error: 'Ocurrió un error durante la ejecución.',
+            step_limit: 'El programa superó el límite de pasos. Revisa tus bucles.',
+            timeout: 'La ejecución tardó demasiado y fue detenida.',
+            memory_limit: 'El programa utilizó demasiada memoria.',
+            output_limit: 'El programa generó demasiadas salidas.',
+            cancelled: 'La ejecución fue cancelada.',
+            invalid_data: 'El programa produjo datos no permitidos.'
+          };
+          statusEl.className = 'status-box error';
+          statusEl.textContent = messages[result.status] || 'No se pudo completar la ejecución.';
+          renderSalidas(); return;
+        }
+        const salidas = Array.isArray(result.salidas) ? result.salidas : [];
+        const memoria = result.memoria && typeof result.memoria === 'object' ? result.memoria : {};
+        ultimasSalidas = salidas; ultimaMemoria = memoria;
+        const tema = TEMAS[temaActual], niv = tema && tema.niveles[nivelActual];
+        if (!niv || typeof niv.validar !== 'function') {
+          ultimoEstado = 'error'; statusEl.className = 'status-box error';
+          statusEl.textContent = 'No se pudo verificar este reto.'; renderSalidas(); return;
+        }
+        let aprobado = false;
+        try { aprobado = niv.validar(salidas, code, memoria, sensores) === true; }
+        catch (error) { aprobado = false; }
+        if (aprobado) {
+          ultimoEstado = 'success'; completados.add(niv.key); renderLevelPills();
+          statusEl.className = 'status-box success';
+          if (nivelActual < tema.niveles.length - 1) {
+            statusEl.innerHTML = '<span>✅ ¡Nivel ' + niv.numero + ' completado!</span>' +
+              '<button class="next-btn" onclick="cargarNivel(' + (nivelActual + 1) + ')">Siguiente nivel →</button>';
+          } else if (temaActual < TEMAS.length - 1) {
+            statusEl.innerHTML = '<span>🏆 ¡Tema ' + (temaActual + 1) + ' completado!</span>' +
+              '<button class="next-btn" onclick="cambiarTema(' + (temaActual + 1) + ')">Siguiente tema →</button>';
+          } else {
+            statusEl.textContent = '🎉 ¡Completaste los ' + TOTAL_NIVELES + ' niveles disponibles de Neurobot!';
+          }
+        } else {
+          ultimoEstado = 'error'; statusEl.className = 'status-box error';
+          statusEl.textContent = '❌ El resultado aún no coincide con el reto. Revisa tus bloques.';
+        }
+        renderSalidas();
+      };
+      worker.onerror = () => {
+        if (runId !== idEjecucionNeurobot) return;
+        worker.terminate(); if (workerNeurobot === worker) workerNeurobot = null;
+        ultimasSalidas = null; ultimaMemoria = null; ultimoEstado = 'error';
+        statusEl.className = 'status-box error';
+        statusEl.textContent = 'El motor seguro encontró un error inesperado.';
+        renderSalidas();
+      };
+      worker.postMessage({ type: 'RUN', runId: runId, code: code });
     }
 
 

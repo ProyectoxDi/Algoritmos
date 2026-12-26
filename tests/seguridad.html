@@ -1,0 +1,15 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEUROBOT · Pruebas del motor seguro</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem}li{margin:.5rem 0}.ok{color:#087443}.fail{color:#b42318}pre{white-space:pre-wrap;background:#f3f4f6;padding:1rem;border-radius:8px}</style></head><body><h1>Pruebas manuales del motor seguro</h1><p>Abrir desde un servidor HTTP local. Cada prueba crea su propio Worker.</p><button id="run">Ejecutar pruebas</button><ol id="results"></ol><pre id="summary">Pendiente.</pre><script>
+(function(){"use strict";var button=document.getElementById("run"),list=document.getElementById("results"),summary=document.getElementById("summary");
+function execute(code,timeout,after){return new Promise(function(resolve,reject){var w=new Worker("../js/runner.worker.js"),id=Date.now()+Math.floor(Math.random()*100000),done=false;var timer=setTimeout(function(){if(done)return;done=true;w.terminate();reject(Error("Tiempo de espera excedido."));},timeout||5000);w.onmessage=function(e){if(done||e.data.runId!==id)return;if(e.data.type==="RESULT"){done=true;clearTimeout(timer);w.terminate();resolve(e.data);}};w.onerror=function(e){if(done)return;done=true;clearTimeout(timer);w.terminate();reject(Error(e.message||"Error del Worker"));};w.postMessage({type:"RUN",runId:id,code:code});if(after)after(w,id);});}
+var cases=[
+{name:"Ejecución normal",code:"enviar(2+3);",ok:function(r){return r.status==="completed"&&r.salidas[0]===5;}},
+{name:"Puente de memoria",code:"memoria.a=7;enviar(memoria.a);",ok:function(r){return r.status==="completed"&&r.memoria.a===7;}},
+{name:"Sin APIs del navegador",code:"enviar(typeof window+'|'+typeof document+'|'+typeof fetch);",ok:function(r){return r.status==="completed"&&r.salidas[0]==="undefined|undefined|undefined";}},
+{name:"Bucle infinito limitado",code:"while(true){}",timeout:8000,ok:function(r){return r.status==="step_limit"||r.status==="timeout";}},
+{name:"Límite de salidas",code:"for(var i=0;i<501;i++){enviar(i);}",ok:function(r){return r.status==="runtime_error"&&/límite de salidas/i.test(r.message);}},
+{name:"Error de sintaxis",code:"var = ;",ok:function(r){return r.status==="syntax_error";}},
+{name:"Cancelar ejecución",code:"while(true){}",timeout:3000,after:function(w,id){setTimeout(function(){w.postMessage({type:"CANCEL",runId:id});},40);},ok:function(r){return r.status==="cancelled";}}
+];
+button.addEventListener("click",async function(){button.disabled=true;list.textContent="";var passed=0;for(var i=0;i<cases.length;i++){var t=cases[i],li=document.createElement("li");li.textContent=t.name+" — ejecutando";list.appendChild(li);try{var r=await execute(t.code,t.timeout,t.after),ok=t.ok(r);li.textContent=t.name+" — "+(ok?"APROBADA":"FALLIDA")+" ("+r.status+")";li.className=ok?"ok":"fail";if(ok)passed++;}catch(e){li.textContent=t.name+" — ERROR: "+e.message;li.className="fail";}}summary.textContent=passed+" / "+cases.length+" pruebas aprobadas. Ejecutar además regresión de los 300 retos.";button.disabled=false;});
+}());
+</script></body></html>

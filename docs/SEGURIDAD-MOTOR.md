@@ -1,0 +1,48 @@
+# NEUROBOT — Motor de ejecución seguro (Fase 1)
+
+## Estado
+Implementación inicial en rama de trabajo. Límites provisionales, pendientes de calibración con los 300 retos y equipos de bajo rendimiento.
+
+## Arquitectura
+- curso.html genera JavaScript Blockly y conserva la evaluación en el hilo principal.
+- js/runner.worker.js ejecuta con JS-Interpreter en un Worker dedicado.
+- vendor/js-interpreter/acorn_interpreter.js contiene el bundle fijado a un commit upstream.
+- El programa interpretado solo recibe enviar, memoria y sensores.
+- No recibe referencias a window, document, DOM, almacenamiento, red, Blockly ni validadores.
+- Solo se evalúan ejecuciones completadas; errores, límites y cancelaciones no completan retos.
+
+## Límites iniciales
+| Recurso | Valor |
+|---|---:|
+| Pasos | 100.000 |
+| Tiempo | 2.000 ms |
+| Lote de pasos | 1.000 |
+| Memoria aproximada | 8 MiB |
+| Código generado | 100.000 caracteres |
+| Salidas | 500 |
+| Tamaño por salida | 4.096 caracteres |
+| Profundidad de datos | 5 |
+| Elementos por lista | 1.000 |
+| Claves por objeto | 100 |
+
+El estimador de memoria es aproximado y no mide el heap real. El Worker ejecuta por lotes para permitir cancelación y comprobaciones periódicas. La terminación externa del Worker es la barrera final.
+
+## Compatibilidad
+JS-Interpreter implementa JavaScript ES5. Los generadores personalizados que emitían el operador de coalescencia nula se adaptan a una expresión condicional ES5. La compatibilidad de bloques estándar debe comprobarse con la regresión curricular.
+
+## Pruebas
+Abrir tests/seguridad.html desde un servidor HTTP local. Incluye ejecución normal, memoria, ausencia de APIs del navegador, bucle infinito, límite de salidas, sintaxis y cancelación. Es un smoke test, no sustituye la regresión de 300 retos ni una auditoría independiente.
+
+## Dependencia y licencia
+JS-Interpreter: https://github.com/NeilFraser/JS-Interpreter
+Commit upstream: 7577f0e9c6402f59cf0849b45a03e3df92039021
+Bundle upstream blob SHA: 553f58e87e0bbf1e45006d3b65f0d328fa302878
+Licencia del proyecto: Apache-2.0. El bundle contiene código Acorn con aviso SPDX MIT en su cabecera; revisar avisos y términos de ambos proyectos.
+
+## Pendiente para cerrar Fase 1
+- Ejecutar smoke tests en navegadores reales.
+- Ejecutar los 300 retos y registrar compatibilidad, pasos, duración y resultados.
+- Probar límite de memoria en equipos de bajo rendimiento.
+- Probar cancelación durante bucles y al cambiar de reto.
+- Revisar generadores de todos los bloques para sintaxis ES5.
+- Ejecutar pruebas negativas contra falsos positivos del evaluador.
