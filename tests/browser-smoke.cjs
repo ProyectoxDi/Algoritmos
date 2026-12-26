@@ -186,6 +186,31 @@ const path = require("node:path");
       throw new Error(JSON.stringify({ reviewReady, exportInitiallyDisabled, reviewErrors }, null, 2));
     }
     console.log("Harness listo: T16-N4/T16-N8; exportación bloqueada hasta validar.");
+    if (!reviewReady.candidateLoader) {
+      throw new Error("No está disponible el generador de propuestas curriculares.");
+    }
+    for (const challenge of ["T16-N4", "T16-N8"]) {
+      await reviewPage.locator("#challengeSelect").selectOption(challenge);
+      await reviewPage.locator("#loadCandidate").click();
+      await reviewPage.locator("#runReview").click();
+      await reviewPage.waitForFunction(() => !document.querySelector("#runReview").disabled, { timeout: 20000 });
+      const candidate = await reviewPage.evaluate(() => ({
+        exportEnabled: !document.querySelector("#exportXml").disabled,
+        evidence: JSON.parse(document.querySelector("#reviewEvidence").textContent)
+      }));
+      console.log("Propuesta curricular " + challenge + ": " + JSON.stringify({
+        passed: candidate.evidence.passed,
+        usedTypes: candidate.evidence.usedTypes,
+        outputs: candidate.evidence.outputs,
+        pedagogicalApproval: candidate.evidence.pedagogicalApproval
+      }));
+      if (!candidate.exportEnabled || !candidate.evidence.passed ||
+          candidate.evidence.pedagogicalApproval !== "pending-human-review") {
+        throw new Error("La propuesta " + challenge + " no superó el Worker y validador curricular: " + JSON.stringify(candidate));
+      }
+    }
+    console.log("T16-N4/T16-N8: propuestas ejecutadas y validadas; aprobación pedagógica sigue pendiente.");
+
 
   } finally {
     if (browser) await browser.close();
