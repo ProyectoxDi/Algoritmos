@@ -76,3 +76,8 @@ El workflow `.github/workflows/seguridad-motor.yml` instala Chromium y Playwrigh
 - `tests/fixtures/workspace-candidates.json` inventaría los 32 retos y 34 asociaciones candidatas sin convertirlas en requisitos obligatorios.
 - Esta primitiva **todavía no está conectada al flujo de ejecución**. No usar categorías inferidas desde pistas como allowlist de seguridad: antes hay que definir y revisar los bloques permitidos por reto.
 - [Criterios y límites de los fixtures de workspace](WORKSPACE-FIXTURES.md): exige XML real revisado, resultado funcional y casos negativos antes de marcar una referencia curricular como aprobada.
+
+
+## Estado de verificación actualizado
+
+En el commit 9d6ddb3422ecd24dacc142e5206fab3f96822b91, el workflow Chromium completó con éxito: 11/11 pruebas de seguridad, 300/300 retos y 948 comprobaciones estructurales/contractuales, 14 patrones del Worker, 8 tipos candidatos y generadores Blockly, 20 pruebas de política de workspace, 10 pruebas de tema visual y 17 pruebas dirigidas de endurecimiento de validadores. Las propuestas T16-N4 y T16-N8 también ejecutan y pasan sus validadores, pero permanecen pendientes de aprobación pedagógica humana. Estos resultados no equivalen a 300 soluciones funcionales Blockly ni a calibración de límites en hardware de bajo rendimiento. El estado detallado está en ESTADO-FASE-1.md.
