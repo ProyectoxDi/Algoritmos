@@ -94,7 +94,7 @@ async function run(){
   }
   list.appendChild(li);
  }
- window.WORKSPACE_POLICY_RESULT={passed:passed,total:cases.length,failures:failures};
+ window.WORKSPACE_POLICY_RESULT={passed:passed,total:cases.length,failures:failures,details:Array.prototype.map.call(list.children,function(li){return li.textContent;})};
  document.getElementById("summary").textContent=passed+" / "+cases.length+" pruebas aprobadas.";
 }
 run();
