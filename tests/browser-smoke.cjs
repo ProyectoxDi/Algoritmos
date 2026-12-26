@@ -60,6 +60,23 @@ const path = require("node:path");
       throw new Error(JSON.stringify({ blockRegression, blocksErrors }, null, 2));
     }
     console.log(blockRegression.total + " patrones de bloques ejecutados en el Worker real.");
+    const blocklyPage = await browser.newPage();
+    const blocklyErrors = [];
+    blocklyPage.on("pageerror", error => blocklyErrors.push(error.message));
+    blocklyPage.on("requestfailed", request => {
+      if (request.url().includes("unpkg.com/blockly@13.5.1/")) {
+        blocklyErrors.push("No se pudo cargar " + request.url());
+      }
+    });
+    await blocklyPage.goto("http://127.0.0.1:4173/tests/blockly-compat.html", { waitUntil: "networkidle" });
+    await blocklyPage.waitForFunction(() => !!window.BLOCKLY_COMPAT_RESULT, { timeout: 90000 });
+    const blocklyCompatibility = await blocklyPage.evaluate(() => window.BLOCKLY_COMPAT_RESULT);
+    console.log("Blockly 13.5.1: " + JSON.stringify(blocklyCompatibility));
+    if (blocklyCompatibility.failures.length || blocklyErrors.length) {
+      throw new Error(JSON.stringify({ blocklyCompatibility, blocklyErrors }, null, 2));
+    }
+    console.log("Blockly fijado; disponibilidad y generadores inspeccionados sin errores.");
+
   } finally {
     if (browser) await browser.close();
     server.kill();
