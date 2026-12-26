@@ -32,10 +32,10 @@ No se modificó el tema de producción en esta entrega: la solicitud fue auditar
 
 La auditoría dio lugar a una implementación inicial en `feat/fase-1-motor-seguro`:
 
-- `js/theme.js` aplica la preferencia del sistema al primer ingreso y permite alternar entre claro y oscuro.
+- `js/theme.js` aplica la preferencia del sistema al primer ingreso y permite alternar entre claro y oscuro en la portada (`index.html`), la selección de temas y el entorno de programación (`curso.html`).
 - La preferencia manual se guarda bajo la clave local `neurobot-theme`; no se guardan datos del reto ni del workspace.
 - `curso.html` incluye un control accesible con nombre, estado `aria-pressed` y foco visible.
-- `style.css` define tokens semánticos para las superficies de la aplicación, el editor y los elementos principales de Blockly.
-- `tests/theme-mode.html` y el smoke test de Chromium comprueban la alternancia y la integración con el curso.
+- `style.css` y `style-index.css` definen paletas claras y oscuras para la portada, selección de temas, editor y superficies principales de Blockly.
+- `tests/theme-mode.html` y el smoke test de Chromium comprueban preferencia, alternancia e integración con portada y curso.
 
 Estado: implementado en la rama, pendiente de ejecución CI y revisión visual de contraste en dispositivos/navegadores adicionales. No está desplegado en `main` mientras el PR siga sin fusionar.
