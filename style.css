@@ -732,7 +732,7 @@ select.nav-select:focus {
   padding-right: 10px;
   margin-right: 10px;
   color: var(--muted-strong);
-  border-right: 1px solid #1e293b;
+  border-right: 1px solid var(--border);
   user-select: none;
 }
 
@@ -973,7 +973,7 @@ select.nav-select:focus {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: #475569 transparent;
+  scrollbar-color: var(--surface-hover) transparent;
 }
 
 .hints-panel-child {
