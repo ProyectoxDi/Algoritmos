@@ -137,7 +137,7 @@
           aria-label="Categorías de bloques"
         ></nav>
 
-        <div id="blocklyDiv"></div>
+        <div id="blocklyDiv" role="region" aria-label="Espacio de trabajo Blockly"></div>
 
       </div>
 
@@ -206,13 +206,13 @@
 
       </div>
 
-      <div id="resultContainer">
+      <div id="resultContainer" role="region" aria-label="Resultados del programa" aria-live="polite" aria-atomic="false">
         <span class="empty-msg">
           Esperando instrucciones para Neurobot...
         </span>
       </div>
 
-      <div id="statusMsg" class="status-box">
+      <div id="statusMsg" class="status-box" role="status" aria-live="polite" aria-atomic="true">
         <span>
           Construye tu programa con bloques y pulsa ▶ para probarlo.
         </span>
