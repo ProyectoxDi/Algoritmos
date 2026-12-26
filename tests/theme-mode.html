@@ -33,6 +33,7 @@
         var a = luminance(foreground), b = luminance(background);
         return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
       }
+      try {
       try { localStorage.removeItem("neurobot-theme"); } catch (_) {}
       var originalMatchMedia = window.matchMedia;
       window.matchMedia = function () {
