@@ -246,7 +246,7 @@
     reader.onload = function () {
       try {
         var xmlText = String(reader.result || "");
-        var xmlDom = Blockly.Xml.textToDom(xmlText);
+        var xmlDom = Blockly.utils.xml.textToDom(xmlText);
         if (!xmlDom || xmlDom.nodeName.toLowerCase() !== "xml") {
           throw new Error("La raíz del documento debe ser <xml>.");
         }
