@@ -46,3 +46,7 @@ Licencia del proyecto: Apache-2.0. El bundle contiene código Acorn con aviso SP
 - Probar cancelación durante bucles y al cambiar de reto.
 - Revisar generadores de todos los bloques para sintaxis ES5.
 - Ejecutar pruebas negativas contra falsos positivos del evaluador.
+
+
+## Automatización en navegador
+El workflow `.github/workflows/seguridad-motor.yml` instala Chromium y Playwright y ejecuta `tests/browser-smoke.cjs` contra `tests/seguridad.html` servido por HTTP local. El job debe completar los 11 casos del smoke test sin errores de página. La ejecución del workflow en GitHub Actions está pendiente de confirmación; la mera presencia del workflow no constituye evidencia de aprobación.
