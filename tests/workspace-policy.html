@@ -33,13 +33,13 @@ TYPES.forEach(function(type){
   var x=workspaceWith(type);
   var result=NeurobotWorkspacePolicy.validateWorkspace(x.workspace,[type,"math_number"]);
   x.workspace.dispose();
-  return result.ok&&result.usedTypes.indexOf(type)>=0;
+  return {ok:result.ok&&result.usedTypes.indexOf(type)>=0,blockType:x.block.type,inspection:result};
  });
  add(type+" — bloque prohibido detectado",function(){
   var x=workspaceWith(type);
   var result=NeurobotWorkspacePolicy.validateWorkspace(x.workspace,["math_number"]);
   x.workspace.dispose();
-  return !result.ok&&result.reason==="forbidden_blocks"&&result.forbiddenTypes.indexOf(type)>=0;
+  return {ok:!result.ok&&result.reason==="forbidden_blocks"&&result.forbiddenTypes.indexOf(type)>=0,blockType:x.block.type,inspection:result};
  });
 });
 add("Workspace con tipos mezclados — detecta el tipo no permitido",function(){
@@ -48,7 +48,7 @@ add("Workspace con tipos mezclados — detecta el tipo no permitido",function(){
  ws.newBlock("lists_reverse");
  var r=NeurobotWorkspacePolicy.validateWorkspace(ws,["text"]);
  ws.dispose();
- return !r.ok&&r.forbiddenTypes.length===1&&r.forbiddenTypes[0]==="lists_reverse";
+ return {ok:!r.ok&&r.forbiddenTypes.length===1&&r.forbiddenTypes[0]==="lists_reverse",inspection:r};
 });
 add("Allowlist ausente — rechazo seguro",function(){
  var x=workspaceWith("text");
@@ -65,15 +65,16 @@ add("Bloque deshabilitado no evade la allowlist",function(){
  x.block.setEnabled(false);
  var r=NeurobotWorkspacePolicy.validateWorkspace(x.workspace,["text"]);
  x.workspace.dispose();
- return !r.ok&&r.forbiddenTypes.indexOf("lists_reverse")>=0;
+ return {ok:!r.ok&&r.forbiddenTypes.indexOf("lists_reverse")>=0,inspection:r,enabled:x.block.isEnabled()};
 });
 async function run(){
  var passed=0,failures=[],list=document.getElementById("results");
  for(var i=0;i<cases.length;i++){
   var item=cases[i],li=document.createElement("li");
   try{
-   var ok=item.run()===true;
-   li.textContent=item.name+" — "+(ok?"APROBADA":"FALLIDA");
+   var outcome=item.run();
+   var ok=outcome===true||(outcome&&outcome.ok===true);
+   li.textContent=item.name+" — "+(ok?"APROBADA":"FALLIDA")+(ok?"":"; evidencia="+JSON.stringify(outcome));
    li.className=ok?"pass":"fail";
    if(ok)passed++;else failures.push(item.name);
   }catch(error){
