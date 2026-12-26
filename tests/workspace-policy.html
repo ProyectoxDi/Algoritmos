@@ -23,37 +23,48 @@ body{font:16px system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1
 var TYPES=["lists_repeat","lists_reverse","lists_split","lists_getSublist","math_on_list","text_charAt","text_getSubstring","text_indexOf"];
 var cases=[];
 function add(name,fn){cases.push({name:name,run:fn});}
+function makeWorkspace(){
+ var host=document.createElement("div");
+ host.style.cssText="position:absolute;left:-10000px;top:0;width:800px;height:600px";
+ document.body.appendChild(host);
+ var ws=Blockly.inject(host,{});
+ return {workspace:ws,dispose:function(){ws.dispose();host.remove();}};
+}
 function workspaceWith(type){
- var ws=new Blockly.Workspace();
- var block=ws.newBlock(type);
- return {workspace:ws,block:block};
+ var x=makeWorkspace();
+ var block=x.workspace.newBlock(type);
+ if(typeof block.initSvg==="function")block.initSvg();
+ if(typeof block.render==="function")block.render();
+ x.block=block;
+ return x;
 }
 TYPES.forEach(function(type){
  add(type+" — permitido",function(){
   var x=workspaceWith(type);
   var result=NeurobotWorkspacePolicy.validateWorkspace(x.workspace,[type,"math_number"]);
-  x.workspace.dispose();
+  x.dispose();
   return {ok:result.ok&&result.usedTypes.indexOf(type)>=0,blockType:x.block.type,inspection:result};
  });
  add(type+" — bloque prohibido detectado",function(){
   var x=workspaceWith(type);
   var result=NeurobotWorkspacePolicy.validateWorkspace(x.workspace,["math_number"]);
-  x.workspace.dispose();
+  x.dispose();
   return {ok:!result.ok&&result.reason==="forbidden_blocks"&&result.forbiddenTypes.indexOf(type)>=0,blockType:x.block.type,inspection:result};
  });
 });
 add("Workspace con tipos mezclados — detecta el tipo no permitido",function(){
- var ws=new Blockly.Workspace();
- ws.newBlock("text");
- ws.newBlock("lists_reverse");
+ var x=makeWorkspace();
+ var ws=x.workspace;
+ var a=ws.newBlock("text"),b=ws.newBlock("lists_reverse");
+ a.initSvg();a.render();b.initSvg();b.render();
  var r=NeurobotWorkspacePolicy.validateWorkspace(ws,["text"]);
- ws.dispose();
+ x.dispose();
  return {ok:!r.ok&&r.forbiddenTypes.length===1&&r.forbiddenTypes[0]==="lists_reverse",inspection:r};
 });
 add("Allowlist ausente — rechazo seguro",function(){
  var x=workspaceWith("text");
  var r=NeurobotWorkspacePolicy.validateWorkspace(x.workspace,null);
- x.workspace.dispose();
+ x.dispose();
  return !r.ok&&r.reason==="invalid_allowlist";
 });
 add("Workspace inválido — rechazo seguro",function(){
@@ -64,7 +75,7 @@ add("Bloque deshabilitado no evade la allowlist",function(){
  var x=workspaceWith("lists_reverse");
  x.block.setEnabled(false);
  var r=NeurobotWorkspacePolicy.validateWorkspace(x.workspace,["text"]);
- x.workspace.dispose();
+ x.dispose();
  return {ok:!r.ok&&r.forbiddenTypes.indexOf("lists_reverse")>=0,inspection:r,enabled:x.block.isEnabled()};
 });
 async function run(){
@@ -89,4 +100,5 @@ async function run(){
 run();
 }());
 </script>
+<div id="workspace-host" style="position:absolute;left:-10000px;top:0;width:800px;height:600px"></div>
 </body></html>
