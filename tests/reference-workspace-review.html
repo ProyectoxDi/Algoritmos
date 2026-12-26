@@ -37,6 +37,8 @@
     <div id="reviewWorkspace"></div>
     <div class="review-actions">
       <button id="loadCandidate" type="button">Cargar solución propuesta</button>
+      <label for="xmlImport">Importar XML de referencia</label>
+      <input id="xmlImport" type="file" accept=".xml,text/xml,application/xml">
       <button id="runReview" type="button">Ejecutar y validar</button>
       <button id="exportXml" type="button" disabled>Exportar XML validado para revisión</button>
       <button id="clearWorkspace" type="button">Limpiar workspace</button>
@@ -55,6 +57,11 @@
   var loadCandidateButton = document.getElementById("loadCandidate");
   var exportButton = document.getElementById("exportXml");
   var clearButton = document.getElementById("clearWorkspace");
+  var xmlImport = document.getElementById("xmlImport");
+  var approvedChallenge = null;
+  var sourceKind = "manual-workspace";
+  var MAX_XML_BYTES = 256 * 1024;
+  var MAX_IMPORTED_BLOCKS = 300;
   var status = document.getElementById("reviewStatus");
   var evidence = document.getElementById("reviewEvidence");
   var approvedXml = null;
@@ -118,6 +125,7 @@
   }
   function resetApproval(message) {
     approvedXml = null;
+    approvedChallenge = null;
     exportButton.disabled = true;
     status.textContent = message || "Workspace modificado. Debe ejecutarse y validarse otra vez.";
   }
@@ -164,6 +172,7 @@
 
   function loadCandidate(id) {
     workspace.clear();
+    sourceKind = "generated-proposal";
     var save = workspace.newBlock("nb_guardar_var");
     save.setFieldValue("a", "VAR");
     save.initSvg();
@@ -219,6 +228,67 @@
     catch (error) { resetApproval("No se pudo cargar la propuesta: " + error.message); }
   });
 
+
+  xmlImport.addEventListener("change", function () {
+    var file = xmlImport.files && xmlImport.files[0];
+    if (!file) return;
+    resetApproval("Leyendo XML…");
+    if (file.size <= 0 || file.size > MAX_XML_BYTES) {
+      workspace.clear();
+      sourceKind = "imported-xml";
+      evidence.textContent = "XML rechazado: tamaño vacío o superior a 256 KiB.";
+      status.textContent = "NO IMPORTADO: el archivo debe pesar entre 1 byte y 256 KiB.";
+      xmlImport.value = "";
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var xmlText = String(reader.result || "");
+        var xmlDom = Blockly.Xml.textToDom(xmlText);
+        if (!xmlDom || xmlDom.nodeName.toLowerCase() !== "xml") {
+          throw new Error("La raíz del documento debe ser <xml>.");
+        }
+        if (xmlDom.querySelectorAll("*").length > MAX_IMPORTED_BLOCKS * 8) {
+          throw new Error("El documento contiene demasiados nodos.");
+        }
+        workspace.clear();
+        Blockly.Xml.domToWorkspace(xmlDom, workspace);
+        var inspection = NeurobotWorkspacePolicy.inspectWorkspace(workspace);
+        if (!inspection.ok || inspection.blockCount === 0 || inspection.blockCount > MAX_IMPORTED_BLOCKS) {
+          workspace.clear();
+          throw new Error("El XML debe contener entre 1 y " + MAX_IMPORTED_BLOCKS + " bloques Blockly válidos.");
+        }
+        sourceKind = "imported-xml";
+        resetApproval("XML importado. Todavía no está aprobado: ejecuta el Worker y el validador del reto.");
+        evidence.textContent = JSON.stringify({
+          challenge: select.value,
+          source: sourceKind,
+          importedFile: file.name,
+          blockCount: inspection.blockCount,
+          usedTypes: inspection.usedTypes,
+          pedagogicalApproval: "pending-human-review",
+          executionApproval: "not-run"
+        }, null, 2);
+      } catch (error) {
+        workspace.clear();
+        sourceKind = "imported-xml";
+        resetApproval("XML rechazado. Importa un XML Blockly válido y vuelve a intentarlo.");
+        evidence.textContent = "Importación rechazada: " + error.message;
+      } finally {
+        xmlImport.value = "";
+      }
+    };
+    reader.onerror = function () {
+      workspace.clear();
+      sourceKind = "imported-xml";
+      resetApproval("No se pudo leer el archivo XML.");
+      evidence.textContent = "Error de lectura del archivo.";
+      xmlImport.value = "";
+    };
+    reader.readAsText(file);
+  });
+
   runButton.addEventListener("click", async function () {
     runButton.disabled = true;
     resetApproval("Ejecutando el JavaScript generado en el Worker seguro…");
@@ -240,7 +310,8 @@
       var xml = Blockly.Xml.domToText(Blockly.Xml.workspaceToDom(workspace));
       evidence.textContent = JSON.stringify({
         challenge: select.value,
-        candidateGenerated: true,
+        candidateGenerated: sourceKind === "generated-proposal",
+        source: sourceKind,
         pedagogicalApproval: "pending-human-review",
         passed: !!passed,
         status: result.status,
@@ -255,6 +326,7 @@
         throw new Error("La ejecución terminó, pero el validador curricular rechazó la solución.");
       }
       approvedXml = xml;
+      approvedChallenge = select.value;
       exportButton.disabled = false;
       status.textContent = "EJECUCIÓN Y VALIDADOR APROBADOS para " + select.value +
         ". El XML es una propuesta y requiere revisión pedagógica humana antes de aceptarse como referencia.";
@@ -266,7 +338,7 @@
   });
 
   exportButton.addEventListener("click", function () {
-    if (!approvedXml) return;
+    if (!approvedXml || approvedChallenge !== select.value) return;
     var blob = new Blob([approvedXml], { type: "text/xml;charset=utf-8" });
     var url = URL.createObjectURL(blob);
     var link = document.createElement("a");
@@ -279,11 +351,13 @@
   });
   clearButton.addEventListener("click", function () {
     workspace.clear();
+    sourceKind = "manual-workspace";
     resetApproval("Workspace limpio. Construye una solución con bloques.");
     evidence.textContent = "Todavía no hay una solución validada.";
   });
   select.addEventListener("change", function () {
     workspace.clear();
+    sourceKind = "manual-workspace";
     resetApproval("Reto cambiado. Construye la solución para " + select.value + ".");
     evidence.textContent = "Todavía no hay una solución validada.";
   });
@@ -299,7 +373,10 @@
     blockTypes: ["nb_guardar_var", "nb_leer_var", "nb_enviar", "lists_repeat", "lists_reverse", "math_number"],
     validatorSource: "temario_6.js",
     workerSource: "../js/runner.worker.js",
-    exportRequiresValidation: true
+    exportRequiresValidation: true,
+    xmlImport: true,
+    maxXmlBytes: MAX_XML_BYTES,
+    maxImportedBlocks: MAX_IMPORTED_BLOCKS
   };
   status.textContent = "Blockly 13.5.1 listo. Construye manualmente el programa y ejecuta la validación.";
 }());
