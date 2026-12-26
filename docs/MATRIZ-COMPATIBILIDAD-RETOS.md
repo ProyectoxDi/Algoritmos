@@ -23,8 +23,8 @@ Las cifras siguientes son coincidencias heurísticas con título, objetivo y pas
 | `lists_reverse` | 4 | Retos de inversión; confirmar si se pide el bloque directo o un algoritmo manual. |
 | `lists_split` | 1 | Separación de texto en lista. |
 | `lists_getSublist` | 8 | Operaciones de sublista declaradas en los retos de listas. |
-| `math_on_list` | 6 | Agregaciones estadísticas o matemáticas directas sobre listas. |
-| `text_charAt` | 10 | Extracción de caracteres y posiciones. |
+| `math_on_list` | 7 | Agregaciones estadísticas o matemáticas directas sobre listas. |
+| `text_charAt` | 7 | Extracción de caracteres y posiciones. |
 | `text_getSubstring` | 3 | Extracción de subcadenas. |
 | `text_indexOf` | 3 | Búsqueda de texto y comprobación de pertenencia. |
 
@@ -52,7 +52,7 @@ Las cifras siguientes son coincidencias heurísticas con título, objetivo y pas
 | T1-N10 | Desafío: Secuencia de despegue | Salida, Cálculos, Texto | Salida → enviar a salida (×4); Cálculos → número (×3); Texto → bloque de texto; Salida → ── imprimir separador ── | — |
 | T2-N1 | Primer mensaje de texto | Salida, Texto | Salida → enviar a salida; Texto → bloque de texto | — |
 | T2-N2 | Uniendo dos palabras | Salida, Texto | Salida → enviar a salida; Texto → crear texto con; Texto → bloque de texto (×2) | — |
-| T2-N3 | Todo en mayúsculas | Salida, Texto | Salida → enviar a salida; Texto → a MAYÚSCULAS; Texto → bloque de texto | text_charAt |
+| T2-N3 | Todo en mayúsculas | Salida, Texto | Salida → enviar a salida; Texto → a MAYÚSCULAS; Texto → bloque de texto | — |
 | T2-N4 | Todo en minúsculas | Salida, Texto | Salida → enviar a salida; Texto → a minúsculas; Texto → bloque de texto | — |
 | T2-N5 | Longitud de un texto | Salida, Texto | Salida → enviar a salida; Texto → longitud de; Texto → bloque de texto | — |
 | T2-N6 | Limpiando espacios | Salida, Texto | Salida → enviar a salida; Texto → recortar espacios de ambos lados; Texto → bloque de texto | — |
@@ -264,7 +264,7 @@ Las cifras siguientes son coincidencias heurísticas con título, objetivo y pas
 | T23-N2 | Última letra | Salida, Texto | Salida → enviar a salida | text_charAt |
 | T23-N3 | Letra en posición #3 | Salida, Texto, Cálculos | Salida → enviar a salida | text_charAt |
 | T23-N4 | Cortar una subcadena | Salida, Texto, Cálculos | Salida → enviar a salida | text_getSubstring |
-| T23-N5 | Segunda mitad de una palabra | Salida, Texto, Cálculos | Salida → enviar a salida | text_charAt, text_getSubstring |
+| T23-N5 | Segunda mitad de una palabra | Salida, Texto, Cálculos | Salida → enviar a salida | text_getSubstring |
 | T23-N6 | Buscar una palabra dentro de otra | Salida, Texto | Salida → enviar a salida | text_indexOf |
 | T23-N7 | Buscar texto que no está | Salida, Texto | Salida → enviar a salida | text_indexOf |
 | T23-N8 | Detectar si contiene una palabra | Lógica, Texto, Cálculos, Salida | Lógica → si (encontrar 'Neuro' en 'Hola Neurobot') > 0 hacer; Salida → enviar a salida y Texto 'SI' | text_indexOf |
@@ -294,7 +294,7 @@ Las cifras siguientes son coincidencias heurísticas con título, objetivo y pas
 | T26-N2 | Contar letras de una frase sin espacios | Memoria, Texto, Salida | — | — |
 | T26-N3 | Verificar extensión .js | Memoria, Lógica, Texto, Cálculos, Salida | — | — |
 | T26-N4 | Armar código de producto | Salida, Texto | Salida → enviar a salida; Texto → crear texto con (3 elementos); Texto → a MAYÚSCULAS 'rob', '-', '101' | — |
-| T26-N5 | Ocultar parte de un código | Salida, Texto, Cálculos | Salida → enviar a salida | text_charAt, text_getSubstring |
+| T26-N5 | Ocultar parte de un código | Salida, Texto, Cálculos | Salida → enviar a salida | text_getSubstring |
 | T26-N6 | Detectar palíndromo de 3 letras | Memoria, Lógica, Texto, Salida | — | text_charAt |
 | T26-N7 | Separar y ordenar palabras | Memoria, Listas, Texto, Salida | — | — |
 | T26-N8 | Validar contraseña mínima | Memoria, Lógica, Texto, Cálculos, Salida | — | — |
@@ -337,7 +337,7 @@ Las cifras siguientes son coincidencias heurísticas con título, objetivo y pas
 | T30-N5 | Limpiar y unir comando | Salida, Texto | Salida → enviar a salida; Texto → crear texto con ('CMD:', a MAYÚSCULAS (recortar espacios '  ok  ')) | — |
 | T30-N6 | Doble bucle mental: suma de pares hasta 10 | Memoria, Bucles, Cálculos, Salida | — | — |
 | T30-N7 | Intercambio de variables | Memoria, Cálculos, Salida | — | — |
-| T30-N8 | Sublista y promedio | Memoria, Listas, Cálculos, Salida | — | lists_getSublist |
+| T30-N8 | Sublista y promedio | Memoria, Listas, Cálculos, Salida | — | lists_getSublist, math_on_list |
 | T30-N9 | Freno de emergencia en patrulla | Memoria, Bucles, Lógica, Cálculos, Salida | — | — |
 | T30-N10 | LEYENDA: 300 de 300 | Notas, Salida, Texto | Notas → 📝 nota: | — |
 
