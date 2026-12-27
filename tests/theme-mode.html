@@ -56,7 +56,7 @@
       NeurobotTheme.toggleTheme();
       var darkBackground = getComputedStyle(document.body).backgroundColor;
       check("Las superficies tienen colores distintos en cada tema", lightBackground !== darkBackground);
-      check("El selector actualiza la etiqueta accesible", document.getElementById("themeToggle").getAttribute("aria-label").indexOf("oscuro") >= 0);
+      check("El nombre accesible coincide con la etiqueta visible", document.getElementById("themeToggle").getAttribute("aria-label") === document.getElementById("themeToggle").textContent);
       window.matchMedia = originalMatchMedia;
       window.THEME_TEST_RESULT = { passed: results.filter(function (x) { return x.passed; }).length, total: results.length, failures: results.filter(function (x) { return !x.passed; }) };
       document.getElementById("results").textContent = JSON.stringify(window.THEME_TEST_RESULT, null, 2);
