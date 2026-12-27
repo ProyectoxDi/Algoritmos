@@ -30,8 +30,8 @@
     if (!button) return;
     var isLight = theme === "light";
     button.textContent = isLight ? "🌙 Modo oscuro" : "☀️ Modo claro";
-    // El texto visible del botón cambia con el tema y ya proporciona su nombre accesible.
-    button.removeAttribute("aria-label");
+    // El nombre accesible coincide exactamente con la etiqueta visible.
+    button.setAttribute("aria-label", button.textContent);
     button.setAttribute("title", "Cambiar a modo " + (isLight ? "oscuro" : "claro"));
     button.setAttribute("aria-pressed", String(isLight));
   }
