@@ -290,12 +290,15 @@ const path = require("node:path");
       })),
       categories: Array.from(document.querySelectorAll("#scratchRail button")).map(button => ({
         label: button.textContent.trim(),
-        visible: !button.hidden
+        visible: !button.hidden,
+        disabled: button.disabled
       }))
     }));
     if (initialProgression.title !== "Primer encendido" ||
         initialProgression.levels.filter(level => !level.disabled).length !== 1 ||
-        initialProgression.categories.filter(category => category.visible).length !== 2 ||
+        initialProgression.categories.some(category => !category.visible) ||
+        initialProgression.categories.filter(category => !category.disabled).length !== 2 ||
+        !initialProgression.categories.some(category => category.disabled && category.label.includes("Cálculos")) ||
         progressionErrors.length) {
       throw new Error("La progresión inicial no está secuenciada: " + JSON.stringify({ initialProgression, progressionErrors }));
     }
