@@ -87,3 +87,8 @@ Se añadió un banco reproducible en Chromium con tres cargas representativas (a
 - La prueba de tema visual ahora verifica que `aria-label` coincida con el texto visible del botón, sin asumir que la etiqueta siempre menciona el mismo modo.
 
 - Las categorías futuras permanecen visibles con indicador de candado y estado deshabilitado: el estudiante puede reconocer que hay herramientas por descubrir, pero no abrirlas ni ejecutar sus bloques en el reto actual.
+
+### Corrección de smoke test del tema visual
+- El CI falló porque el test buscaba el antiguo nombre accesible estático «Cambiar tema visual», mientras el botón expone correctamente su etiqueta visible dinámica (por ejemplo, «🌙 Modo oscuro»).
+- Se actualizó el test para localizar el control estable `#themeToggle`; no se cambió el comportamiento del tema.
+- El siguiente CI debe confirmar tanto esta corrección como los nuevos casos de progresión.
