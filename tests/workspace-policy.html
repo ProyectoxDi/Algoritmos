@@ -13,6 +13,7 @@ body{font:16px system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1
 <script src="https://unpkg.com/blockly@13.5.1/javascript_compressed.js"></script>
 <script src="https://unpkg.com/blockly@13.5.1/msg/es.js"></script>
 <script src="../js/workspace-policy.js"></script>
+<script src="../js/challenge-block-policy.js"></script>
 </head>
 <body>
 <h1>Auditoría de workspace Blockly</h1>
@@ -79,6 +80,78 @@ add("Conteo de bloques repetidos — evidencia exacta",function(){
  var r=NeurobotWorkspacePolicy.inspectWorkspace(x.workspace);
  x.dispose();
  return {ok:r.ok&&r.blockCount===2&&r.counts.text===2,inspection:r};
+});
+
+add("XML permitido — importa y valida tipos",function(){
+ var x=makeWorkspace();
+ var xml='<xml xmlns="https://developers.google.com/blockly/xml"><block type="text"><field name="TEXT">hola</field></block></xml>';
+ var r=NeurobotWorkspacePolicy.importAndValidateXml(xml,x.workspace,["text"],Blockly);
+ var ok=r.ok&&r.importedBlockCount===1&&x.workspace.getAllBlocks(false)[0].type==="text";
+ x.dispose();
+ return {ok:ok,result:r};
+});
+add("XML prohibido — rechaza y restaura workspace anterior",function(){
+ var x=workspaceWith("text");
+ var xml='<xml xmlns="https://developers.google.com/blockly/xml"><block type="math_number"><field name="NUM">7</field></block></xml>';
+ var r=NeurobotWorkspacePolicy.importAndValidateXml(xml,x.workspace,["text"],Blockly);
+ var blocks=x.workspace.getAllBlocks(false);
+ var ok=!r.ok&&r.reason==="forbidden_blocks"&&blocks.length===1&&blocks[0].type==="text";
+ x.dispose();
+ return {ok:ok,result:r,restored:blocks.map(function(b){return b.type;})};
+});
+add("XML malformado — rechazo sin alterar workspace",function(){
+ var x=workspaceWith("text");
+ var r=NeurobotWorkspacePolicy.importAndValidateXml("<xml><block>",x.workspace,["text"],Blockly);
+ var blocks=x.workspace.getAllBlocks(false);
+ var ok=!r.ok&&r.reason==="invalid_xml"&&blocks.length===1&&blocks[0].type==="text";
+ x.dispose();
+ return {ok:ok,result:r};
+});
+add("XML excesivo — límite de bytes antes de importar",function(){
+ var x=workspaceWith("text");
+ var r=NeurobotWorkspacePolicy.importAndValidateXml("<xml></xml>",x.workspace,["text"],Blockly,{maxBytes:4});
+ var ok=!r.ok&&r.reason==="xml_too_large"&&x.workspace.getAllBlocks(false).length===1;
+ x.dispose();
+ return {ok:ok,result:r};
+});
+add("XML con demasiados bloques — límite de conteo",function(){
+ var x=makeWorkspace();
+ var xml='<xml xmlns="https://developers.google.com/blockly/xml"><block type="text"></block><block type="text"></block></xml>';
+ var r=NeurobotWorkspacePolicy.importAndValidateXml(xml,x.workspace,["text"],Blockly,{maxBlocks:1});
+ var ok=!r.ok&&r.reason==="too_many_blocks"&&x.workspace.getAllBlocks(false).length===0;
+ x.dispose();
+ return {ok:ok,result:r};
+});
+add("Candidato recomendado — no bloquea solución alternativa",function(){
+ var x=workspaceWith("text");
+ var r=NeurobotWorkspacePolicy.validateChallengeWorkspace(x.workspace,{status:"recommended",candidateTypes:["lists_reverse"]});
+ x.dispose();
+ return {ok:r.ok&&r.enforcement==="advisory"};
+});
+add("Candidato alternativo — no bloquea estrategia enseñada",function(){
+ var x=workspaceWith("text");
+ var r=NeurobotWorkspacePolicy.validateChallengeWorkspace(x.workspace,{status:"alternative",candidateTypes:["lists_reverse"]});
+ x.dispose();
+ return {ok:r.ok&&r.enforcement==="advisory"};
+});
+add("Mandatory sin aprobación humana — rechazo seguro",function(){
+ var x=workspaceWith("text");
+ var r=NeurobotWorkspacePolicy.validateChallengeWorkspace(x.workspace,{status:"mandatory",requiredTypes:["lists_reverse"]});
+ x.dispose();
+ return {ok:!r.ok&&r.reason==="mandatory_policy_unapproved"};
+});
+add("Mandatory aprobado — exige evidencia del tipo requerido",function(){
+ var x=workspaceWith("text");
+ var entry={status:"mandatory",approval:"human-approved",requiredTypes:["lists_reverse"],evidence:{positive:["xml-1"],negative:["xml-2"]}};
+ var missing=NeurobotWorkspacePolicy.validateChallengeWorkspace(x.workspace,entry);
+ var b=x.workspace.newBlock("lists_reverse");b.initSvg();b.render();
+ var present=NeurobotWorkspacePolicy.validateChallengeWorkspace(x.workspace,entry);
+ x.dispose();
+ return {ok:!missing.ok&&missing.reason==="mandatory_blocks_missing"&&present.ok&&present.enforcement==="mandatory"};
+});
+add("Registro curricular — conserva 31 recomendaciones y 1 alternativa",function(){
+ var summary=NeurobotChallengeBlockPolicy.summary();
+ return {ok:summary.total===32&&summary.recommended===31&&summary.alternative===1&&summary.mandatory===0};
 });
 async function run(){
  var passed=0,failures=[],list=document.getElementById("results");
