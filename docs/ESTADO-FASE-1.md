@@ -92,3 +92,25 @@ Se añadió un banco reproducible en Chromium con tres cargas representativas (a
 - El CI falló porque el test buscaba el antiguo nombre accesible estático «Cambiar tema visual», mientras el botón expone correctamente su etiqueta visible dinámica (por ejemplo, «🌙 Modo oscuro»).
 - Se actualizó el test para localizar el control estable `#themeToggle`; no se cambió el comportamiento del tema.
 - El siguiente CI debe confirmar tanto esta corrección como los nuevos casos de progresión.
+
+
+## Bloques siguientes — validación centralizada y gobernanza curricular
+
+### Bloque 3: política común de workspace y entrada XML
+- El curso usa `js/workspace-policy.js` para inspeccionar tipos de bloque y rechazar tipos fuera de las categorías habilitadas antes de generar/ejecutar el programa.
+- Se añadió `importAndValidateXml`: valida argumentos, allowlist, raíz XML, tamaño máximo (256 KiB por defecto), número máximo de bloques (300 por defecto) y tipos efectivos tras importar.
+- Si el XML no cumple la política o falla la importación, se restaura el workspace previo; no se deja un workspace parcialmente importado.
+- La prueba de workspace cubre importación permitida, bloque prohibido con rollback, XML malformado, exceso de bytes y exceso de bloques.
+- La pantalla del curso no ofrece actualmente un importador XML de estudiante; el helper establece el único camino reutilizable que deben invocar futuras entradas XML. El harness de referencia conserva su flujo propio de revisión y validación curricular.
+
+### Bloque 4: autorización curricular explícita por reto
+- Se añadió `js/challenge-block-policy.js` como registro ejecutable de los 32 candidatos de la matriz.
+- Estado actual del registro: 31 `recommended`, 1 `alternative`, 0 `mandatory`, 0 `unresolved`.
+- Las recomendaciones y alternativas son asesoramiento y no bloquean soluciones diferentes.
+- Una futura entrada `mandatory` solo se acepta si contiene aprobación humana explícita, tipos requeridos y evidencias positivas y negativas. Sin esa documentación, se rechaza la política obligatoria de forma segura.
+- El curso consulta esta política junto a la allowlist de categorías. No se ha convertido ningún candidato recomendado en requisito obligatorio.
+
+### Verificación pendiente
+- El CI anterior alcanzó la sección de progresión y falló porque el propio test borraba el progreso en cada recarga mediante `addInitScript`; se corrigió para limpiar solo al inicio de la sesión de prueba.
+- También se corrigió el selector del smoke test del tema visual para usar el ID estable del botón, después de que cambiara su etiqueta accesible dinámica.
+- El pipeline del commit actual debe confirmar la regresión completa, las pruebas XML/política y los tests de progresión. No declarar estos bloques cerrados hasta que el run termine en verde.
