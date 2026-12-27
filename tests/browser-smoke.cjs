@@ -276,6 +276,71 @@ const path = require("node:path");
 
 
 
+    const progressionPage = await browser.newPage();
+    const progressionErrors = [];
+    progressionPage.on("pageerror", error => progressionErrors.push(error.message));
+    await progressionPage.addInitScript(() => localStorage.removeItem("neurobot-progress-v1"));
+    await progressionPage.goto("http://127.0.0.1:4173/curso.html", { waitUntil: "networkidle" });
+    await progressionPage.waitForFunction(() => !!document.querySelector(".blocklyMainBackground"));
+    const initialProgression = await progressionPage.evaluate(() => ({
+      title: document.querySelector("#levelTitle").textContent,
+      levels: Array.from(document.querySelectorAll("#levelPills button")).map(button => ({
+        disabled: button.disabled,
+        label: button.getAttribute("aria-label")
+      })),
+      categories: Array.from(document.querySelectorAll("#scratchRail button")).map(button => ({
+        label: button.textContent.trim(),
+        visible: !button.hidden
+      }))
+    }));
+    if (initialProgression.title !== "Primer encendido" ||
+        initialProgression.levels.filter(level => !level.disabled).length !== 1 ||
+        initialProgression.categories.filter(category => category.visible).length !== 2 ||
+        progressionErrors.length) {
+      throw new Error("La progresión inicial no está secuenciada: " + JSON.stringify({ initialProgression, progressionErrors }));
+    }
+    const challengeXml = '<xml xmlns="https://developers.google.com/blockly/xml"><block type="nb_enviar" x="20" y="20"><value name="VAL"><block type="text"><field name="TEXT">Hola Neurobot</field></block></value></block></xml>';
+    await progressionPage.evaluate(xml => {
+      const dom = Blockly.utils.xml.textToDom(xml);
+      Blockly.Xml.domToWorkspace(dom, workspace);
+    }, challengeXml);
+    await progressionPage.getByRole("button", { name: "Ejecutar algoritmo" }).click();
+    await progressionPage.waitForFunction(() => document.querySelector("#statusMsg").textContent.includes("Nivel 1 completado"), { timeout: 15000 });
+    const savedProgress = await progressionPage.evaluate(() => JSON.parse(localStorage.getItem("neurobot-progress-v1")));
+    if (!savedProgress || savedProgress.version !== 1 || !savedProgress.completed.includes("T1-N1")) {
+      throw new Error("El progreso aprobado no se guardó correctamente: " + JSON.stringify(savedProgress));
+    }
+    await progressionPage.reload({ waitUntil: "networkidle" });
+    await progressionPage.waitForFunction(() => document.querySelector("#levelTitle").textContent === "Dos pasos en orden");
+    const restoredProgression = await progressionPage.evaluate(() => ({
+      title: document.querySelector("#levelTitle").textContent,
+      levels: Array.from(document.querySelectorAll("#levelPills button")).map(button => ({
+        disabled: button.disabled,
+        label: button.getAttribute("aria-label")
+      })),
+      topicOptions: Array.from(document.querySelectorAll("#topicSelect option")).map(option => ({
+        disabled: option.disabled,
+        label: option.textContent
+      }))
+    }));
+    if (restoredProgression.levels.filter(level => !level.disabled).length !== 2 ||
+        !restoredProgression.levels[0].label.includes("completado") ||
+        !restoredProgression.levels[2].disabled ||
+        restoredProgression.topicOptions.slice(1).some(option => !option.disabled)) {
+      throw new Error("La restauración o el bloqueo secuencial no es correcto: " + JSON.stringify(restoredProgression));
+    }
+    await progressionPage.evaluate(() => {
+      const xml = '<xml xmlns="https://developers.google.com/blockly/xml"><block type="math_number" x="20" y="20"><field name="NUM">7</field></block></xml>';
+      Blockly.Xml.domToWorkspace(Blockly.utils.xml.textToDom(xml), workspace);
+    });
+    await progressionPage.getByRole("button", { name: "Ejecutar algoritmo" }).click();
+    const rejectedHiddenBlock = await progressionPage.locator("#statusMsg").textContent();
+    if (!rejectedHiddenBlock.includes("no tiene desbloqueado") || progressionErrors.length) {
+      throw new Error("Un bloque de categoría bloqueada pudo ejecutarse: " + JSON.stringify({ rejectedHiddenBlock, progressionErrors }));
+    }
+    console.log("Progresión: desbloqueo secuencial, persistencia, navegación bloqueada y rechazo de bloque XML no disponible aprobados.");
+
+
   } finally {
     if (browser) await browser.close();
     server.kill();
