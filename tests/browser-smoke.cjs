@@ -126,7 +126,7 @@ const path = require("node:path");
       theme: document.documentElement.getAttribute("data-theme"),
       background: getComputedStyle(document.body).backgroundColor
     }));
-    await courseThemePage.getByRole("button", { name: /Cambiar tema visual/ }).click();
+    await courseThemePage.locator("#themeToggle").click();
     const changedCourseTheme = await courseThemePage.evaluate(() => ({
       theme: document.documentElement.getAttribute("data-theme"),
       background: getComputedStyle(document.body).backgroundColor,
@@ -156,7 +156,7 @@ const path = require("node:path");
       theme: document.documentElement.getAttribute("data-theme"),
       background: getComputedStyle(document.body).backgroundColor
     }));
-    await homeThemePage.getByRole("button", { name: /Cambiar tema visual/ }).click();
+    await homeThemePage.locator("#themeToggle").click();
     const changedHomeTheme = await homeThemePage.evaluate(() => ({
       theme: document.documentElement.getAttribute("data-theme"),
       background: getComputedStyle(document.body).backgroundColor
