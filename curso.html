@@ -794,9 +794,12 @@
       document.querySelectorAll('.scratch-cat-btn').forEach((btn, idx) => {
         const cat = CATEGORIAS_SCRATCH[idx];
         const visible = !!cat && disponibles.has(cat.id);
-        btn.hidden = !visible;
+        btn.hidden = false;
         btn.disabled = !visible;
-        btn.setAttribute('aria-hidden', visible ? 'false' : 'true');
+        btn.classList.toggle('locked', !visible);
+        btn.title = visible ? cat.nombre : cat.nombre + ' · Bloqueada en este reto';
+        btn.setAttribute('aria-label', visible ? 'Abrir categoría ' + cat.nombre : 'Categoría ' + cat.nombre + ', bloqueada hasta un reto posterior');
+        btn.setAttribute('aria-disabled', String(!visible));
       });
       const rail = document.getElementById('scratchRail');
       if (rail) rail.setAttribute('aria-label', 'Categorías disponibles para este reto');
