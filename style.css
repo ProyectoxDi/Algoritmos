@@ -1395,3 +1395,25 @@ select:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Categorías futuras: visibles para orientar, pero no interactivas. */
+.scratch-cat-btn.locked {
+  opacity: 0.42;
+  cursor: not-allowed;
+  filter: grayscale(0.55);
+}
+
+.scratch-cat-btn.locked .scratch-label::after {
+  content: " 🔒";
+  font-size: 0.62rem;
+}
+
+.scratch-cat-btn:disabled:hover {
+  background: transparent;
+  color: var(--text-soft);
+}
+
+.scratch-cat-btn.locked .scratch-dot {
+  box-shadow: none;
+}
