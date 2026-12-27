@@ -279,12 +279,12 @@
         resetApproval("XML rechazado. Importa un XML Blockly válido y vuelve a intentarlo.");
         evidence.textContent = "Importación rechazada: " + error.message;
       } finally {
-        // Blockly puede despachar los eventos de importación de forma diferida.
-        // Mantener la supresión hasta el siguiente turno evita invalidar el
-        // estado recién importado antes de que el usuario pueda validarlo.
+        // Blockly puede despachar eventos de importación tras el siguiente
+        // frame. Mantener una ventana corta de supresión evita que esos eventos
+        // invaliden el estado importado antes de que pueda revisarse.
         window.setTimeout(function () {
           suppressWorkspaceChanges = false;
-        }, 0);
+        }, 250);
         xmlImport.value = "";
       }
     };
