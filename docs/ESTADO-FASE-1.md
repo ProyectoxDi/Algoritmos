@@ -114,3 +114,5 @@ Se añadió un banco reproducible en Chromium con tres cargas representativas (a
 - El CI anterior alcanzó la sección de progresión y falló porque el propio test borraba el progreso en cada recarga mediante `addInitScript`; se corrigió para limpiar solo al inicio de la sesión de prueba.
 - También se corrigió el selector del smoke test del tema visual para usar el ID estable del botón, después de que cambiara su etiqueta accesible dinámica.
 - El pipeline del commit actual debe confirmar la regresión completa, las pruebas XML/política y los tests de progresión. No declarar estos bloques cerrados hasta que el run termine en verde.
+
+- El CI detectó una liberación prematura de la supresión de eventos en el harness XML: se desactivaba dentro del bloque de importación antes del turno diferido. Se eliminó esa liberación; ahora el estado se mantiene protegido hasta el callback de limpieza del siguiente turno.
