@@ -82,3 +82,6 @@ Se añadió un banco reproducible en Chromium con tres cargas representativas (a
 - La validación del workspace se aplica en la interfaz del curso antes de ejecutar; no reemplaza las defensas del Worker ni debe presentarse como una política de seguridad independiente.
 
 **Estado de verificación:** implementación y smoke test añadidos; resultado de CI pendiente de ejecución sobre este commit. No declarar el bloque cerrado hasta que el pipeline finalice sin errores.
+
+- Excepción de integridad curricular: si el validador del reto exige `nb_comentario`, la categoría Notas se incluye aunque la pista histórica no la enumere. Así, el filtrado visual no hace imposible cumplir un requisito ya existente.
+- La prueba de tema visual ahora verifica que `aria-label` coincida con el texto visible del botón, sin asumir que la etiqueta siempre menciona el mismo modo.
