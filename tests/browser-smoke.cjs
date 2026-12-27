@@ -279,7 +279,12 @@ const path = require("node:path");
     const progressionPage = await browser.newPage();
     const progressionErrors = [];
     progressionPage.on("pageerror", error => progressionErrors.push(error.message));
-    await progressionPage.addInitScript(() => localStorage.removeItem("neurobot-progress-v1"));
+    await progressionPage.addInitScript(() => {
+      if (!sessionStorage.getItem("neurobot-progress-test-started")) {
+        localStorage.removeItem("neurobot-progress-v1");
+        sessionStorage.setItem("neurobot-progress-test-started", "1");
+      }
+    });
     await progressionPage.goto("http://127.0.0.1:4173/curso.html", { waitUntil: "networkidle" });
     await progressionPage.waitForFunction(() => !!document.querySelector(".blocklyMainBackground"));
     const initialProgression = await progressionPage.evaluate(() => ({
