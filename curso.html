@@ -698,6 +698,106 @@
 
     };
 
+    
+    // Progresión del estudiante: el almacenamiento local conserva únicamente
+    // evidencias de retos superados. Nunca se utiliza como control de seguridad.
+    const PROGRESS_STORAGE_KEY = 'neurobot-progress-v1';
+
+    function temaDesbloqueado(indiceTema) {
+      if (indiceTema === 0) return true;
+      const anterior = TEMAS[indiceTema - 1];
+      return !!anterior && anterior.niveles.every(niv => completados.has(niv.key));
+    }
+
+    function nivelDesbloqueado(indiceTema, indiceNivel) {
+      const tema = TEMAS[indiceTema];
+      if (!tema || !temaDesbloqueado(indiceTema) || indiceNivel < 0 || indiceNivel >= tema.niveles.length) return false;
+      return indiceNivel === 0 || completados.has(tema.niveles[indiceNivel - 1].key);
+    }
+
+    function primerNivelDisponible(indiceTema) {
+      const tema = TEMAS[indiceTema];
+      if (!tema) return 0;
+      const indice = tema.niveles.findIndex((niv, idx) => !completados.has(niv.key) && nivelDesbloqueado(indiceTema, idx));
+      return indice < 0 ? Math.max(0, tema.niveles.length - 1) : indice;
+    }
+
+    function cargarProgresoPersistido() {
+      let guardados = new Set();
+      try {
+        const raw = JSON.parse(localStorage.getItem(PROGRESS_STORAGE_KEY) || 'null');
+        if (raw && raw.version === 1 && Array.isArray(raw.completed)) {
+          const conocidas = new Set(TEMAS.flatMap(tema => tema.niveles.map(niv => niv.key)));
+          guardados = new Set(raw.completed.filter(key => conocidas.has(key)));
+        }
+      } catch (error) {
+        guardados = new Set();
+      }
+
+      // Normaliza a una secuencia continua: no conserva retos posteriores
+      // si falta un prerrequisito anterior.
+      completados.clear();
+      for (let t = 0; t < TEMAS.length; t++) {
+        const tema = TEMAS[t];
+        if (t > 0 && !TEMAS[t - 1].niveles.every(niv => completados.has(niv.key))) break;
+        for (const niv of tema.niveles) {
+          if (!guardados.has(niv.key)) break;
+          completados.add(niv.key);
+        }
+        if (!tema.niveles.every(niv => completados.has(niv.key))) break;
+      }
+    }
+
+    function guardarProgresoPersistido() {
+      try {
+        localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify({
+          version: 1,
+          completed: Array.from(completados)
+        }));
+      } catch (error) {
+        // El curso sigue funcionando aunque el navegador bloquee el almacenamiento.
+      }
+    }
+
+    function categoriasDelNivelActual() {
+      const tema = TEMAS[temaActual];
+      const nivel = tema && tema.niveles[nivelActual];
+      const sugeridas = nivel && nivel.pista && nivel.pista.categorias;
+      if (!Array.isArray(sugeridas) || !sugeridas.length) return CATEGORIAS_SCRATCH;
+      const nombres = new Set(sugeridas.map(nombre => String(nombre).trim().toLocaleLowerCase('es')));
+      return CATEGORIAS_SCRATCH.filter(cat => nombres.has(cat.nombre.toLocaleLowerCase('es')));
+    }
+
+    function tiposPermitidosDelNivelActual() {
+      const permitidos = new Set();
+      categoriasDelNivelActual().forEach(cat => {
+        try {
+          const dom = Blockly.utils.xml.textToDom('<xml>' + cat.xml + '</xml>');
+          dom.querySelectorAll('block, shadow').forEach(nodo => {
+            const tipo = nodo.getAttribute('type');
+            if (tipo) permitidos.add(tipo);
+          });
+        } catch (error) {
+          // Una categoría no parseable no amplía los permisos.
+        }
+      });
+      return permitidos;
+    }
+
+    function renderCategoriasDisponibles() {
+      const disponibles = new Set(categoriasDelNivelActual().map(cat => cat.id));
+      document.querySelectorAll('.scratch-cat-btn').forEach((btn, idx) => {
+        const cat = CATEGORIAS_SCRATCH[idx];
+        const visible = !!cat && disponibles.has(cat.id);
+        btn.hidden = !visible;
+        btn.disabled = !visible;
+        btn.setAttribute('aria-hidden', visible ? 'false' : 'true');
+      });
+      const rail = document.getElementById('scratchRail');
+      if (rail) rail.setAttribute('aria-label', 'Categorías disponibles para este reto');
+    }
+
+
 
     const parametrosURL = new URLSearchParams(
       window.location.search
@@ -855,7 +955,7 @@
 
       const cat = CATEGORIAS_SCRATCH[index];
 
-      if (!cat) return;
+      if (!cat || !categoriasDelNivelActual().some(disponible => disponible.id === cat.id)) return;
 
       if (categoriaActiva === index) {
 
@@ -1423,8 +1523,9 @@
       }
 
       sel.innerHTML = TEMAS.map((tema, idx) =>
-        `<option value="${idx}">${tema.id}. ${escaparHtml(tema.nombre)}</option>`
+        `<option value="${idx}" ${temaDesbloqueado(idx) ? '' : 'disabled'}>${tema.id}. ${escaparHtml(tema.nombre)}${temaDesbloqueado(idx) ? '' : ' · 🔒 Bloqueado'}</option>`
       ).join('');
+      sel.value = String(temaActual);
 
     }
 
@@ -1452,12 +1553,15 @@
         const btn = document.createElement('button');
 
         const isDone = completados.has(niv.key);
+        const isUnlocked = nivelDesbloqueado(temaActual, idx);
 
         btn.className =
-          `level-pill ${idx === nivelActual ? 'active' : ''} ${isDone ? 'completed' : ''}`;
+          `level-pill ${idx === nivelActual ? 'active' : ''} ${isDone ? 'completed' : ''} ${isUnlocked ? '' : 'locked'}`;
 
-        btn.textContent = niv.numero;
-        btn.title = niv.title;
+        btn.textContent = isUnlocked ? niv.numero : '🔒';
+        btn.title = isUnlocked ? niv.title : 'Completa el reto anterior para desbloquear este nivel';
+        btn.setAttribute('aria-label', isUnlocked ? 'Nivel ' + niv.numero + (isDone ? ', completado' : '') : 'Nivel ' + niv.numero + ', bloqueado');
+        btn.disabled = !isUnlocked;
         btn.onclick = () => cargarNivel(idx);
 
         container.appendChild(btn);
@@ -1482,14 +1586,22 @@
         return;
       }
 
+      if (!temaDesbloqueado(tIdx)) {
+        document.getElementById('topicSelect').value = String(temaActual);
+        const statusEl = document.getElementById('statusMsg');
+        statusEl.className = 'status-box';
+        statusEl.textContent = '🔒 Completa todos los retos del tema anterior para desbloquear este tema.';
+        return;
+      }
+
       temaActual = tIdx;
-      nivelActual = 0;
+      nivelActual = primerNivelDisponible(tIdx);
 
       nivelSeleccionado = obtenerNivelDeTema(
         Number(TEMAS[temaActual].id)
       );
 
-      cargarNivel(0);
+      cargarNivel(nivelActual);
 
     }
 
@@ -1502,6 +1614,13 @@
       const tema = TEMAS[temaActual];
 
       if (!tema || !tema.niveles[nIdx]) return;
+      if (!nivelDesbloqueado(temaActual, nIdx)) {
+        const statusEl = document.getElementById('statusMsg');
+        statusEl.className = 'status-box';
+        statusEl.textContent = '🔒 Este reto está bloqueado. Completa primero el reto anterior.';
+        renderLevelPills();
+        return;
+      }
 
       nivelActual = nIdx;
 
@@ -1545,6 +1664,7 @@
         btn.classList.remove('active');
       });
 
+      renderCategoriasDisponibles();
       renderLevelPills();
       ajustarBlockly();
 
@@ -2287,8 +2407,16 @@
 
     function ejecutarCodigo() {
       if (TEMAS.length === 0) return;
-      const code = javascript.javascriptGenerator.workspaceToCode(workspace);
       const statusEl = document.getElementById('statusMsg');
+      const tiposPermitidos = tiposPermitidosDelNivelActual();
+      const bloqueNoPermitido = workspace.getAllBlocks(false).find(block => !tiposPermitidos.has(block.type));
+      if (bloqueNoPermitido) {
+        ultimoEstado = 'error';
+        statusEl.className = 'status-box error';
+        statusEl.textContent = 'Este reto todavía no tiene desbloqueado el bloque "' + bloqueNoPermitido.type + '". Explora las categorías disponibles para este nivel.';
+        return;
+      }
+      const code = javascript.javascriptGenerator.workspaceToCode(workspace);
       const sensores = { bateria: 15, temperatura: 28, distancia: 40 };
       cancelarEjecucionNeurobot();
       const runId = idEjecucionNeurobot;
@@ -2337,7 +2465,11 @@
         try { aprobado = niv.validar(salidas, code, memoria, sensores, tiposWorkspace) === true; }
         catch (error) { aprobado = false; }
         if (aprobado) {
-          ultimoEstado = 'success'; completados.add(niv.key); renderLevelPills();
+          ultimoEstado = 'success';
+          completados.add(niv.key);
+          guardarProgresoPersistido();
+          initTopicSelector();
+          renderLevelPills();
           statusEl.className = 'status-box success';
           if (nivelActual < tema.niveles.length - 1) {
             statusEl.innerHTML = '<span>✅ ¡Nivel ' + niv.numero + ' completado!</span>' +
@@ -2372,6 +2504,7 @@
 
     function iniciarNeurobot() {
 
+      cargarProgresoPersistido();
       initScratchRail();
       initTopicSelector();
 
@@ -2401,12 +2534,16 @@
 
 
       temaActual = obtenerIndiceTemaInicial();
+      if (!temaDesbloqueado(temaActual)) {
+        temaActual = TEMAS.findIndex((tema, idx) => temaDesbloqueado(idx));
+        if (temaActual < 0) temaActual = 0;
+      }
 
       nivelSeleccionado = obtenerNivelDeTema(
         Number(TEMAS[temaActual].id)
       );
 
-      cargarNivel(0);
+      cargarNivel(primerNivelDisponible(temaActual));
 
 
       console.info('NEUROBOT iniciado correctamente.');
