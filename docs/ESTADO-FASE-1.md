@@ -60,3 +60,25 @@ El CI del commit anterior terminó correctamente tanto en push como en pull_requ
 ### Banco inicial de medición del Worker
 
 Se añadió un banco reproducible en Chromium con tres cargas representativas (aritmética, listas y texto/memoria), siete repeticiones por carga y registro de tiempo informado por el Worker y pasos interpretados. El CI comprueba 21 ejecuciones y resultados deterministas. Estas métricas son una línea base de laboratorio: no miden el heap real, no calibran dispositivos de bajo rendimiento y no justifican cambiar los límites provisionales. La calibración permanece pendiente de mediciones en hardware objetivo.
+
+
+## Bloques 1 y 2 — progresión y desbloqueo de herramientas
+
+**Implementación incorporada en la rama de trabajo:**
+
+- La secuencia de retos es progresiva dentro de cada tema: el primer reto está disponible y cada reto posterior se habilita al superar el anterior.
+- Los temas también avanzan en secuencia: un tema nuevo se habilita cuando se han superado todos los retos del tema anterior.
+- Los retos ya superados permanecen accesibles para repaso.
+- El progreso se conserva en el navegador mediante `localStorage`, con versión de esquema y normalización de la secuencia. Si el almacenamiento no está disponible, el curso sigue funcionando durante la sesión.
+- Las categorías de bloques visibles se derivan de `pista.categorias` del reto actual. Si un reto no contiene esa metadata, se mantiene el catálogo completo para no bloquearlo por ausencia de datos.
+- Antes de ejecutar, se comprueba que todos los tipos de bloque del workspace pertenezcan a las categorías disponibles en el reto. Esto también rechaza bloques de categorías no desbloqueadas que se hayan introducido en el workspace mediante XML.
+- Se añadieron pruebas de navegador para el desbloqueo inicial, la aprobación del primer reto, persistencia tras recarga, bloqueo de retos/temas posteriores y rechazo de un bloque no disponible introducido por XML.
+
+**Alcance y límites deliberados:**
+
+- El desbloqueo actual es por categoría, no por tipo de bloque individual. Las listas `pista.bloques` son texto pedagógico y no constituyen todavía una especificación inequívoca de tipos Blockly.
+- No se convierte una recomendación de bloque en una obligación curricular. Para pasar a allowlists por tipo se requiere la matriz de autorización, XML real y pruebas positivas/negativas por reto, además de revisión pedagógica.
+- La progresión guardada en el navegador es una función de experiencia de aprendizaje, no un control de seguridad: el estudiante puede modificar el almacenamiento local. El motor Worker mantiene su aislamiento y no debe confiar en este progreso.
+- La validación del workspace se aplica en la interfaz del curso antes de ejecutar; no reemplaza las defensas del Worker ni debe presentarse como una política de seguridad independiente.
+
+**Estado de verificación:** implementación y smoke test añadidos; resultado de CI pendiente de ejecución sobre este commit. No declarar el bloque cerrado hasta que el pipeline finalice sin errores.
