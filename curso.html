@@ -6,6 +6,7 @@
   <title>Neurobot — Entorno de Programación</title>
 
   <script src="js/theme.js"></script>
+  <script src="js/workspace-policy.js"></script>
   <script>NeurobotTheme.applyInitialTheme();</script>
   <link rel="stylesheet" href="style.css" />
 
@@ -2416,12 +2417,12 @@
     function ejecutarCodigo() {
       if (TEMAS.length === 0) return;
       const statusEl = document.getElementById('statusMsg');
-      const tiposPermitidos = tiposPermitidosDelNivelActual();
-      const bloqueNoPermitido = workspace.getAllBlocks(false).find(block => !tiposPermitidos.has(block.type));
-      if (bloqueNoPermitido) {
+      const tiposPermitidos = Array.from(tiposPermitidosDelNivelActual());
+      const politicaWorkspace = NeurobotWorkspacePolicy.validateWorkspace(workspace, tiposPermitidos);
+      if (!politicaWorkspace.ok) {
         ultimoEstado = 'error';
         statusEl.className = 'status-box error';
-        statusEl.textContent = 'Este reto todavía no tiene desbloqueado el bloque "' + bloqueNoPermitido.type + '". Explora las categorías disponibles para este nivel.';
+        statusEl.textContent = 'Este reto todavía no tiene desbloqueado el bloque "' + politicaWorkspace.forbiddenTypes.join(', ') + '". Explora las categorías disponibles para este nivel.';
         return;
       }
       const code = javascript.javascriptGenerator.workspaceToCode(workspace);
