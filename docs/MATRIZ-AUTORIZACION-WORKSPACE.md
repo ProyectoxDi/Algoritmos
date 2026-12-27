@@ -67,3 +67,8 @@ Para cada reto se requiere todavía:
 5. Decisión curricular explícita sobre obligatoriedad o alternativas.
 
 Hasta entonces, el motor debe seguir sin imponer estas clasificaciones.
+
+
+## Registro ejecutable
+
+La misma clasificación se refleja en `js/challenge-block-policy.js` para que el curso y las pruebas consulten una fuente estructurada. El registro no amplía la autorización: conserva 31 recomendaciones, 1 alternativa y cero tipos obligatorios. Toda promoción futura a `mandatory` requiere aprobación humana y evidencias positivas/negativas; el helper `NeurobotWorkspacePolicy.validateChallengeWorkspace` rechaza una política obligatoria incompleta.
