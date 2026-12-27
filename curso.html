@@ -7,6 +7,7 @@
 
   <script src="js/theme.js"></script>
   <script src="js/workspace-policy.js"></script>
+  <script src="js/challenge-block-policy.js"></script>
   <script>NeurobotTheme.applyInitialTheme();</script>
   <link rel="stylesheet" href="style.css" />
 
@@ -2423,6 +2424,18 @@
         ultimoEstado = 'error';
         statusEl.className = 'status-box error';
         statusEl.textContent = 'Este reto todavía no tiene desbloqueado el bloque "' + politicaWorkspace.forbiddenTypes.join(', ') + '". Explora las categorías disponibles para este nivel.';
+        return;
+      }
+      const politicaCurricular = NeurobotWorkspacePolicy.validateChallengeWorkspace(
+        workspace,
+        NeurobotChallengeBlockPolicy.get(TEMAS[temaActual].niveles[nivelActual].key)
+      );
+      if (!politicaCurricular.ok) {
+        ultimoEstado = 'error';
+        statusEl.className = 'status-box error';
+        statusEl.textContent = politicaCurricular.reason === 'mandatory_blocks_missing'
+          ? 'Este reto requiere evidencias de bloques curriculares todavía ausentes: ' + politicaCurricular.missingTypes.join(', ')
+          : 'La política curricular de este reto no cuenta con aprobación y evidencias suficientes. No se ejecutará.';
         return;
       }
       const code = javascript.javascriptGenerator.workspaceToCode(workspace);
