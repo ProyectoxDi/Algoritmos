@@ -85,3 +85,5 @@ Se añadió un banco reproducible en Chromium con tres cargas representativas (a
 
 - Excepción de integridad curricular: si el validador del reto exige `nb_comentario`, la categoría Notas se incluye aunque la pista histórica no la enumere. Así, el filtrado visual no hace imposible cumplir un requisito ya existente.
 - La prueba de tema visual ahora verifica que `aria-label` coincida con el texto visible del botón, sin asumir que la etiqueta siempre menciona el mismo modo.
+
+- Las categorías futuras permanecen visibles con indicador de candado y estado deshabilitado: el estudiante puede reconocer que hay herramientas por descubrir, pero no abrirlas ni ejecutar sus bloques en el reto actual.
