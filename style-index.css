@@ -2061,3 +2061,46 @@ button:focus-visible {
     gap: 6px;
   }
 }
+
+
+/* Revisión de superficies: sin gradientes ni sombras decorativas en ningún tema. */
+:root[data-theme="light"] body {
+  background: var(--bg-main);
+  background-image: none;
+}
+
+:root[data-theme="light"] .level-card,
+:root[data-theme="light"] .topic-card {
+  background: var(--bg-card);
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .level-card:hover,
+:root[data-theme="light"] .topic-card:hover {
+  background: var(--bg-card-hover);
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .brand-logo {
+  background: var(--accent);
+  box-shadow: none;
+}
+
+@media (max-width: 640px) {
+  .home-header {
+    padding-right: 112px;
+  }
+
+  .theme-toggle-floating {
+    top: 16px;
+    right: 16px;
+  }
+
+  .home-content {
+    padding-top: 32px;
+  }
+
+  .level-grid {
+    grid-template-columns: 1fr;
+  }
+}
