@@ -319,23 +319,23 @@ const path = require("node:path");
       throw new Error("El progreso aprobado no se guardó correctamente: " + JSON.stringify(savedProgress));
     }
     await progressionPage.reload({ waitUntil: "networkidle" });
-    await progressionPage.waitForFunction(() => document.querySelector("#levelTitle").textContent === "Dos pasos en orden");
+    await progressionPage.waitForFunction(() => document.querySelector("#levelTitle").textContent === "Primer encendido");
     const restoredProgression = await progressionPage.evaluate(() => ({
       title: document.querySelector("#levelTitle").textContent,
       levels: Array.from(document.querySelectorAll("#levelPills button")).map(button => ({
         disabled: button.disabled,
         label: button.getAttribute("aria-label")
       })),
-      topicOptions: Array.from(document.querySelectorAll("#topicSelect option")).map(option => ({
-        disabled: option.disabled,
-        label: option.textContent
+      topicOptions: Array.from(document.querySelectorAll("#topicSelect option")).map(button => ({
+        disabled: button.disabled,
+        label: button.textContent
       }))
     }));
     if (restoredProgression.levels.filter(level => !level.disabled).length !== 2 ||
         !restoredProgression.levels[0].label.includes("completado") ||
         !restoredProgression.levels[2].disabled ||
-        restoredProgression.topicOptions.slice(1).some(option => !option.disabled)) {
-      throw new Error("La restauración o el bloqueo secuencial no es correcto: " + JSON.stringify(restoredProgression));
+        restoredProgression.topicOptions.some(option => option.disabled)) {
+      throw new Error("La restauración o la independencia de temas no es correcta: " + JSON.stringify(restoredProgression));
     }
     await progressionPage.evaluate(() => {
       const xml = '<xml xmlns="https://developers.google.com/blockly/xml"><block type="math_number" x="20" y="20"><field name="NUM">7</field></block></xml>';
@@ -346,7 +346,48 @@ const path = require("node:path");
     if (!rejectedHiddenBlock.includes("no tiene desbloqueado") || progressionErrors.length) {
       throw new Error("Un bloque de categoría bloqueada pudo ejecutarse: " + JSON.stringify({ rejectedHiddenBlock, progressionErrors }));
     }
-    console.log("Progresión: desbloqueo secuencial, persistencia, navegación bloqueada y rechazo de bloque XML no disponible aprobados.");
+    console.log("Progresión: retos secuenciales por tema, persistencia independiente y rechazo de bloque XML no disponible aprobados.");
+    const independentTopicPage = await browser.newPage();
+    const independentTopicErrors = [];
+    independentTopicPage.on("pageerror", error => independentTopicErrors.push(error.message));
+    await independentTopicPage.addInitScript(() => {
+      localStorage.setItem("neurobot-progress-v1", JSON.stringify({
+        version: 1,
+        completed: ["T1-N1", "T6-N1"]
+      }));
+    });
+    await independentTopicPage.goto("http://127.0.0.1:4173/curso.html?tema=6&nivel=basico", { waitUntil: "networkidle" });
+    await independentTopicPage.waitForSelector("#blocklyDiv .blocklySvg");
+    const directTopic = await independentTopicPage.evaluate(() => ({
+      title: document.querySelector("#levelTitle").textContent,
+      badge: document.querySelector("#levelBadge").textContent,
+      firstChallenge: window.TEMARIO_COMPLETO.find(topic => Number(topic.id) === 6).niveles[0].title,
+      secondChallengeDisabled: document.querySelectorAll("#levelPills button")[1]?.disabled,
+      selectedTopic: document.querySelector("#topicSelect").selectedOptions[0]?.textContent
+    }));
+    if (directTopic.title !== directTopic.firstChallenge ||
+        !directTopic.badge.includes("Tema 6") ||
+        directTopic.secondChallengeDisabled ||
+        !directTopic.selectedTopic.startsWith("6.") ||
+        independentTopicErrors.length) {
+      throw new Error("El Tema 6 no inicia de forma independiente en su Reto 1: " + JSON.stringify({ directTopic, independentTopicErrors }));
+    }
+    await independentTopicPage.getByRole("button", { name: "Volver a la selección de temas" }).click();
+    await independentTopicPage.waitForURL(/index\.html\?nivel=basico&mostrarTemas=1&tema=6/);
+    await independentTopicPage.waitForFunction(() => !document.querySelector("#pantallaTemas").hidden);
+    const catalogReturn = await independentTopicPage.evaluate(() => ({
+      homeHidden: document.querySelector("#pantallaInicio").hidden,
+      topicsVisible: !document.querySelector("#pantallaTemas").hidden,
+      selectedCard: document.activeElement?.getAttribute("data-tema"),
+      topicSixExists: !!document.querySelector('#listaTemas [data-tema="6"]')
+    }));
+    if (!catalogReturn.homeHidden || !catalogReturn.topicsVisible ||
+        catalogReturn.selectedCard !== "6" || !catalogReturn.topicSixExists ||
+        independentTopicErrors.length) {
+      throw new Error("El botón Temas no regresó al catálogo correspondiente: " + JSON.stringify({ catalogReturn, independentTopicErrors }));
+    }
+    console.log("Acceso independiente al Tema 6, inicio en Reto 1 y regreso al catálogo: aprobados.");
+    await independentTopicPage.close();
 
 
   } finally {
