@@ -110,12 +110,11 @@ Se añadió un banco reproducible en Chromium con tres cargas representativas (a
 - Una futura entrada `mandatory` solo se acepta si contiene aprobación humana explícita, tipos requeridos y evidencias positivas y negativas. Sin esa documentación, se rechaza la política obligatoria de forma segura.
 - El curso consulta esta política junto a la allowlist de categorías. No se ha convertido ningún candidato recomendado en requisito obligatorio.
 
-### Verificación pendiente
-- El CI anterior alcanzó la sección de progresión y falló porque el propio test borraba el progreso en cada recarga mediante `addInitScript`; se corrigió para limpiar solo al inicio de la sesión de prueba.
-- También se corrigió el selector del smoke test del tema visual para usar el ID estable del botón, después de que cambiara su etiqueta accesible dinámica.
-- El pipeline del commit actual debe confirmar la regresión completa, las pruebas XML/política y los tests de progresión. No declarar estos bloques cerrados hasta que el run termine en verde.
-
-- El CI detectó una liberación prematura de la supresión de eventos en el harness XML: se desactivaba dentro del bloque de importación antes del turno diferido. Se eliminó esa liberación; ahora el estado se mantiene protegido hasta el callback de limpieza del siguiente turno.
+### Correcciones de CI cerradas
+- El test de progresión ahora limpia el progreso solo al inicio de la sesión de prueba, no en cada recarga.
+- El smoke test del tema usa el ID estable del botón, sin depender de una etiqueta accesible dinámica.
+- El harness de importación XML mantiene la supresión temporal de eventos de Blockly durante 250 ms para evitar que eventos diferidos invaliden la importación recién realizada.
+- Estas correcciones quedaron verificadas por el run 52326172628, completado correctamente.
 
 ---
 
@@ -139,3 +138,5 @@ Se incorporó una primera dirección visual coherente con NEUROBOT, sin alterar 
 **Límites de esta verificación:** no equivale a una inspección visual manual de la web publicada. La prueba automatizada excluye el contraste de color y el SVG interno de Blockly; esos puntos siguen pendientes. No se ha validado en dispositivos físicos de bajo rendimiento ni se ha cambiado ningún criterio pedagógico.
 
 La PR continúa en borrador. La rama main permanece intacta y no se ha fusionado.
+
+La extracción final del contenedor de acciones Blockly a la clase `.code-actions` mantiene la misma disposición y no cambia la lógica. Se incorporó después del run 52326172628; el run de PR 52326619265 se está usando para volver a verificar la cabeza actual de la rama.
