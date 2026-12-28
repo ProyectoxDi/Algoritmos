@@ -140,3 +140,18 @@ Se incorporó una primera dirección visual coherente con NEUROBOT, sin alterar 
 La PR continúa en borrador. La rama main permanece intacta y no se ha fusionado.
 
 La extracción final del contenedor de acciones Blockly a la clase `.code-actions` mantiene la misma disposición y no cambia la lógica. Se incorporó después del run 52326172628; el run de PR 52326619265 se está usando para volver a verificar la cabeza actual de la rama.
+
+
+## Ajuste de navegación y progresión por tema — cierre de diseño
+
+- Los 30 temas quedan disponibles de forma independiente. El avance de un tema ya no bloquea el acceso a otro.
+- Al entrar a un tema desde el catálogo, mediante el selector o por URL directa, el editor comienza siempre en el Reto 1.
+- La secuencia de retos se conserva dentro de cada tema: un reto posterior solo se habilita al completar el anterior. Los retos ya completados siguen disponibles para repaso.
+- La persistencia normaliza el avance de manera independiente para cada tema; un progreso de un tema no elimina ni exige completar el de otro.
+- El botón «← Temas» vuelve al catálogo de temas del nivel correspondiente y enfoca el tema desde el que se regresó.
+- Se amplió el smoke test para cubrir acceso directo al Tema 6 con progreso de otro tema y progreso previo del propio Tema 6, inicio en Reto 1 y regreso al catálogo.
+- Se reparó además la declaración de funciones del test de accesibilidad/cuadrícula, que estaba sintácticamente corrupta en la cabeza anterior de la rama.
+
+**Alcance futuro:** el desbloqueo secuencial entre temas queda expresamente aplazado. Podrá reconsiderarse en una fase posterior, sin afectar la secuencia interna de retos.
+
+**Estado:** cambios incorporados en la rama de trabajo; cierre sujeto al CI de la nueva cabeza. No se fusiona la PR ni se modifica main.
