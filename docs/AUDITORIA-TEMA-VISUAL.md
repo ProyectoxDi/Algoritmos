@@ -70,3 +70,12 @@ La ejecución del workflow 52361331167 terminó con el smoke test Chromium aprob
 **Regla funcional del espacio de programación:** se conserva expresamente el fondo Blockly (.blocklyMainBackground), el patrón de cuadrícula/puntos (.blocklyGridPattern) y los colores semánticos de bloques y categorías. La corrección de contraste no sustituye el fondo por una superficie lisa ni modifica los bloques. El test de compatibilidad ahora comprueba que el patrón de cuadrícula existe y que Blockly mantiene un fondo renderizable.
 
 **Estado:** correcciones preparadas en la rama; requieren una nueva ejecución completa de CI. La auditoría axe no se considera aprobada hasta que ese workflow finalice correctamente. El SVG interno de Blockly continúa pendiente de una auditoría especializada independiente.
+
+
+### Cuarta revisión — estabilización de auditoría y verificación real de la cuadrícula
+
+El run 52363379346 completó el smoke test, pero falló en la auditoría axe y en la nueva aserción de cuadrícula. El diagnóstico del log mostró que axe se ejecutaba inmediatamente después de cambiar de tema, mientras las transiciones CSS de color seguían activas; por eso medía colores interpolados entre temas y generaba resultados inconsistentes. La prueba ahora espera a que finalicen las transiciones antes de medir contraste.
+
+La aserción de cuadrícula buscaba una clase CSS `.blocklyGridPattern` que no corresponde a la estructura SVG generada por la versión de Blockly del proyecto. Se reemplazó por la comprobación del elemento `pattern` real dentro de `svg defs` y de sus marcas internas. Se añadieron colores de cuadrícula específicos para tema oscuro y claro aplicados únicamente a los elementos del patrón; no se modifica la configuración de bloques, sus colores, el área de trabajo ni el ajuste a la cuadrícula.
+
+**Estado:** corrección preparada; pendiente ejecutar CI de nuevo. No se considera aprobada la auditoría axe hasta que la nueva ejecución termine sin infracciones.
