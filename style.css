@@ -2043,3 +2043,12 @@ select.nav-select {
   opacity: 0.5 !important;
   fill-opacity: 0.5 !important;
 }
+
+
+/* Cuadrícula Blockly: contraste suave, visible y estable en ambos temas. */
+:root[data-theme="dark"] { --workspace-grid-color: #62626a; }
+:root[data-theme="light"] { --workspace-grid-color: #a39a8d; }
+#blocklyDiv svg defs pattern > * {
+  stroke: var(--workspace-grid-color) !important;
+  fill: var(--workspace-grid-color) !important;
+}
