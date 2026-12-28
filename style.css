@@ -1908,3 +1908,16 @@ select.nav-select {
     padding: 6px 8px;
   }
 }
+
+
+.code-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+@media (max-width: 640px) {
+  .code-actions {
+    gap: 8px;
+  }
+}
