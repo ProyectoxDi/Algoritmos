@@ -11,6 +11,8 @@ async function auditContrast(page) {
     await page.evaluate(value => {
       if (window.NeurobotTheme) window.NeurobotTheme.setTheme(value, false);
     }, theme);
+    // Espera a que terminen las transiciones CSS de color antes de medir contraste.
+    await page.waitForTimeout(250);
     const audit = await page.evaluate(async () => {
       const results = await axe.run(document, {
         runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
@@ -73,12 +75,13 @@ async function auditContrast(page) {
             resultLive: document.querySelector("#resultContainer")?.getAttribute("aria-live"),
             statusRole: document.querySelector("#statusMsg")?.getAttribute("role"),
             blocklyLabel: document.querySelector("#blocklyDiv")?.getAttribute("aria-label"),
-            gridPattern: !!document.querySelector("#blocklyDiv .blocklyGridPattern"),
+            gridPattern: !!document.querySelector("#blocklyDiv svg defs pattern"),
+            gridMarks: document.querySelectorAll("#blocklyDiv svg defs pattern > *").length,
             workspaceBackground: getComputedStyle(document.querySelector("#blocklyDiv .blocklyMainBackground")).fill,
             reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches
           }));
           if (course.scrollWidth > course.width + 2) failures.push({ browser: name, viewport, issue: "desbordamiento horizontal en curso", course });
-          if (!course.gridPattern || !course.workspaceBackground || course.workspaceBackground === "none") {
+          if (!course.gridPattern || course.gridMarks < 1 || !course.workspaceBackground || course.workspaceBackground === "none") {
             failures.push({ browser: name, viewport, issue: "la cuadrícula o el fondo del workspace Blockly no se conservan", course });
           }
           if (course.resultLive !== "polite" || course.statusRole !== "status" || !course.blocklyLabel) {
