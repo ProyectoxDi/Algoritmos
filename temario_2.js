@@ -12,7 +12,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Doble de velocidad",
         desc: "Multiplicar significa sumar varias veces una misma cantidad. Por ejemplo, el doble de 12 es sumar 12 + 12. También podemos obtenerlo más rápido usando una multiplicación.",
-        goal: "🎯 Reto: Calcula el doble de 12 usando una multiplicación. El resultado debe ser 24.",
+        goal: "Reto: Calcula el doble de 12 usando una multiplicación. El resultado debe ser 24.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -35,7 +35,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Área de un cuadrado",
         desc: "El área es la medida de la superficie que ocupa una figura. Para calcular el área de un cuadrado, multiplicamos la medida de uno de sus lados por sí misma.",
-        goal: "🎯 Reto: Calcula el área de un cuadrado cuyos lados miden 7 unidades. El resultado debe ser 49.",
+        goal: "Reto: Calcula el área de un cuadrado cuyos lados miden 7 unidades. El resultado debe ser 49.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -57,7 +57,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Área de un rectángulo",
         desc: "Un rectángulo tiene una base y una altura. Para calcular cuánto espacio ocupa su superficie, multiplicamos la medida de la base por la medida de la altura.",
-        goal: "🎯 Reto: Calcula el área de un rectángulo con base 15 y altura 4. El resultado debe ser 60.",
+        goal: "Reto: Calcula el área de un rectángulo con base 15 y altura 4. El resultado debe ser 60.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -80,7 +80,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Perímetro rectangular",
         desc: "El perímetro es la medida de todo el borde de una figura. En un rectángulo, los lados opuestos tienen la misma medida. Por eso podemos sumar la base y la altura y multiplicar el resultado por 2.",
-        goal: "🎯 Reto: Calcula el perímetro de un rectángulo con base 10 y altura 5. El resultado debe ser 30.",
+        goal: "Reto: Calcula el perímetro de un rectángulo con base 10 y altura 5. El resultado debe ser 30.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -105,7 +105,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Volumen de un cubo",
         desc: "Un cubo tiene seis caras iguales y todas sus aristas miden lo mismo, como un dado. Para calcular su volumen, multiplicamos la medida de su lado tres veces.",
-        goal: "🎯 Reto: Calcula el volumen de un cubo cuyo lado mide 4 unidades. El resultado debe ser 64.",
+        goal: "Reto: Calcula el volumen de un cubo cuyo lado mide 4 unidades. El resultado debe ser 64.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -129,7 +129,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Conversión de minutos a segundos",
         desc: "Un minuto tiene 60 segundos. Para convertir una cantidad de minutos a segundos, multiplicamos los minutos por 60.",
-        goal: "🎯 Reto: Convierte 5 minutos a segundos usando una multiplicación. El resultado debe ser 300.",
+        goal: "Reto: Convierte 5 minutos a segundos usando una multiplicación. El resultado debe ser 300.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -152,7 +152,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Celdas solares en matriz",
         desc: "Imagina un panel solar formado por varias filas y columnas de celdas. Para conocer cuántas celdas tiene en total, multiplicamos el número de filas por el número de columnas.",
-        goal: "🎯 Reto: Un panel tiene 8 filas y 6 columnas. Calcula cuántas celdas tiene en total. El resultado debe ser 48.",
+        goal: "Reto: Un panel tiene 8 filas y 6 columnas. Calcula cuántas celdas tiene en total. El resultado debe ser 48.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -175,7 +175,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Área con mensaje",
         desc: "Un programa también puede presentar sus resultados acompañados de un mensaje. En este reto unirás un texto con una multiplicación para mostrar el área calculada.",
-        goal: "🎯 Reto: Muestra exactamente: Área: 72. Para obtenerlo, calcula 9 × 8.",
+        goal: "Reto: Muestra exactamente: Área: 72. Para obtenerlo, calcula 9 × 8.",
         pista: {
           categorias: ["Salida", "Texto", "Cálculos"],
           bloques: [
@@ -199,7 +199,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Energía por paquetes",
         desc: "Neurobot tiene dos grupos de baterías: 3 baterías grandes con 20 puntos de energía cada una y 2 baterías pequeñas con 15 puntos cada una. Para conocer la energía total, calcula cada grupo y después suma los resultados.",
-        goal: "🎯 Reto: Calcula la energía total de los dos grupos: (3 × 20) + (2 × 15). El resultado debe ser 90.",
+        goal: "Reto: Calcula la energía total de los dos grupos: (3 × 20) + (2 × 15). El resultado debe ser 90.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -224,7 +224,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Área del triángulo",
         desc: "El área de un triángulo se calcula multiplicando la base por la altura y dividiendo el resultado entre 2. Así obtenemos la mitad del área de un rectángulo que tiene la misma base y altura.",
-        goal: "🎯 Reto: Calcula el área de un triángulo con base 12 y altura 10. El resultado debe ser 60.",
+        goal: "Reto: Calcula el área de un triángulo con base 12 y altura 10. El resultado debe ser 60.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -259,7 +259,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Reparto equitativo",
         desc: "Dividir significa repartir una cantidad en partes iguales. Por ejemplo, si tienes 100 caramelos y los repartes entre 4 amigos, cada uno recibe la misma cantidad.",
-        goal: "🎯 Reto: Reparte 100 caramelos entre 4 amigos. Calcula cuántos recibe cada uno. El resultado debe ser 25.",
+        goal: "Reto: Reparte 100 caramelos entre 4 amigos. Calcula cuántos recibe cada uno. El resultado debe ser 25.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -282,7 +282,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "La mitad exacta",
         desc: "La mitad de una cantidad se obtiene dividiéndola entre 2. Por ejemplo, si repartes 90 objetos en dos grupos iguales, cada grupo tendrá 45.",
-        goal: "🎯 Reto: Calcula la mitad de 90 usando una división. El resultado debe ser 45.",
+        goal: "Reto: Calcula la mitad de 90 usando una división. El resultado debe ser 45.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -305,7 +305,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Velocidad media",
         desc: "La velocidad nos indica qué distancia se recorre en un tiempo determinado. Si Neurobot avanza 120 centímetros en 6 segundos, podemos calcular cuántos centímetros recorre en cada segundo dividiendo la distancia entre el tiempo.",
-        goal: "🎯 Reto: Neurobot recorre 120 cm en 6 segundos. Calcula su velocidad media. El resultado numérico debe ser 20.",
+        goal: "Reto: Neurobot recorre 120 cm en 6 segundos. Calcula su velocidad media. El resultado numérico debe ser 20.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -328,7 +328,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Promedio de dos notas",
         desc: "El promedio permite conocer el valor que representa a un grupo de números. Para calcular el promedio de dos notas, primero las sumamos y después dividimos el resultado entre 2.",
-        goal: "🎯 Reto: Calcula el promedio de las notas 14 y 18. El resultado debe ser 16.",
+        goal: "Reto: Calcula el promedio de las notas 14 y 18. El resultado debe ser 16.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -353,7 +353,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Promedio de tres sensores",
         desc: "Neurobot recibe información de tres sensores: uno registra 10, otro 20 y el último 30. Para calcular el promedio, sumamos los tres valores y dividimos el total entre 3.",
-        goal: "🎯 Reto: Calcula el promedio de los valores 10, 20 y 30. El resultado debe ser 20.",
+        goal: "Reto: Calcula el promedio de los valores 10, 20 y 30. El resultado debe ser 20.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -379,7 +379,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Segundos a minutos",
         desc: "Sabemos que un minuto tiene 60 segundos. Para convertir segundos a minutos, dividimos la cantidad de segundos entre 60.",
-        goal: "🎯 Reto: Convierte 240 segundos a minutos. El resultado debe ser 4.",
+        goal: "Reto: Convierte 240 segundos a minutos. El resultado debe ser 4.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -402,7 +402,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "División con redondeo hacia abajo",
         desc: "Imagina que tienes 19 piezas y quieres guardarlas en cajas de 4 piezas cada una. Puedes llenar 4 cajas completas y quedan 3 piezas sin guardar. Para saber cuántas cajas completas llenas, usamos el redondeo hacia abajo.",
-        goal: "🎯 Reto: Calcula cuántas cajas completas puedes llenar con 19 piezas, colocando 4 piezas en cada caja. El resultado debe ser 4.",
+        goal: "Reto: Calcula cuántas cajas completas puedes llenar con 19 piezas, colocando 4 piezas en cada caja. El resultado debe ser 4.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -427,7 +427,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "División con redondeo hacia arriba",
         desc: "Ahora tienes 19 piezas y necesitas guardarlas todas en cajas de 4 unidades. Aunque la última caja no quede llena, también necesitas utilizarla. Por eso redondeamos el resultado hacia arriba.",
-        goal: "🎯 Reto: Calcula cuántas cajas necesitas para guardar las 19 piezas si cada caja tiene espacio para 4. El resultado debe ser 5.",
+        goal: "Reto: Calcula cuántas cajas necesitas para guardar las 19 piezas si cada caja tiene espacio para 4. El resultado debe ser 5.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -452,7 +452,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Porcentaje simple",
         desc: "El 25% de una cantidad representa la cuarta parte de esa cantidad. Por ejemplo, si dividimos una pizza en cuatro partes iguales, cada parte representa el 25%.",
-        goal: "🎯 Reto: Calcula el 25% de 200 dividiendo entre 4. El resultado debe ser 50.",
+        goal: "Reto: Calcula el 25% de 200 dividiendo entre 4. El resultado debe ser 50.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -475,7 +475,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Reporte de eficiencia",
         desc: "En este desafío final combinarás texto y operaciones matemáticas. Calcularás el promedio de dos valores y presentarás el resultado acompañado de un mensaje.",
-        goal: "🎯 Reto: Muestra exactamente: Promedio: 15. Para obtenerlo, calcula (12 + 18) ÷ 2.",
+        goal: "Reto: Muestra exactamente: Promedio: 15. Para obtenerlo, calcula (12 + 18) ÷ 2.",
         pista: {
           categorias: ["Salida", "Texto", "Cálculos"],
           bloques: [
@@ -511,7 +511,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "El residuo de una división",
         desc: "Cuando repartimos una cantidad en partes iguales, a veces sobran algunos elementos. A esa cantidad que sobra la llamamos residuo. Por ejemplo, si repartimos 10 caramelos en grupos de 3, sobra 1 caramelo.",
-        goal: "🎯 Reto: Calcula el residuo de dividir 10 entre 3. El resultado debe ser 1.",
+        goal: "Reto: Calcula el residuo de dividir 10 entre 3. El resultado debe ser 1.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -534,7 +534,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "División exacta",
         desc: "Una división es exacta cuando no sobra ninguna cantidad. Por ejemplo, si repartimos 20 objetos en grupos de 5, no queda ningún objeto fuera de los grupos.",
-        goal: "🎯 Reto: Calcula el residuo de dividir 20 entre 5. El resultado debe ser 0.",
+        goal: "Reto: Calcula el residuo de dividir 20 entre 5. El resultado debe ser 0.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -556,7 +556,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Último dígito de un número",
         desc: "En los números enteros no negativos, al calcular el residuo de una división entre 10 obtenemos la cifra de las unidades, es decir, el último dígito del número.",
-        goal: "🎯 Reto: Obtén el último dígito del número 247 usando el residuo de dividirlo entre 10. El resultado debe ser 7.",
+        goal: "Reto: Obtén el último dígito del número 247 usando el residuo de dividirlo entre 10. El resultado debe ser 7.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -579,7 +579,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Sobras de cajas",
         desc: "Imagina que tienes 19 piezas y quieres guardarlas en cajas de 4 piezas cada una. Algunas piezas quedarán fuera de las cajas completas. Puedes usar el residuo para saber cuántas piezas sobran.",
-        goal: "🎯 Reto: Calcula cuántas piezas sobran al guardar 19 piezas en cajas de 4. El resultado debe ser 3.",
+        goal: "Reto: Calcula cuántas piezas sobran al guardar 19 piezas en cajas de 4. El resultado debe ser 3.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -602,7 +602,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Detectar si es par",
         desc: "Un número es par cuando puede dividirse entre 2 sin que sobre nada. Para comprobarlo, calculamos el residuo de dividirlo entre 2 y verificamos si el resultado es igual a 0.",
-        goal: "🎯 Reto: Comprueba si 14 es un número par. Calcula el residuo de 14 ÷ 2 y compáralo con 0. El resultado de la comparación debe ser true (verdadero).",
+        goal: "Reto: Comprueba si 14 es un número par. Calcula el residuo de 14 ÷ 2 y compáralo con 0. El resultado de la comparación debe ser true (verdadero).",
         pista: {
           categorias: ["Salida", "Cálculos", "Lógica"],
           bloques: [
@@ -627,7 +627,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Detectar si es impar",
         desc: "Un número impar no se puede dividir entre 2 en partes iguales sin que sobre nada. Cuando dividimos un número impar entre 2, el residuo es 1. Vamos a comprobarlo con el número 17.",
-        goal: "🎯 Reto: Comprueba si 17 es impar. Calcula el residuo de 17 ÷ 2 y compáralo con 1. El resultado de la comparación debe ser true (verdadero).",
+        goal: "Reto: Comprueba si 17 es impar. Calcula el residuo de 17 ÷ 2 y compáralo con 1. El resultado de la comparación debe ser true (verdadero).",
         pista: {
           categorias: ["Salida", "Cálculos", "Lógica"],
           bloques: [
@@ -652,7 +652,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Reloj de 12 horas",
         desc: "En un reloj de 12 horas, después de llegar a las 12, la cuenta vuelve a empezar desde la 1. Si son las 10 y pasan 5 horas, podemos sumar las horas y calcular el residuo al dividir entre 12 para saber dónde continúa la cuenta.",
-        goal: "🎯 Reto: Si un reloj marca las 10 y pasan 5 horas, calcula el residuo de (10 + 5) ÷ 12. El resultado debe ser 3, que representa las 3 en punto.",
+        goal: "Reto: Si un reloj marca las 10 y pasan 5 horas, calcula el residuo de (10 + 5) ÷ 12. El resultado debe ser 3, que representa las 3 en punto.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -677,7 +677,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Minutos sobrantes",
         desc: "Una hora tiene 60 minutos. Si tienes 135 minutos, puedes formar 2 horas completas, que equivalen a 120 minutos. Los minutos que quedan se pueden calcular usando el residuo de dividir entre 60.",
-        goal: "🎯 Reto: Calcula cuántos minutos sobran después de completar todas las horas posibles con 135 minutos. El resultado debe ser 15.",
+        goal: "Reto: Calcula cuántos minutos sobran después de completar todas las horas posibles con 135 minutos. El resultado debe ser 15.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -700,7 +700,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "¿Múltiplo de 7?",
         desc: "Un número es múltiplo de 7 cuando se obtiene al multiplicar 7 por un número entero. También podemos comprobarlo dividiéndolo entre 7: si el residuo es 0, significa que la división es exacta.",
-        goal: "🎯 Reto: Comprueba si 49 es múltiplo de 7. Compara el residuo de 49 ÷ 7 con 0. El resultado debe ser true (verdadero).",
+        goal: "Reto: Comprueba si 49 es múltiplo de 7. Compara el residuo de 49 ÷ 7 con 0. El resultado debe ser true (verdadero).",
         pista: {
           categorias: ["Salida", "Cálculos", "Lógica"],
           bloques: [
@@ -725,7 +725,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Mensaje de residuo",
         desc: "En este último reto combinarás texto y matemáticas. Neurobot calculará cuántos elementos sobran en una división y mostrará el resultado acompañado de un mensaje.",
-        goal: "🎯 Reto: Muestra exactamente: Sobra: 2. Para obtenerlo, calcula el residuo de dividir 29 entre 3.",
+        goal: "Reto: Muestra exactamente: Sobra: 2. Para obtenerlo, calcula el residuo de dividir 29 entre 3.",
         pista: {
           categorias: ["Salida", "Texto", "Cálculos"],
           bloques: [
