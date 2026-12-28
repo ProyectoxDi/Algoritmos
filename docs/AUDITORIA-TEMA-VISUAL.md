@@ -28,3 +28,36 @@ Se implementó una preferencia visual compartida en `feat/fase-1-motor-seguro`:
 Se añadieron pruebas en `tests/theme-mode.html` y al smoke test Chromium para verificar preferencia del sistema, alternancia, persistencia e integración en la portada y el curso. La aceptación final depende de CI y de revisar contraste/legibilidad en dispositivos y navegadores adicionales.
 
 La implementación está en la rama de trabajo; no se ha desplegado en `main` ni fusionado el PR.
+
+
+## Segunda revisión de identidad visual y contraste — diciembre de 2026
+
+Se aplicaron ajustes en la portada y el entorno de programación:
+
+- Se neutralizaron los fondos residuales y las sombras decorativas del modo claro, incluidos los selectores de tarjetas con mayor especificidad.
+- Los títulos de categorías Blockly pasan a etiquetas textuales; los puntos de color conservan la identificación de cada familia de bloques.
+- Se retiraron emojis de controles, estados, títulos de ayuda y rótulos de flyout. Los mensajes de bloqueo, ejecución y finalización ahora se expresan con texto.
+- Las tarjetas de pistas usan superficies del tema y bordes neutros; el avatar de Neurobot conserva su inicial, sin resplandores.
+- Se conservan los colores semánticos de Blockly y los estados de ejecución, porque codifican información del programa.
+
+### Contraste calculado de los tokens principales
+
+Los pares calculados para texto normal superan 4,5:1 en las dos paletas:
+
+| Token | Oscuro | Claro |
+|---|---:|---:|
+| Texto principal | 15,00:1 | 16,56:1 |
+| Texto secundario | 6,82:1 | 7,07:1 |
+| Texto atenuado | 4,79:1 | 4,58:1 |
+| Acento | 8,59:1 | 7,32:1 |
+| Positivo | 10,10:1 | 6,90:1 |
+| Negativo | 7,49:1 | 6,26:1 |
+| Advertencia | 10,79:1 | 6,63:1 |
+
+Estos cálculos cubren los tokens sobre sus superficies base; no sustituyen el análisis de cada combinación real de componente y estado.
+
+### Nueva puerta automatizada
+
+`tests/accessibility-compat.cjs` ahora ejecuta axe-core con la regla de contraste habilitada, en portada y curso, tanto en tema oscuro como claro, para Chromium, Firefox y WebKit y tres tamaños de pantalla. El SVG interno de Blockly permanece excluido y requiere auditoría independiente.
+
+**Estado:** cambios incorporados en la rama. CI del commit actual aún en ejecución; no se declara aprobada la nueva puerta de contraste hasta que termine.
