@@ -2027,6 +2027,11 @@ select.nav-select {
 }
 
 
+/* Blockly recomienda definir el color del lienzo en el SVG, no en el rectángulo que usa el patrón. */
+#blocklyDiv .blocklySvg {
+  background-color: var(--workspace-bg);
+}
+
 /* Puntos Blockly: tinta perceptible sin competir con los bloques. */
 :root[data-theme="dark"] { --workspace-grid-color: #77777f; }
 :root[data-theme="light"] { --workspace-grid-color: #938879; }

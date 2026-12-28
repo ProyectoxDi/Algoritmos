@@ -97,3 +97,5 @@ La prueba de compatibilidad se amplía para verificar, en tema claro y oscuro, q
 Se retiraron los prefijos decorativos de diana de las metas de los diez temarios. También se eliminó el pictograma de la etiqueta del bloque de nota en las instrucciones, dejando el nombre textual `Nota:` para que coincida con el bloque real. No se alteran las metas, resultados esperados, secuencias, requisitos ni ejemplos algorítmicos.
 
 **Estado:** corrección de CSS y prueba incorporadas en esta revisión; pendiente la nueva ejecución CI. La aprobación anterior corresponde al commit previo y no valida estos cambios.
+
+La configuración del lienzo se afinó además a `length: 1` (puntos, en lugar de pequeñas cruces) con separación de 20 px. El color de base se aplica al SVG de Blockly, dejando libre el `fill` del rectángulo principal para que muestre el patrón, tal como recomienda la documentación oficial de Blockly.
