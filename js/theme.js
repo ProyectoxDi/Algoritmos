@@ -29,7 +29,7 @@
     var button = root.document.getElementById("themeToggle");
     if (!button) return;
     var isLight = theme === "light";
-    button.textContent = isLight ? "🌙 Modo oscuro" : "☀️ Modo claro";
+    button.textContent = isLight ? "Modo oscuro" : "Modo claro";
     // El nombre accesible coincide exactamente con la etiqueta visible.
     button.setAttribute("aria-label", button.textContent);
     button.setAttribute("title", "Cambiar a modo " + (isLight ? "oscuro" : "claro"));
