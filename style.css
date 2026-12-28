@@ -262,15 +262,6 @@ select.nav-select:focus {
   );
 }
 
-/* Cuadrícula de Blockly:
-   Los puntos y trazos se muestran con 50 % de opacidad. */
-.blocklyGridPattern circle,
-.blocklyGridPattern line,
-.blocklyGridPattern path {
-  opacity: 0.5 !important;
-  fill-opacity: 0.5 !important;
-}
-
 .scratch-rail {
   width: 72px;
   background: var(--surface-raised);
@@ -1299,9 +1290,7 @@ select.nav-select:focus {
   color-scheme: dark;
 }
 
-.blocklyMainBackground {
-  fill: var(--workspace-bg) !important;
-}
+
 .blocklyFlyoutBackground {
   fill: var(--surface-raised) !important;
 }
@@ -1322,11 +1311,6 @@ select.nav-select:focus {
 .blocklyWidgetDiv .goog-menuitem-highlight,
 .blocklyDropDownDiv .goog-menuitem-highlight {
   background: var(--surface-hover) !important;
-}
-:root[data-theme="light"] .blocklyGridPattern circle,
-:root[data-theme="light"] .blocklyGridPattern line,
-:root[data-theme="light"] .blocklyGridPattern path {
-  stroke: #94a3b8 !important;
 }
 :root[data-theme="light"] .scratch-cat-btn:hover,
 :root[data-theme="light"] .scratch-cat-btn.active {
@@ -2034,9 +2018,7 @@ select.nav-select {
   opacity: 0.72;
 }
 /* El fondo Blockly y su mapa de puntos son parte del lenguaje visual del producto. */
-.blocklyMainBackground {
-  fill: var(--workspace-bg) !important;
-}
+
 .blocklyGridPattern circle,
 .blocklyGridPattern line,
 .blocklyGridPattern path {
@@ -2045,10 +2027,12 @@ select.nav-select {
 }
 
 
-/* Cuadrícula Blockly: contraste suave, visible y estable en ambos temas. */
-:root[data-theme="dark"] { --workspace-grid-color: #62626a; }
-:root[data-theme="light"] { --workspace-grid-color: #a39a8d; }
+/* Puntos Blockly: tinta perceptible sin competir con los bloques. */
+:root[data-theme="dark"] { --workspace-grid-color: #77777f; }
+:root[data-theme="light"] { --workspace-grid-color: #938879; }
 #blocklyDiv svg defs pattern > * {
   stroke: var(--workspace-grid-color) !important;
   fill: var(--workspace-grid-color) !important;
+  opacity: 1 !important;
+  fill-opacity: 1 !important;
 }

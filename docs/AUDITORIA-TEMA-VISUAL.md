@@ -86,3 +86,14 @@ La aserción de cuadrícula buscaba una clase CSS `.blocklyGridPattern` que no c
 Se revisó el registro de categorías Scratch y las definiciones de bloques personalizados en `curso.html`. La barra de categorías conserva ocho familias diferenciadas: Salida (`#0ea5e9`), Texto (`#8DB08D`), Cálculos (`#6366f1`), Memoria (`#ec4899`), Lógica (`#8D9EB0`), Bucles (`#22c55e`), Listas (`#a855f7`) y Notas (`#64748b`). Los bloques personalizados mantienen sus colores semánticos propios (incluidos salida/acción azul, memoria rosa, cálculo naranja y separador neutro); los bloques estándar Blockly mantienen la paleta nativa de la librería.
 
 No se unificaron ni desaturaron esos colores: comunican familias y funciones del lenguaje visual, y son parte del aprendizaje por reconocimiento. La cuadrícula se conserva como mapa de puntos del workspace y se diferencia del fondo mediante una tinta neutra adaptada al tema. Esta revisión es de código/inventario; no equivale a una inspección visual manual del render ni a una validación de contraste de cada bloque SVG.
+
+
+### Quinta revisión — recuperación efectiva de la cuadrícula y limpieza de iconografía
+
+Se identificó la causa de la cuadrícula invisible: dos reglas CSS asignaban un color sólido a `.blocklyMainBackground`, reemplazando el `fill=url(...)` que Blockly genera para mostrar el patrón. Se retiraron ambas reglas y los selectores antiguos que no correspondían al patrón real. La tinta de los puntos ahora usa variables por tema con opacidad completa y tonos neutros perceptibles, manteniendo el patrón de Blockly y sin alterar los colores de los bloques.
+
+La prueba de compatibilidad se amplía para verificar, en tema claro y oscuro, que el fondo principal conserve un `fill` de tipo URL, que existan marcas y que tengan pintura visible. Esta verificación se ejecuta en Chromium, Firefox y WebKit en los tres tamaños de pantalla habituales.
+
+Se retirarán los prefijos decorativos de diana de las metas de los diez temarios. También se eliminará el pictograma de la etiqueta del bloque de nota en las instrucciones, dejando el nombre textual `Nota:` para que coincida con el bloque real. No se alteran las metas, resultados esperados, secuencias, requisitos ni ejemplos algorítmicos.
+
+**Estado:** corrección de CSS y prueba incorporadas en esta revisión; pendiente la nueva ejecución CI. La aprobación anterior corresponde al commit previo y no valida estos cambios.

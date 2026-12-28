@@ -13,7 +13,41 @@ async function auditContrast(page) {
     }, theme);
     // Espera a que terminen las transiciones CSS de color antes de medir contraste.
     await page.waitForTimeout(250);
-    const audit = await page.evaluate(async () => {
+    const audit = await page.evaluateasync function auditBlocklyGrid(page) {
+  const results = [];
+  for (const theme of ["dark", "light"]) {
+    await page.evaluate(value => {
+      if (window.NeurobotTheme) window.NeurobotTheme.setTheme(value, false);
+    }, theme);
+    await page.waitForTimeout(250);
+    const sample = await page.evaluate(() => {
+      const background = document.querySelector("#blocklyDiv .blocklyMainBackground");
+      const pattern = document.querySelector("#blocklyDiv svg defs pattern");
+      const mark = pattern?.querySelector("circle, path, line") || pattern?.firstElementChild;
+      const backgroundFill = background ? getComputedStyle(background).fill : "";
+      const markStyle = mark ? getComputedStyle(mark) : null;
+      const fill = markStyle?.fill || "";
+      const stroke = markStyle?.stroke || "";
+      const visiblePaint = [fill, stroke].some(value =>
+        value && value !== "none" && value !== "transparent" &&
+        value !== "rgba(0, 0, 0, 0)"
+      );
+      return {
+        backgroundFill, patternExists: !!pattern,
+        marks: pattern?.children.length || 0,
+        markFill: fill, markStroke: stroke,
+        markOpacity: markStyle?.opacity || "0", visiblePaint
+      };
+    });
+    const valid = sample.backgroundFill.includes("url(") &&
+      sample.patternExists && sample.marks > 0 &&
+      Number(sample.markOpacity) > 0 && sample.visiblePaint;
+    results.push({ theme, valid, sample });
+  }
+  return results;
+}
+
+(async () => {
       const results = await axe.run(document, {
         runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
         // El SVG interno de Blockly se mantiene fuera del alcance de esta auditoría.
@@ -84,6 +118,10 @@ async function auditContrast(page) {
           if (!course.gridPattern || course.gridMarks < 1 || !course.workspaceBackground || course.workspaceBackground === "none") {
             failures.push({ browser: name, viewport, issue: "la cuadrícula o el fondo del workspace Blockly no se conservan", course });
           }
+          const gridAudit = await auditBlocklyGrid(page);
+          if (gridAudit.some(result => !result.valid)) {
+            failures.push({ browser: name, viewport, issue: "la cuadrícula Blockly no es visible en ambos temas", gridAudit });
+          }
           if (course.resultLive !== "polite" || course.statusRole !== "status" || !course.blocklyLabel) {
             failures.push({ browser: name, viewport, issue: "semántica accesible de resultados/Blockly incompleta", course });
           }
@@ -98,7 +136,7 @@ async function auditContrast(page) {
           });
           if (focus.outlineStyle === "none" || focus.outlineWidth === "0px") failures.push({ browser: name, viewport, issue: "foco de teclado no visible", focus });
           if (pageErrors.length) failures.push({ browser: name, viewport, issue: "errores JavaScript", pageErrors });
-          console.log(JSON.stringify({ browser: name, viewport, home, course, axeViolations: { home: homeAxeViolations.length, course: courseAxeViolations.length }, keyboardFocus: focus }));
+          console.log(JSON.stringify({ browser: name, viewport, home, course, gridAudit, axeViolations: { home: homeAxeViolations.length, course: courseAxeViolations.length }, keyboardFocus: focus }));
           await page.close();
         }
       } finally {
@@ -107,7 +145,7 @@ async function auditContrast(page) {
     }
     if (failures.length) throw new Error(JSON.stringify(failures, null, 2));
     console.log("Accesibilidad estructural, contraste WCAG AA, foco de teclado y responsive: 9 combinaciones navegador/viewport aprobadas en ambos temas.");
-    console.log("Nota: el SVG interno de Blockly queda fuera de esta auditoría axe; sus bloques y colores se conservan.");
+    console.log("Nota: el SVG interno de Blockly queda fuera de axe; la cuadrícula se verifica por separado en ambos temas y los colores de los bloques se conservan.");
   } finally {
     server.kill();
   }
