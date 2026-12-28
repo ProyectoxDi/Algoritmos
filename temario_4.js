@@ -12,7 +12,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Tres opciones de acción",
         desc: "Cuando un programa debe tomar varias decisiones, puedes colocar varios bloques 'si' uno debajo del otro. Cada bloque revisa su propia condición.",
-        goal: "🎯 Reto: Si la batería es menor que 20, envía 'BAJA'. Después, si la temperatura es mayor que 25, envía 'CALOR'.",
+        goal: "Reto: Si la batería es menor que 20, envía 'BAJA'. Después, si la temperatura es mayor que 25, envía 'CALOR'.",
         pista: {
           categorias: ["Lógica", "Cálculos", "Salida", "Texto"],
           bloques: [
@@ -35,7 +35,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Clasificar batería (Nivel 1)",
         desc: "Una batería puede tener diferentes niveles de energía. Utilizaremos dos decisiones para clasificarla como crítica, media o alta.",
-        goal: "🎯 Reto: Guarda 10 en 'energia'. Si es menor que 20, envía 'CRITICA'. Si no, comprueba si es menor que 50 y envía 'MEDIA'. En el último caso, envía 'ALTA'.",
+        goal: "Reto: Guarda 10 en 'energia'. Si es menor que 20, envía 'CRITICA'. Si no, comprueba si es menor que 50 y envía 'MEDIA'. En el último caso, envía 'ALTA'.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Lógica", "Salida", "Texto"],
           bloques: [
@@ -59,7 +59,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Clasificar batería (Nivel 2)",
         desc: "Ahora probaremos la misma clasificación con una batería que tiene una cantidad intermedia de energía.",
-        goal: "🎯 Reto: Guarda 35 en 'energia'. Si es menor que 20, envía 'CRITICA'. Si es menor que 50, envía 'MEDIA'. En caso contrario, envía 'ALTA'.",
+        goal: "Reto: Guarda 35 en 'energia'. Si es menor que 20, envía 'CRITICA'. Si es menor que 50, envía 'MEDIA'. En caso contrario, envía 'ALTA'.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Lógica", "Salida", "Texto"],
           bloques: [
@@ -83,7 +83,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Clasificar batería (Nivel 3)",
         desc: "Completaremos la clasificación probando una batería con un nivel alto de energía.",
-        goal: "🎯 Reto: Guarda 85 en 'energia'. Si es menor que 20, envía 'CRITICA'. Si es menor que 50, envía 'MEDIA'. En caso contrario, envía 'ALTA'.",
+        goal: "Reto: Guarda 85 en 'energia'. Si es menor que 20, envía 'CRITICA'. Si es menor que 50, envía 'MEDIA'. En caso contrario, envía 'ALTA'.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Lógica", "Salida", "Texto"],
           bloques: [
@@ -107,7 +107,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Signo de un número",
         desc: "Un número puede ser positivo, negativo o cero. Utilizaremos dos decisiones para descubrir qué tipo de número es -7.",
-        goal: "🎯 Reto: Guarda -7 en 'a'. Si es mayor que 0, envía 'POSITIVO'. Si es menor que 0, envía 'NEGATIVO'. En caso contrario, envía 'CERO'.",
+        goal: "Reto: Guarda -7 en 'a'. Si es mayor que 0, envía 'POSITIVO'. Si es menor que 0, envía 'NEGATIVO'. En caso contrario, envía 'CERO'.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Lógica", "Salida", "Texto"],
           bloques: [
@@ -131,7 +131,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Número cero",
         desc: "Ahora utilizaremos la misma clasificación, pero la variable tendrá el valor 0. Recuerda que el cero no es positivo ni negativo.",
-        goal: "🎯 Reto: Guarda 0 en 'a'. Si es mayor que 0, envía 'POSITIVO'. Si es menor que 0, envía 'NEGATIVO'. En caso contrario, envía 'CERO'.",
+        goal: "Reto: Guarda 0 en 'a'. Si es mayor que 0, envía 'POSITIVO'. Si es menor que 0, envía 'NEGATIVO'. En caso contrario, envía 'CERO'.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Lógica", "Salida", "Texto"],
           bloques: [
@@ -155,7 +155,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Rango de velocidad",
         desc: "Podemos comprobar si una velocidad se encuentra dentro de un intervalo. Para ello, uniremos dos comparaciones utilizando el operador 'y'.",
-        goal: "🎯 Reto: Guarda 45 en 'a'. Si a es mayor o igual que 20 Y menor o igual que 60, envía 'RANGO OK'. Si no, envía 'FUERA'.",
+        goal: "Reto: Guarda 45 en 'a'. Si a es mayor o igual que 20 Y menor o igual que 60, envía 'RANGO OK'. Si no, envía 'FUERA'.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Lógica", "Salida", "Texto"],
           bloques: [
@@ -180,7 +180,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Alerta por extremo (O)",
         desc: "Si un valor es demasiado bajo o demasiado alto, podemos activar una alerta. Utilizaremos el operador 'o' para revisar dos posibilidades.",
-        goal: "🎯 Reto: Guarda 110 en 'a'. Si a es menor que 0 O mayor que 100, ejecuta 'ALERTA'. Si no, ejecuta 'NORMAL'.",
+        goal: "Reto: Guarda 110 en 'a'. Si a es menor que 0 O mayor que 100, ejecuta 'ALERTA'. Si no, ejecuta 'NORMAL'.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Lógica", "Salida"],
           bloques: [
@@ -205,7 +205,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Semáforo de distancia",
         desc: "Neurobot puede elegir una acción según la distancia a un obstáculo. Primero revisará si está demasiado cerca y después comprobará si necesita girar.",
-        goal: "🎯 Reto: Si la distancia es menor que 20 cm, ejecuta 'ALERTA'. Si no, comprueba si es menor que 50 cm y ejecuta 'GIRAR'. En caso contrario, ejecuta 'AVANZAR'.",
+        goal: "Reto: Si la distancia es menor que 20 cm, ejecuta 'ALERTA'. Si no, comprueba si es menor que 50 cm y ejecuta 'GIRAR'. En caso contrario, ejecuta 'AVANZAR'.",
         pista: {
           categorias: ["Lógica", "Cálculos", "Salida"],
           bloques: [
@@ -228,7 +228,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Reporte de tres sensores",
         desc: "¡Reto final del Tema 10! Revisaremos tres sensores de Neurobot. Cada uno tendrá su propia condición y podrá ejecutar una acción independiente.",
-        goal: "🎯 Reto: Si la batería es menor que 20, ejecuta 'AHORRO'. Si la temperatura es mayor que 25, ejecuta 'ALERTA'. Si la distancia es menor que 50, ejecuta 'GIRAR'.",
+        goal: "Reto: Si la batería es menor que 20, ejecuta 'AHORRO'. Si la temperatura es mayor que 25, ejecuta 'ALERTA'. Si la distancia es menor que 50, ejecuta 'GIRAR'.",
         pista: {
           categorias: ["Lógica", "Cálculos", "Salida"],
           bloques: [
@@ -260,7 +260,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Tres saludos automáticos",
         desc: "Un bucle permite repetir una acción sin colocar el mismo bloque muchas veces. Todo lo que coloques dentro de 'repetir' se ejecutará la cantidad de veces indicada.",
-        goal: "🎯 Reto: Utiliza 'repetir 3 veces' para enviar el texto 'Hola' tres veces.",
+        goal: "Reto: Utiliza 'repetir 3 veces' para enviar el texto 'Hola' tres veces.",
         pista: {
           categorias: ["Bucles", "Cálculos", "Salida", "Texto"],
           bloques: [
@@ -283,7 +283,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Cuatro pulsos",
         desc: "Los robots pueden repetir señales, como un pulso de luz o una alarma. Utilizaremos un bucle para ejecutar la misma acción cuatro veces.",
-        goal: "🎯 Reto: Repite la acción Neurobot 'PULSO' cuatro veces.",
+        goal: "Reto: Repite la acción Neurobot 'PULSO' cuatro veces.",
         pista: {
           categorias: ["Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -305,7 +305,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Caminar en línea recta",
         desc: "En lugar de colocar cinco bloques AVANZAR, podemos utilizar uno solo dentro de un bucle que lo repita cinco veces.",
-        goal: "🎯 Reto: Utiliza un bucle para repetir la acción 'AVANZAR' cinco veces.",
+        goal: "Reto: Utiliza un bucle para repetir la acción 'AVANZAR' cinco veces.",
         pista: {
           categorias: ["Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -327,7 +327,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Lados de un cuadrado",
         desc: "Un cuadrado tiene cuatro lados. Para representar su recorrido, Neurobot debe avanzar y después girar en cada lado. Esta secuencia se repite cuatro veces.",
-        goal: "🎯 Reto: Repite cuatro veces esta secuencia: AVANZAR y después GIRAR. Deben aparecer ocho acciones en total.",
+        goal: "Reto: Repite cuatro veces esta secuencia: AVANZAR y después GIRAR. Deben aparecer ocho acciones en total.",
         pista: {
           categorias: ["Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -350,7 +350,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Línea punteada con separadores",
         desc: "El bloque separador permite crear líneas para organizar la información que aparece en la Consola. Podemos repetirlo automáticamente.",
-        goal: "🎯 Reto: Utiliza un bucle para imprimir un separador tres veces.",
+        goal: "Reto: Utiliza un bucle para imprimir un separador tres veces.",
         pista: {
           categorias: ["Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -372,7 +372,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Contador con bucle",
         desc: "Una variable puede guardar un número y aumentar su valor en cada repetición. Así podemos contar automáticamente.",
-        goal: "🎯 Reto: Inicia 'contador' en 0. Repite cinco veces: suma 1 a 'contador'. Al terminar, envía su valor a la Consola. El resultado debe ser 5.",
+        goal: "Reto: Inicia 'contador' en 0. Repite cinco veces: suma 1 a 'contador'. Al terminar, envía su valor a la Consola. El resultado debe ser 5.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Salida"],
           bloques: [
@@ -396,7 +396,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Contar y mostrar cada paso",
         desc: "Ahora queremos observar cómo aumenta el contador. En cada repetición sumaremos 1 y mostraremos el nuevo valor.",
-        goal: "🎯 Reto: Inicia 'contador' en 0. Repite cuatro veces: suma 1 a 'contador' y envía su valor a la Consola. Deben aparecer 1, 2, 3 y 4.",
+        goal: "Reto: Inicia 'contador' en 0. Repite cuatro veces: suma 1 a 'contador' y envía su valor a la Consola. Deben aparecer 1, 2, 3 y 4.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Salida"],
           bloques: [
@@ -420,7 +420,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Ahorro de energía repetitivo",
         desc: "Neurobot comienza con 100 unidades de energía. En cada repetición gastará 10 unidades hasta completar tres repeticiones.",
-        goal: "🎯 Reto: Inicia 'energia' en 100. Repite tres veces: guarda el valor de energia - 10 en 'energia'. Al terminar, envía su valor a la Consola. El resultado debe ser 70.",
+        goal: "Reto: Inicia 'energia' en 100. Repite tres veces: guarda el valor de energia - 10 en 'energia'. Al terminar, envía su valor a la Consola. El resultado debe ser 70.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Salida"],
           bloques: [
@@ -445,7 +445,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Duplicación exponencial",
         desc: "Si multiplicamos un número por 2 en cada repetición, su valor se duplica continuamente. Observaremos cómo crece desde el número 1.",
-        goal: "🎯 Reto: Inicia 'a' en 1. Repite cuatro veces: guarda el resultado de a × 2 en 'a'. Al terminar, envía su valor a la Consola. El resultado debe ser 16.",
+        goal: "Reto: Inicia 'a' en 1. Repite cuatro veces: guarda el resultado de a × 2 en 'a'. Al terminar, envía su valor a la Consola. El resultado debe ser 16.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Salida"],
           bloques: [
@@ -470,7 +470,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Inicio, bucle y fin",
         desc: "Un programa puede tener un mensaje inicial, varias acciones repetidas y un mensaje final. El orden de los bloques permite organizar toda la secuencia.",
-        goal: "🎯 Reto: Envía primero 'INICIO', después repite tres veces la acción 'PULSO' y finalmente envía 'FIN'.",
+        goal: "Reto: Envía primero 'INICIO', después repite tres veces la acción 'PULSO' y finalmente envía 'FIN'.",
         pista: {
           categorias: ["Salida", "Texto", "Bucles", "Cálculos"],
           bloques: [
@@ -504,7 +504,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Contar del 1 al 5",
         desc: "El bloque 'contar con [i] desde 1 hasta 5 por 1' crea un contador que aumenta automáticamente en cada repetición. No necesitas crear otra variable para contar.",
-        goal: "🎯 Reto: Utiliza 'contar con [i] desde 1 hasta 5 por 1' y envía el valor de [i] en cada repetición. Deben aparecer 1, 2, 3, 4 y 5.",
+        goal: "Reto: Utiliza 'contar con [i] desde 1 hasta 5 por 1' y envía el valor de [i] en cada repetición. Deben aparecer 1, 2, 3, 4 y 5.",
         pista: {
           categorias: ["Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -526,7 +526,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Contar de 2 en 2",
         desc: "El bloque 'contar con' permite avanzar con saltos. Si comenzamos en 2 y aumentamos de 2 en 2, obtendremos los números pares hasta 10.",
-        goal: "🎯 Reto: Utiliza 'contar con' desde 2 hasta 10 por 2 y envía cada número a la Consola. Deben aparecer 2, 4, 6, 8 y 10.",
+        goal: "Reto: Utiliza 'contar con' desde 2 hasta 10 por 2 y envía cada número a la Consola. Deben aparecer 2, 4, 6, 8 y 10.",
         pista: {
           categorias: ["Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -548,7 +548,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Cuenta regresiva 5 al 1",
         desc: "Un contador también puede disminuir. Comenzaremos en 5 y restaremos 1 en cada repetición hasta llegar a 1.",
-        goal: "🎯 Reto: Utiliza 'contar con' desde 5 hasta 1 por -1 y envía cada número a la Consola. Deben aparecer 5, 4, 3, 2 y 1.",
+        goal: "Reto: Utiliza 'contar con' desde 5 hasta 1 por -1 y envía cada número a la Consola. Deben aparecer 5, 4, 3, 2 y 1.",
         pista: {
           categorias: ["Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -572,7 +572,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Números impares",
         desc: "Los números impares comienzan en 1 y aumentan de dos en dos. Utilizaremos el contador para mostrar los primeros cinco.",
-        goal: "🎯 Reto: Utiliza 'contar con' desde 1 hasta 9 por 2 y envía cada número. Deben aparecer 1, 3, 5, 7 y 9.",
+        goal: "Reto: Utiliza 'contar con' desde 1 hasta 9 por 2 y envía cada número. Deben aparecer 1, 3, 5, 7 y 9.",
         pista: {
           categorias: ["Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -594,7 +594,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Múltiplos de 5",
         desc: "Los múltiplos de 5 se obtienen avanzando de cinco en cinco. Utilizaremos un contador para mostrar los primeros cinco resultados.",
-        goal: "🎯 Reto: Utiliza 'contar con' desde 5 hasta 25 por 5 y envía cada número. Deben aparecer 5, 10, 15, 20 y 25.",
+        goal: "Reto: Utiliza 'contar con' desde 5 hasta 25 por 5 y envía cada número. Deben aparecer 5, 10, 15, 20 y 25.",
         pista: {
           categorias: ["Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -616,7 +616,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Tabla del 3",
         desc: "Podemos utilizar el contador para calcular una tabla de multiplicar. Multiplicaremos cada número del 1 al 5 por 3.",
-        goal: "🎯 Reto: Utiliza 'contar con' desde 1 hasta 5 por 1. Envía el resultado de multiplicar cada valor del contador por 3. Deben aparecer 3, 6, 9, 12 y 15.",
+        goal: "Reto: Utiliza 'contar con' desde 1 hasta 5 por 1. Envía el resultado de multiplicar cada valor del contador por 3. Deben aparecer 3, 6, 9, 12 y 15.",
         pista: {
           categorias: ["Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -638,7 +638,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Cuadrados perfectos",
         desc: "Un cuadrado perfecto se obtiene al multiplicar un número por sí mismo. Calcularemos los cuadrados de los números del 1 al 4.",
-        goal: "🎯 Reto: Utiliza 'contar con' desde 1 hasta 4 por 1 y envía el resultado de multiplicar el contador por sí mismo. Deben aparecer 1, 4, 9 y 16.",
+        goal: "Reto: Utiliza 'contar con' desde 1 hasta 4 por 1 y envía el resultado de multiplicar el contador por sí mismo. Deben aparecer 1, 4, 9 y 16.",
         pista: {
           categorias: ["Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -660,7 +660,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Saltos de 10 en 10",
         desc: "Ahora avanzaremos de diez en diez, comenzando en 10 y terminando en 40.",
-        goal: "🎯 Reto: Utiliza 'contar con' desde 10 hasta 40 por 10 y envía cada número. Deben aparecer 10, 20, 30 y 40.",
+        goal: "Reto: Utiliza 'contar con' desde 10 hasta 40 por 10 y envía cada número. Deben aparecer 10, 20, 30 y 40.",
         pista: {
           categorias: ["Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -682,7 +682,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Doble de cada posición",
         desc: "Cada posición tiene un número. Si multiplicamos cada posición del 1 al 5 por 2, obtendremos su doble.",
-        goal: "🎯 Reto: Utiliza 'contar con' desde 1 hasta 5 por 1 y envía el doble de cada valor. Deben aparecer 2, 4, 6, 8 y 10.",
+        goal: "Reto: Utiliza 'contar con' desde 1 hasta 5 por 1 y envía el doble de cada valor. Deben aparecer 2, 4, 6, 8 y 10.",
         pista: {
           categorias: ["Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -704,7 +704,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Etiquetar pasos",
         desc: "Podemos combinar un contador con el bloque 'crear texto con' para generar mensajes numerados automáticamente.",
-        goal: "🎯 Reto: Utiliza 'contar con' desde 1 hasta 3 por 1 y envía los mensajes 'Paso 1', 'Paso 2' y 'Paso 3'.",
+        goal: "Reto: Utiliza 'contar con' desde 1 hasta 3 por 1 y envía los mensajes 'Paso 1', 'Paso 2' y 'Paso 3'.",
         pista: {
           categorias: ["Bucles", "Cálculos", "Salida", "Texto"],
           bloques: [
