@@ -1,7 +1,7 @@
 # Estado de avance — Fase 1 NEUROBOT
 
 **Rama:** feat/fase-1-motor-seguro  
-**Última verificación:** commit c06afaf577a103ee86e367c42197fa0eef0efb3b; CI push y pull_request aprobados  
+**Última verificación de seguridad:** CI de pull_request 52326172628 aprobado sobre la cabeza de PR f9983c38d3c72edfad3c9a2f6df1838d8d051ce0  
 **Estado de integración:** PR #1 abierto como borrador; main no se ha modificado.
 
 ## Resumen cuantificado
@@ -54,7 +54,7 @@ La revisión de workspaces admite archivos XML Blockly de hasta 256 KiB y un má
 - Round-trip XML → workspace → Worker/validador: aprobado.
 - Aprobación pedagógica: continúa pending-human-review; el harness no convierte la validación técnica en aprobación curricular.
 
-El CI del commit anterior terminó correctamente tanto en push como en pull_request. Se mantuvieron las comprobaciones anteriores: 11/11 seguridad, 300/300 retos y 948 comprobaciones, 17/17 pruebas de endurecimiento, 14 patrones Worker, 20 pruebas de política y 10 pruebas de tema visual.
+El CI del commit anterior terminó correctamente tanto en push como en pull_request. Se mantuvieron las comprobaciones anteriores: 11/11 seguridad, 300/300 retos y 948 comprobaciones, 17/17 pruebas de endurecimiento, 14 patrones Worker, 30 pruebas de política y 10 pruebas de tema visual.
 
 
 ### Banco inicial de medición del Worker
@@ -116,3 +116,26 @@ Se añadió un banco reproducible en Chromium con tres cargas representativas (a
 - El pipeline del commit actual debe confirmar la regresión completa, las pruebas XML/política y los tests de progresión. No declarar estos bloques cerrados hasta que el run termine en verde.
 
 - El CI detectó una liberación prematura de la supresión de eventos en el harness XML: se desactivaba dentro del bloque de importación antes del turno diferido. Se eliminó esa liberación; ahora el estado se mantiene protegido hasta el callback de limpieza del siguiente turno.
+
+---
+
+## Intervención de diseño de interfaz — diciembre de 2026
+
+Se incorporó una primera dirección visual coherente con NEUROBOT, sin alterar navegación, retos, validadores ni motor:
+
+1. **Portada y selección de temas** (style-index.css, index.html, js/theme.js): fondos neutros, superficies planas, jerarquía tipográfica moderada, numeración 01–03 para niveles, selector de tema sin emoji y adaptación responsive. Se conservaron el nombre NEUROBOT, el contenido curricular y la estructura de pantallas.
+2. **Estación Blockly y resultados** (style.css, curso.html): superficies de trabajo neutras, controles textuales Ejecutar/Limpiar/Descargar PNG, jerarquía más discreta y retirada de brillos en el avatar. Los colores propios de las categorías Blockly y los estados semánticos de ejecución se mantienen porque comunican información del programa.
+
+**Verificación técnica del commit f9983c38d3c72edfad3c9a2f6df1838d8d051ce0:**
+- Workflow de PR #1, run 52326172628: completado correctamente.
+- 11/11 pruebas de seguridad del Worker.
+- 300/300 retos y 948 comprobaciones estructurales; 17/17 hardening.
+- 30/30 pruebas de política de workspace/XML/gobernanza.
+- 10/10 pruebas de tema visual.
+- 21/21 ejecuciones del banco de rendimiento; límites sin cambios y calibración aún no realizada.
+- Progresión y persistencia aprobadas.
+- Accesibilidad estructural: 9 combinaciones de navegador/viewport, 0 infracciones axe detectadas en el alcance configurado y foco de teclado visible.
+
+**Límites de esta verificación:** no equivale a una inspección visual manual de la web publicada. La prueba automatizada excluye el contraste de color y el SVG interno de Blockly; esos puntos siguen pendientes. No se ha validado en dispositivos físicos de bajo rendimiento ni se ha cambiado ningún criterio pedagógico.
+
+La PR continúa en borrador. La rama main permanece intacta y no se ha fusionado.
