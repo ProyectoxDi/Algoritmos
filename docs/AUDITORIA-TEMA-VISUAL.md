@@ -79,3 +79,10 @@ El run 52363379346 completó el smoke test, pero falló en la auditoría axe y e
 La aserción de cuadrícula buscaba una clase CSS `.blocklyGridPattern` que no corresponde a la estructura SVG generada por la versión de Blockly del proyecto. Se reemplazó por la comprobación del elemento `pattern` real dentro de `svg defs` y de sus marcas internas. Se añadieron colores de cuadrícula específicos para tema oscuro y claro aplicados únicamente a los elementos del patrón; no se modifica la configuración de bloques, sus colores, el área de trabajo ni el ajuste a la cuadrícula.
 
 **Estado:** corrección preparada; pendiente ejecutar CI de nuevo. No se considera aprobada la auditoría axe hasta que la nueva ejecución termine sin infracciones.
+
+
+### Auditoría de identidad cromática Blockly — inventario conservado
+
+Se revisó el registro de categorías Scratch y las definiciones de bloques personalizados en `curso.html`. La barra de categorías conserva ocho familias diferenciadas: Salida (`#0ea5e9`), Texto (`#8DB08D`), Cálculos (`#6366f1`), Memoria (`#ec4899`), Lógica (`#8D9EB0`), Bucles (`#22c55e`), Listas (`#a855f7`) y Notas (`#64748b`). Los bloques personalizados mantienen sus colores semánticos propios (incluidos salida/acción azul, memoria rosa, cálculo naranja y separador neutro); los bloques estándar Blockly mantienen la paleta nativa de la librería.
+
+No se unificaron ni desaturaron esos colores: comunican familias y funciones del lenguaje visual, y son parte del aprendizaje por reconocimiento. La cuadrícula se conserva como mapa de puntos del workspace y se diferencia del fondo mediante una tinta neutra adaptada al tema. Esta revisión es de código/inventario; no equivale a una inspección visual manual del render ni a una validación de contraste de cada bloque SVG.
