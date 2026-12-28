@@ -12,7 +12,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Sumar 1+2+3+4+5",
         desc: "Un acumulador es una variable que guarda un total y lo va aumentando poco a poco en cada vuelta del bucle, como una alcancía donde se guardan monedas.",
-        goal: "🎯 Reto: Usa un bucle para calcular 1+2+3+4+5 y envía 'suma' (15).",
+        goal: "Reto: Usa un bucle para calcular 1+2+3+4+5 y envía 'suma' (15).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Salida"],
           bloques: [
@@ -36,7 +36,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Sumar del 1 al 10",
         desc: "Usa un acumulador para sumar los números del 1 al 10. Puedes utilizar la misma estructura del reto anterior, cambiando la cantidad de repeticiones.",
-        goal: "🎯 Reto: Calcula 1+2+...+10 en 'suma' y envíala (55).",
+        goal: "Reto: Calcula 1+2+...+10 en 'suma' y envíala (55).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Salida"],
           bloques: [
@@ -60,7 +60,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Suma de los 4 primeros pares",
         desc: "Si el contador aumenta de 2 en 2, el acumulador sumará únicamente números pares: 2 + 4 + 6 + 8.",
-        goal: "🎯 Reto: Suma 2+4+6+8 en 'suma' y envíala (20).",
+        goal: "Reto: Suma 2+4+6+8 en 'suma' y envíala (20).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Salida"],
           bloques: [
@@ -84,7 +84,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Sumar 5 cargas de 10",
         desc: "Cuando siempre sumas la misma cantidad, puedes utilizar un bucle y un acumulador sin necesitar un contador.",
-        goal: "🎯 Reto: Inicia 'energia' en 0. Repite 5 veces: suma 10 a 'energia'. Envía 'energia' (50).",
+        goal: "Reto: Inicia 'energia' en 0. Repite 5 veces: suma 10 a 'energia'. Envía 'energia' (50).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Salida"],
           bloques: [
@@ -106,7 +106,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Factorial de 4 (4!)",
         desc: "El factorial multiplica todos los números enteros desde 1 hasta el número indicado. Para acumular multiplicaciones, la variable debe comenzar en 1 y no en 0.",
-        goal: "🎯 Reto: Calcula 1×2×3×4 en 'resultado' y envíalo (24).",
+        goal: "Reto: Calcula 1×2×3×4 en 'resultado' y envíalo (24).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Salida"],
           bloques: [
@@ -130,7 +130,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Factorial de 5 (5!)",
         desc: "Aplica la misma técnica para calcular el factorial de 5: multiplica todos los números desde 1 hasta 5.",
-        goal: "🎯 Reto: Calcula 1×2×3×4×5 en 'resultado' y envíalo (120).",
+        goal: "Reto: Calcula 1×2×3×4×5 en 'resultado' y envíalo (120).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Salida"],
           bloques: [
@@ -154,7 +154,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Potencia 2^5 con bucle",
         desc: "También podemos calcular potencias multiplicando el mismo número varias veces. En este reto multiplicaremos por 2 en cada vuelta.",
-        goal: "🎯 Reto: Inicia 'resultado' en 1. Repite 5 veces: resultado = resultado × 2. Envía 'resultado' (32).",
+        goal: "Reto: Inicia 'resultado' en 1. Repite 5 veces: resultado = resultado × 2. Envía 'resultado' (32).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Salida"],
           bloques: [
@@ -176,7 +176,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Sumar solo impares (1+3+5)",
         desc: "Para sumar 1 + 3 + 5, inicia el contador en 1. En cada vuelta, primero suma su valor al acumulador y después aumenta el contador de 2 en 2.",
-        goal: "🎯 Reto: Suma 1+3+5 en 'suma' y envíala (9).",
+        goal: "Reto: Suma 1+3+5 en 'suma' y envíala (9).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Salida"],
           bloques: [
@@ -200,7 +200,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Suma de cuadrados",
         desc: "En este reto, el acumulador sumará el cuadrado de cada número: 1² + 2² + 3² = 1 + 4 + 9.",
-        goal: "🎯 Reto: Calcula 1² + 2² + 3² en 'suma' y envíala (14).",
+        goal: "Reto: Calcula 1² + 2² + 3² en 'suma' y envíala (14).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Salida"],
           bloques: [
@@ -224,7 +224,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Suma con etiqueta",
         desc: "Calcula una sumatoria y presenta el resultado acompañado de un mensaje usando el bloque 'crear texto con'.",
-        goal: "🎯 Reto: Suma 1+2+3+4+5 en 'suma' y muestra exactamente: Suma: 15",
+        goal: "Reto: Suma 1+2+3+4+5 en 'suma' y muestra exactamente: Suma: 15",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Salida", "Texto"],
           bloques: [
@@ -260,7 +260,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Contar mientras sea menor",
         desc: "El bucle 'mientras ... hacer' repite las instrucciones mientras una condición sea verdadera. Recuerda modificar la variable dentro del bucle para que llegue el momento de detenerse.",
-        goal: "🎯 Reto: Inicia 'contador' = 0. Mientras (contador < 3), suma 1 a 'contador'. Envía 'contador' (3).",
+        goal: "Reto: Inicia 'contador' = 0. Mientras (contador < 3), suma 1 a 'contador'. Envía 'contador' (3).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Lógica", "Salida"],
           bloques: [
@@ -285,7 +285,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Mostrar cada vuelta del while",
         desc: "Ahora mostraremos cómo cambia el contador dentro del bucle 'mientras', enviando su valor a la Consola en cada vuelta.",
-        goal: "🎯 Reto: Inicia 'contador' = 0. Mientras (contador < 4): suma 1 y envíalo (1, 2, 3, 4).",
+        goal: "Reto: Inicia 'contador' = 0. Mientras (contador < 4): suma 1 y envíalo (1, 2, 3, 4).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Lógica", "Salida"],
           bloques: [
@@ -308,7 +308,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Descarga de batería",
         desc: "Los bucles 'mientras' permiten simular cómo una cantidad disminuye poco a poco hasta llegar a un valor determinado.",
-        goal: "🎯 Reto: Inicia 'energia' = 30. Mientras (energia > 0): resta 10 y envía 'energia' (20, 10, 0).",
+        goal: "Reto: Inicia 'energia' = 30. Mientras (energia > 0): resta 10 y envía 'energia' (20, 10, 0).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Lógica", "Salida"],
           bloques: [
@@ -332,7 +332,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Recargar hasta 100",
         desc: "Ahora aumentaremos la energía de 20 en 20 mientras su valor sea menor que 100.",
-        goal: "🎯 Reto: Inicia 'energia' = 40. Mientras (energia < 100): suma 20 a 'energia'. Al final envía 'energia' (100).",
+        goal: "Reto: Inicia 'energia' = 40. Mientras (energia < 100): suma 20 a 'energia'. Al final envía 'energia' (100).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Lógica", "Salida"],
           bloques: [
@@ -355,7 +355,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Duplicar hasta superar 10",
         desc: "Con 'mientras' puedes repetir una multiplicación sin indicar de antemano cuántas vueltas serán necesarias.",
-        goal: "🎯 Reto: Inicia 'a' = 1. Mientras (a ≤ 10): guarda (a × 2) en 'a'. Al final envía 'a' (16).",
+        goal: "Reto: Inicia 'a' = 1. Mientras (a ≤ 10): guarda (a × 2) en 'a'. Al final envía 'a' (16).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Lógica", "Salida"],
           bloques: [
@@ -378,7 +378,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Cuenta regresiva con while",
         desc: "Realiza una cuenta regresiva con el bucle 'mientras'. El contador debe disminuir hasta llegar a 0, pero el 0 no debe mostrarse.",
-        goal: "🎯 Reto: Inicia 'contador' = 3. Mientras (contador > 0): envía 'contador' y luego réstale 1 (3, 2, 1).",
+        goal: "Reto: Inicia 'contador' = 3. Mientras (contador > 0): envía 'contador' y luego réstale 1 (3, 2, 1).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Lógica", "Salida"],
           bloques: [
@@ -402,7 +402,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Avanzar 3 veces con while",
         desc: "También podemos ejecutar acciones de Neurobot dentro de un bucle 'mientras'. El contador permitirá controlar cuántas veces se repite la acción.",
-        goal: "🎯 Reto: Inicia 'contador' = 0. Mientras (contador < 3): ejecuta 'AVANZAR' y suma 1 a 'contador'.",
+        goal: "Reto: Inicia 'contador' = 0. Mientras (contador < 3): ejecuta 'AVANZAR' y suma 1 a 'contador'.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Lógica", "Salida"],
           bloques: [
@@ -426,7 +426,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Suma hasta llegar a 10",
         desc: "Utiliza un bucle 'mientras' para sumar números consecutivos hasta que el acumulador alcance 10 o más.",
-        goal: "🎯 Reto: Inicia 'suma' = 0 y 'contador' = 0. Mientras (suma < 10): contador += 1, suma += contador. Envía 'suma' (10).",
+        goal: "Reto: Inicia 'suma' = 0 y 'contador' = 0. Mientras (suma < 10): contador += 1, suma += contador. Envía 'suma' (10).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Lógica", "Salida"],
           bloques: [
@@ -451,7 +451,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Bucle hasta (until)",
         desc: "El bloque 'hasta' repite las instrucciones mientras la condición sea falsa. Cuando la condición se vuelve verdadera, el bucle termina.",
-        goal: "🎯 Reto: Inicia 'contador' = 0. Repite hasta (contador = 5): suma 1 a 'contador'. Envía 'contador' (5).",
+        goal: "Reto: Inicia 'contador' = 0. Repite hasta (contador = 5): suma 1 a 'contador'. Envía 'contador' (5).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Lógica", "Salida"],
           bloques: [
@@ -476,7 +476,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Mensaje de batería llena",
         desc: "Termina el tema recargando la batería con un bucle 'mientras' y mostrando un mensaje cuando la carga haya terminado.",
-        goal: "🎯 Reto: Inicia 'energia' = 0. Mientras (energia < 60): suma 20. Al final envía 'LISTA'.",
+        goal: "Reto: Inicia 'energia' = 0. Mientras (energia < 60): suma 20. Al final envía 'LISTA'.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Lógica", "Salida", "Texto"],
           bloques: [
@@ -510,7 +510,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Detener el bucle con break",
         desc: "El bloque 'salir del bucle' (break) permite detener una repetición inmediatamente cuando se cumple una condición, aunque todavía queden vueltas pendientes.",
-        goal: "🎯 Reto: En 'repetir 5 veces': suma 1 a 'contador', envíalo y si (contador = 3) sal del bucle (1, 2, 3).",
+        goal: "Reto: En 'repetir 5 veces': suma 1 a 'contador', envíalo y si (contador = 3) sal del bucle (1, 2, 3).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Lógica", "Salida"],
           bloques: [
@@ -537,7 +537,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Frenar antes de imprimir",
         desc: "La ubicación de 'salir del bucle' cambia el resultado. Si compruebas la condición antes de enviar el número, el 3 no llegará a mostrarse.",
-        goal: "🎯 Reto: En 'repetir 5 veces': suma 1 a 'contador'. Si (contador = 3), sal del bucle. Si no se detiene, envía el número (1, 2).",
+        goal: "Reto: En 'repetir 5 veces': suma 1 a 'contador'. Si (contador = 3), sal del bucle. Si no se detiene, envía el número (1, 2).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Lógica", "Salida"],
           bloques: [
@@ -564,7 +564,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Saltar un número con continue",
         desc: "El bloque 'continuar con la siguiente iteración' (continue) no detiene todo el bucle. Solo salta las instrucciones restantes de esa vuelta y pasa a la siguiente.",
-        goal: "🎯 Reto: Del 1 al 5, salta el número 3 usando 'continuar'. Resultado esperado: 1, 2, 4, 5.",
+        goal: "Reto: Del 1 al 5, salta el número 3 usando 'continuar'. Resultado esperado: 1, 2, 4, 5.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Lógica", "Salida"],
           bloques: [
@@ -591,7 +591,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Imprimir solo impares (saltar pares)",
         desc: "El residuo de una división permite reconocer números pares e impares. Si el residuo al dividir entre 2 es 0, el número es par y podemos saltarlo con 'continuar'.",
-        goal: "🎯 Reto: Del 1 al 6, salta los pares (residuo de dividir entre 2 = 0). Resultado esperado: 1, 3, 5.",
+        goal: "Reto: Del 1 al 6, salta los pares (residuo de dividir entre 2 = 0). Resultado esperado: 1, 3, 5.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Lógica", "Salida"],
           bloques: [
@@ -618,7 +618,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Imprimir solo pares (saltar impares)",
         desc: "Ahora haremos lo contrario: si el residuo al dividir entre 2 es 1, el número es impar y debemos saltarlo con 'continuar'.",
-        goal: "🎯 Reto: Del 1 al 6, salta los impares (residuo de dividir entre 2 = 1). Resultado esperado: 2, 4, 6.",
+        goal: "Reto: Del 1 al 6, salta los impares (residuo de dividir entre 2 = 1). Resultado esperado: 2, 4, 6.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Lógica", "Salida"],
           bloques: [
@@ -645,7 +645,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Detener al alcanzar energía mínima",
         desc: "En un robot, si la batería baja demasiado durante una tarea, es importante detener la repetición para evitar que siga consumiendo energía.",
-        goal: "🎯 Reto: Inicia 'energia' = 50. Repite 10 veces: resta 10 a 'energia'. Si (energia = 20), sal del bucle. Envía 'energia' (20).",
+        goal: "Reto: Inicia 'energia' = 50. Repite 10 veces: resta 10 a 'energia'. Si (energia = 20), sal del bucle. Envía 'energia' (20).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Lógica", "Salida"],
           bloques: [
@@ -671,7 +671,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Buscar primer múltiplo de 4",
         desc: "Recorre los números desde 1 y utiliza 'salir del bucle' cuando encuentres el primer número divisible entre 4.",
-        goal: "🎯 Reto: En 'repetir 10 veces', suma 1 a 'contador'. Si el residuo de dividir entre 4 es 0, envía 'contador' y sal del bucle (4).",
+        goal: "Reto: En 'repetir 10 veces', suma 1 a 'contador'. Si el residuo de dividir entre 4 es 0, envía 'contador' y sal del bucle (4).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Lógica", "Salida"],
           bloques: [
@@ -698,7 +698,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Saltar múltiplos de 3",
         desc: "Utiliza 'continuar' para evitar mostrar los números que son múltiplos de 3.",
-        goal: "🎯 Reto: Del 1 al 5, salta los múltiplos de 3 (residuo de dividir entre 3 = 0). Resultado esperado: 1, 2, 4, 5.",
+        goal: "Reto: Del 1 al 5, salta los múltiplos de 3 (residuo de dividir entre 3 = 0). Resultado esperado: 1, 2, 4, 5.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Lógica", "Salida"],
           bloques: [
@@ -725,7 +725,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Salir al superar una suma",
         desc: "Un acumulador puede utilizarse junto con 'salir del bucle' para detener una repetición cuando la suma alcanza un valor determinado.",
-        goal: "🎯 Reto: Inicia 'suma' = 0 y 'contador' = 0. Repite 10 veces: contador += 1, suma += contador. Si (suma ≥ 6), sal del bucle. Envía 'suma' (6).",
+        goal: "Reto: Inicia 'suma' = 0 y 'contador' = 0. Repite 10 veces: contador += 1, suma += contador. Si (suma ≥ 6), sal del bucle. Envía 'suma' (6).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Lógica", "Salida"],
           bloques: [
@@ -753,7 +753,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Aviso de parada",
         desc: "Combina un contador, un bucle con freno de emergencia y un mensaje final que se mostrará después de salir del bucle.",
-        goal: "🎯 Reto: Del 1 al 5, envía cada número, pero si (contador = 2), sal del bucle. Fuera del bucle envía 'STOP'.",
+        goal: "Reto: Del 1 al 5, envía cada número, pero si (contador = 2), sal del bucle. Fuera del bucle envía 'STOP'.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Lógica", "Salida", "Texto"],
           bloques: [
