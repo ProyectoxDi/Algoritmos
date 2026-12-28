@@ -198,7 +198,7 @@
 
       <div id="statusMsg" class="status-box" role="status" aria-live="polite" aria-atomic="true">
         <span>
-          Construye tu programa con bloques y pulsa ▶ para probarlo.
+          Construye tu programa con bloques y pulsa Ejecutar para probarlo.
         </span>
       </div>
 
@@ -220,7 +220,7 @@
       init: function() {
 
         this.appendDummyInput()
-          .appendField('📝 nota:')
+          .appendField('Nota:')
           .appendField(
             new Blockly.FieldTextInput(
               'Explica tu algoritmo aquí...'
@@ -440,7 +440,7 @@
         nombre: 'Salida',
         color: '#0ea5e9',
         xml: `
-          <label text="── 🚀 SALIDA Y ACCIONES ──" web-class="nb-flyout-label"></label>
+          <label text="SALIDA Y ACCIONES" web-class="nb-flyout-label"></label>
           <block type="nb_enviar"></block>
           <block type="nb_accion"></block>
           <block type="nb_separador"></block>
@@ -452,7 +452,7 @@
         nombre: 'Texto',
         color: '#8DB08D',
         xml: `
-          <label text="── 💬 TEXTO Y CADENAS ──" web-class="nb-flyout-label"></label>
+          <label text="TEXTO Y CADENAS" web-class="nb-flyout-label"></label>
           <block type="text"><field name="TEXT">Hola Neurobot</field></block>
           <block type="text_join"></block>
           <block type="text_length"></block>
@@ -467,7 +467,7 @@
         nombre: 'Cálculos',
         color: '#6366f1',
         xml: `
-          <label text="── 🔢 MATEMÁTICAS ──" web-class="nb-flyout-label"></label>
+          <label text="MATEMÁTICAS" web-class="nb-flyout-label"></label>
           <block type="math_number"><field name="NUM">10</field></block>
           <block type="math_arithmetic"></block>
           <block type="math_single"></block>
@@ -494,7 +494,7 @@
         nombre: 'Memoria',
         color: '#ec4899',
         xml: `
-          <label text="── 💾 VARIABLES Y MEMORIA ──" web-class="nb-flyout-label"></label>
+          <label text="VARIABLES Y MEMORIA" web-class="nb-flyout-label"></label>
           <block type="nb_guardar_var"></block>
           <block type="nb_sumar_var"></block>
           <block type="nb_leer_var"></block>
@@ -506,7 +506,7 @@
         nombre: 'Lógica',
         color: '#8D9EB0',
         xml: `
-          <label text="── 🔀 CONDICIONALES Y LÓGICA ──" web-class="nb-flyout-label"></label>
+          <label text="CONDICIONALES Y LÓGICA" web-class="nb-flyout-label"></label>
           <block type="controls_if"></block>
           <block type="controls_if">
             <mutation else="1"></mutation>
@@ -525,7 +525,7 @@
         nombre: 'Bucles',
         color: '#22c55e',
         xml: `
-          <label text="── 🔁 BUCLES E ITERACIÓN ──" web-class="nb-flyout-label"></label>
+          <label text="BUCLES E ITERACIÓN" web-class="nb-flyout-label"></label>
           <block type="controls_repeat_ext">
             <value name="TIMES">
               <shadow type="math_number">
@@ -560,7 +560,7 @@
         nombre: 'Listas',
         color: '#a855f7',
         xml: `
-          <label text="── 📚 LISTAS Y ARREGLOS ──" web-class="nb-flyout-label"></label>
+          <label text="LISTAS Y ARREGLOS" web-class="nb-flyout-label"></label>
           <block type="lists_create_with"></block>
           <block type="lists_length"></block>
           <block type="lists_isEmpty"></block>
@@ -576,7 +576,7 @@
         nombre: 'Notas',
         color: '#64748b',
         xml: `
-          <label text="── 📝 NOTAS Y COMENTARIOS ──" web-class="nb-flyout-label"></label>
+          <label text="NOTAS Y COMENTARIOS" web-class="nb-flyout-label"></label>
           <block type="nb_comentario"></block>
         `
       }
@@ -1516,7 +1516,7 @@
       }
 
       sel.innerHTML = TEMAS.map((tema, idx) =>
-        `<option value="${idx}" ${temaDesbloqueado(idx) ? '' : 'disabled'}>${tema.id}. ${escaparHtml(tema.nombre)}${temaDesbloqueado(idx) ? '' : ' · 🔒 Bloqueado'}</option>`
+        `<option value="${idx}" ${temaDesbloqueado(idx) ? '' : 'disabled'}>${tema.id}. ${escaparHtml(tema.nombre)}${temaDesbloqueado(idx) ? '' : ' · Bloqueado'}</option>`
       ).join('');
       sel.value = String(temaActual);
 
@@ -1551,7 +1551,7 @@
         btn.className =
           `level-pill ${idx === nivelActual ? 'active' : ''} ${isDone ? 'completed' : ''} ${isUnlocked ? '' : 'locked'}`;
 
-        btn.textContent = isUnlocked ? niv.numero : '🔒';
+        btn.textContent = isUnlocked ? niv.numero : '—';
         btn.title = isUnlocked ? niv.title : 'Completa el reto anterior para desbloquear este nivel';
         btn.setAttribute('aria-label', isUnlocked ? 'Nivel ' + niv.numero + (isDone ? ', completado' : '') : 'Nivel ' + niv.numero + ', bloqueado');
         btn.disabled = !isUnlocked;
@@ -1583,7 +1583,7 @@
         document.getElementById('topicSelect').value = String(temaActual);
         const statusEl = document.getElementById('statusMsg');
         statusEl.className = 'status-box';
-        statusEl.textContent = '🔒 Completa todos los retos del tema anterior para desbloquear este tema.';
+        statusEl.textContent = 'Tema bloqueado: completa los retos del tema anterior para desbloquearlo.';
         return;
       }
 
@@ -1610,7 +1610,7 @@
       if (!nivelDesbloqueado(temaActual, nIdx)) {
         const statusEl = document.getElementById('statusMsg');
         statusEl.className = 'status-box';
-        statusEl.textContent = '🔒 Este reto está bloqueado. Completa primero el reto anterior.';
+        statusEl.textContent = 'Reto bloqueado: completa primero el reto anterior.';
         renderLevelPills();
         return;
       }
@@ -1645,7 +1645,7 @@
       statusEl.className = 'status-box';
 
       statusEl.innerHTML =
-        '<span>Construye tu programa con bloques y pulsa ▶ para probarlo.</span>';
+        '<span>Construye tu programa con bloques y pulsa Ejecutar para probarlo.</span>';
 
       workspace.clear();
 
@@ -1727,49 +1727,41 @@
     const AYUDA_CATEGORIAS = {
 
       'Salida': {
-        icono: '🚀',
         uso: 'Sirve para mostrar mensajes, resultados o acciones de Neurobot.',
         ejemplo: 'Enviar un saludo, mostrar un número o indicar AVANZAR.'
       },
 
       'Texto': {
-        icono: '💬',
         uso: 'Sirve para escribir, unir, contar o cambiar palabras y frases.',
         ejemplo: 'Crear “Hola”, unir dos palabras o contar sus letras.'
       },
 
       'Cálculos': {
-        icono: '🔢',
         uso: 'Sirve para trabajar con números y realizar operaciones.',
         ejemplo: 'Sumar, restar, multiplicar, dividir o hallar un residuo.'
       },
 
       'Memoria': {
-        icono: '💾',
         uso: 'Sirve para guardar un dato y volver a utilizarlo más adelante.',
         ejemplo: 'Guardar un contador, una suma o un resultado.'
       },
 
       'Lógica': {
-        icono: '🔀',
         uso: 'Sirve para comparar datos y tomar decisiones.',
         ejemplo: 'Comprobar si un número es mayor o si un sensor detecta algo.'
       },
 
       'Bucles': {
-        icono: '🔁',
         uso: 'Sirve para repetir instrucciones sin colocar el mismo bloque muchas veces.',
         ejemplo: 'Repetir cinco pasos o contar desde 1 hasta 5.'
       },
 
       'Listas': {
-        icono: '📚',
         uso: 'Sirve para guardar varios datos en un solo grupo y trabajar con ellos.',
         ejemplo: 'Crear una lista, leer un elemento u ordenar sus datos.'
       },
 
       'Notas': {
-        icono: '📝',
         uso: 'Sirve para escribir una explicación dentro del programa. No genera una salida.',
         ejemplo: 'Dejar una nota para recordar qué hace una parte del algoritmo.'
       }
@@ -2002,11 +1994,7 @@
           return `
             <li class="hint-category-item">
 
-              <span class="hint-category-icon">
-                ${info.icono}
-              </span>
-
-              <div>
+<div>
                 <strong>
                   ${index + 1}. ${escaparHtml(categoria)}
                 </strong>
@@ -2029,7 +2017,7 @@
           ? `
             <section class="hint-card">
 
-              <h3>🧱 3. Bloques que vas a utilizar</h3>
+              <h3>3. Bloques que vas a utilizar</h3>
 
               <p class="hint-intro">
                 Busca estos bloques por su nombre. La flecha indica en qué categoría se encuentran.
@@ -2049,7 +2037,7 @@
           : `
             <section class="hint-card">
 
-              <h3>🧱 3. Elige los bloques</h3>
+              <h3>3. Elige los bloques</h3>
 
               <p>
                 Abre las categorías recomendadas y busca los bloques que permitan cumplir la meta. Lee el nombre de cada bloque antes de arrastrarlo.
@@ -2098,11 +2086,11 @@
 
             <div class="hint-welcome">
 
-              <span class="hint-welcome-icon">🧭</span>
+              
 
               <div>
 
-                <strong>¡Vamos paso a paso!</strong>
+                <strong>Vamos paso a paso</strong>
 
                 <p>
                   No tienes que resolverlo todo de memoria. Lee una indicación, realiza ese paso y continúa con el siguiente.
@@ -2130,7 +2118,7 @@
 
             <section class="hint-card">
 
-              <h3>🧩 2. Categorías recomendadas</h3>
+              <h3>2. Categorías recomendadas</h3>
 
               <p class="hint-intro">
                 Estas son las secciones que debes revisar. Cada una contiene bloques para una tarea diferente.
@@ -2148,7 +2136,7 @@
 
             <section class="hint-card hint-guide-card">
 
-              <h3>🪜 4. Guía para resolver el reto</h3>
+              <h3>4. Guía para resolver el reto</h3>
 
               <p class="hint-intro">
                 Sigue las indicaciones en orden. Cuando termines una, continúa con la siguiente.
@@ -2163,7 +2151,7 @@
 
             <section class="hint-card hint-tip-card">
 
-              <h3>✨ 5. Consejo de Neurobot</h3>
+              <h3>5. Consejo de Neurobot</h3>
 
               <p>${escaparHtml(consejo)}</p>
 
@@ -2209,7 +2197,7 @@
           <div class="memory-panel">
 
             <div class="memory-title">
-              💾 Estado final de la memoria
+              Estado final de la memoria
             </div>
 
             <div class="memory-grid">
@@ -2477,17 +2465,17 @@
           renderLevelPills();
           statusEl.className = 'status-box success';
           if (nivelActual < tema.niveles.length - 1) {
-            statusEl.innerHTML = '<span>✅ ¡Nivel ' + niv.numero + ' completado!</span>' +
+            statusEl.innerHTML = '<span>Nivel ' + niv.numero + ' completado</span>' +
               '<button class="next-btn" onclick="cargarNivel(' + (nivelActual + 1) + ')">Siguiente nivel →</button>';
           } else if (temaActual < TEMAS.length - 1) {
-            statusEl.innerHTML = '<span>🏆 ¡Tema ' + (temaActual + 1) + ' completado!</span>' +
+            statusEl.innerHTML = '<span>Tema ' + (temaActual + 1) + ' completado</span>' +
               '<button class="next-btn" onclick="cambiarTema(' + (temaActual + 1) + ')">Siguiente tema →</button>';
           } else {
-            statusEl.textContent = '🎉 ¡Completaste los ' + TOTAL_NIVELES + ' niveles disponibles de Neurobot!';
+            statusEl.textContent = 'Completaste los ' + TOTAL_NIVELES + ' niveles disponibles de Neurobot.';
           }
         } else {
           ultimoEstado = 'error'; statusEl.className = 'status-box error';
-          statusEl.textContent = '❌ El resultado aún no coincide con el reto. Revisa tus bloques.';
+          statusEl.textContent = 'El resultado aún no coincide con el reto. Revisa tus bloques.';
         }
         renderSalidas();
       };
