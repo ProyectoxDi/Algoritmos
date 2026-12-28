@@ -1988,3 +1988,58 @@ select.nav-select {
 .robot-avatar.mood-alert {
   border-color: var(--error);
 }
+
+
+/* Contraste de controles y etiquetas sin alterar la identidad del workspace. */
+:root[data-theme="dark"] {
+  --theme-toggle-bg: #232325;
+  --theme-toggle-text: #ededed;
+}
+:root[data-theme="light"] {
+  --muted: #625b50;
+  --theme-toggle-bg: #efe9df;
+  --theme-toggle-text: #1f1b16;
+}
+.nav-back-btn {
+  min-height: 36px;
+  padding: 7px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.nav-back-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border);
+}
+.export-btn {
+  background: var(--surface-raised);
+  color: var(--text);
+  border-color: var(--border);
+}
+.scratch-cat-btn .scratch-label {
+  color: var(--text-soft);
+}
+.scratch-cat-btn.locked {
+  opacity: 1;
+  filter: none;
+}
+.scratch-cat-btn.locked .scratch-label {
+  color: var(--muted);
+}
+.scratch-cat-btn.locked .scratch-dot {
+  opacity: 0.72;
+}
+/* El fondo Blockly y su mapa de puntos son parte del lenguaje visual del producto. */
+.blocklyMainBackground {
+  fill: var(--workspace-bg) !important;
+}
+.blocklyGridPattern circle,
+.blocklyGridPattern line,
+.blocklyGridPattern path {
+  opacity: 0.5 !important;
+  fill-opacity: 0.5 !important;
+}
