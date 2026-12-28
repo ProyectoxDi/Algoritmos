@@ -65,25 +65,6 @@ async function auditBlocklyGrid(page) {
 }
 
 (async () => {
-      const results = await axe.run(document, {
-        runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
-        // El SVG interno de Blockly se mantiene fuera del alcance de esta auditoría.
-        exclude: [["#blocklyDiv"]]
-      });
-      return results.violations.map(v => ({
-        id: v.id,
-        impact: v.impact,
-        nodes: v.nodes.length,
-        summary: v.help,
-        samples: v.nodes.slice(0, 4).map(node => ({ target: node.target, summary: node.failureSummary }))
-      }));
-    });
-    if (audit.length) violations.push({ theme, violations: audit });
-  }
-  return violations;
-}
-
-(async () => {
   const root = path.resolve(__dirname, "..");
   const server = spawn("python3", ["-m", "http.server", "4173", "--bind", "127.0.0.1"], {
     cwd: root, stdio: "ignore"
