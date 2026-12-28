@@ -73,9 +73,14 @@ async function auditContrast(page) {
             resultLive: document.querySelector("#resultContainer")?.getAttribute("aria-live"),
             statusRole: document.querySelector("#statusMsg")?.getAttribute("role"),
             blocklyLabel: document.querySelector("#blocklyDiv")?.getAttribute("aria-label"),
+            gridPattern: !!document.querySelector("#blocklyDiv .blocklyGridPattern"),
+            workspaceBackground: getComputedStyle(document.querySelector("#blocklyDiv .blocklyMainBackground")).fill,
             reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches
           }));
           if (course.scrollWidth > course.width + 2) failures.push({ browser: name, viewport, issue: "desbordamiento horizontal en curso", course });
+          if (!course.gridPattern || !course.workspaceBackground || course.workspaceBackground === "none") {
+            failures.push({ browser: name, viewport, issue: "la cuadrícula o el fondo del workspace Blockly no se conservan", course });
+          }
           if (course.resultLive !== "polite" || course.statusRole !== "status" || !course.blocklyLabel) {
             failures.push({ browser: name, viewport, issue: "semántica accesible de resultados/Blockly incompleta", course });
           }
