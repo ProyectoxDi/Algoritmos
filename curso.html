@@ -39,7 +39,7 @@
     <div class="info-top-row">
 
       <div class="brand">
-        <h1>🤖 Neurobot</h1>
+        <h1>Neurobot</h1>
         <span class="badge" id="levelBadge">Cargando tema...</span>
       </div>
 
@@ -75,7 +75,7 @@
       <div class="lesson-text">
         <strong id="levelTitle">Título del nivel</strong>
         <p id="levelDesc">Descripción de la lección...</p>
-        <span class="goal" id="levelGoal">🎯 Reto: ...</span>
+        <span class="goal" id="levelGoal">Reto: ...</span>
       </div>
     </div>
   </header>
@@ -109,23 +109,11 @@
           <button
             type="button"
             id="btnDescargarPNG"
+            class="export-btn"
             onclick="descargarProgramaPNG()"
             title="Descargar el programa construido como imagen PNG"
-            style="
-              padding:7px 11px;
-              border:1px solid #0ea5e9;
-              border-radius:7px;
-              background:#075985;
-              color:#ffffff;
-              font-size:0.76rem;
-              font-weight:700;
-              cursor:pointer;
-              white-space:nowrap;
-              transition:background 0.15s, opacity 0.15s;
-            "
-          >
-            📷 Descargar PNG
-          </button>
+            aria-label="Descargar PNG"
+          >Descargar PNG</button>
 
         </div>
       </div>
@@ -159,7 +147,7 @@
             onclick="ejecutarCodigo()"
             title="Ejecutar algoritmo"
             aria-label="Ejecutar algoritmo"
-          >▶</button>
+          >Ejecutar</button>
 
           <button
             type="button"
@@ -167,7 +155,7 @@
             onclick="limpiarWorkspace()"
             title="Limpiar el área de programación"
             aria-label="Limpiar bloques"
-          >🗑</button>
+          >Limpiar</button>
 
         </div>
 
@@ -1066,7 +1054,7 @@
       try {
 
         boton.disabled = true;
-        boton.innerHTML = '⏳ Generando PNG...';
+        boton.innerHTML = 'Generando PNG…';
         boton.style.opacity = '0.7';
         boton.style.cursor = 'wait';
 
@@ -2287,7 +2275,7 @@
 
             <div class="robot-stage">
 
-              <div class="robot-avatar">🤖</div>
+              <div class="robot-avatar" aria-hidden="true">N</div>
 
               <span class="robot-status-pill">
                 En espera
@@ -2321,7 +2309,7 @@
           listaStr.some(x => x.includes('PULSO'));
 
 
-        let emoji = '🤖';
+        let avatarMark = 'N';
         let estadoTxt = 'Ejecutado';
 
         const clases = ['robot-avatar'];
@@ -2329,13 +2317,13 @@
 
         if (ultimoEstado === 'success') {
 
-          emoji = '🥳';
+          avatarMark = 'N';
           estadoTxt = '¡Reto superado!';
           clases.push('mood-success');
 
         } else if (ultimoEstado === 'error') {
 
-          emoji = '😕';
+          avatarMark = 'N';
           estadoTxt = 'Aún no coincide';
           clases.push('mood-error');
 
@@ -2391,7 +2379,7 @@
           <div class="robot-stage">
 
             <div class="${clases.join(' ')}">
-              ${emoji}
+              ${avatarMark}
             </div>
 
             <span class="robot-status-pill">
