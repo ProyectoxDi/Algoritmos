@@ -94,6 +94,6 @@ Se identificó la causa de la cuadrícula invisible: dos reglas CSS asignaban un
 
 La prueba de compatibilidad se amplía para verificar, en tema claro y oscuro, que el fondo principal conserve un `fill` de tipo URL, que existan marcas y que tengan pintura visible. Esta verificación se ejecuta en Chromium, Firefox y WebKit en los tres tamaños de pantalla habituales.
 
-Se retirarán los prefijos decorativos de diana de las metas de los diez temarios. También se eliminará el pictograma de la etiqueta del bloque de nota en las instrucciones, dejando el nombre textual `Nota:` para que coincida con el bloque real. No se alteran las metas, resultados esperados, secuencias, requisitos ni ejemplos algorítmicos.
+Se retiraron los prefijos decorativos de diana de las metas de los diez temarios. También se eliminó el pictograma de la etiqueta del bloque de nota en las instrucciones, dejando el nombre textual `Nota:` para que coincida con el bloque real. No se alteran las metas, resultados esperados, secuencias, requisitos ni ejemplos algorítmicos.
 
 **Estado:** corrección de CSS y prueba incorporadas en esta revisión; pendiente la nueva ejecución CI. La aprobación anterior corresponde al commit previo y no valida estos cambios.
