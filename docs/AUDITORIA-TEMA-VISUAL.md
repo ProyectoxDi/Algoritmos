@@ -61,3 +61,12 @@ Estos cálculos cubren los tokens sobre sus superficies base; no sustituyen el a
 `tests/accessibility-compat.cjs` ahora ejecuta axe-core con la regla de contraste habilitada, en portada y curso, tanto en tema oscuro como claro, para Chromium, Firefox y WebKit y tres tamaños de pantalla. El SVG interno de Blockly permanece excluido y requiere auditoría independiente.
 
 **Estado:** cambios incorporados en la rama. CI del commit actual aún en ejecución; no se declara aprobada la nueva puerta de contraste hasta que termine.
+
+
+### Tercera revisión — contraste de controles y preservación del workspace
+
+La ejecución del workflow 52361331167 terminó con el smoke test Chromium aprobado y la auditoría axe fallida. Las muestras señalaron contraste insuficiente en el selector de tema, el botón de retorno, la descarga PNG y las etiquetas de categorías. Se corrigieron las superficies y colores de esos controles con tokens explícitos para ambos temas; las categorías bloqueadas ya no reducen la opacidad de toda la etiqueta, por lo que el texto sigue siendo legible y los puntos de color permanecen distinguibles.
+
+**Regla funcional del espacio de programación:** se conserva expresamente el fondo Blockly (.blocklyMainBackground), el patrón de cuadrícula/puntos (.blocklyGridPattern) y los colores semánticos de bloques y categorías. La corrección de contraste no sustituye el fondo por una superficie lisa ni modifica los bloques. El test de compatibilidad ahora comprueba que el patrón de cuadrícula existe y que Blockly mantiene un fondo renderizable.
+
+**Estado:** correcciones preparadas en la rama; requieren una nueva ejecución completa de CI. La auditoría axe no se considera aprobada hasta que ese workflow finalice correctamente. El SVG interno de Blockly continúa pendiente de una auditoría especializada independiente.
