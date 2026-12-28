@@ -62,6 +62,8 @@ async function auditContrast(page) {
           }));
           if (home.scrollWidth > home.width + 2) failures.push({ browser: name, viewport, issue: "desbordamiento horizontal en portada", home });
           if (!home.themeButton || home.mainCount !== 1) failures.push({ browser: name, viewport, issue: "estructura de portada incompleta", home });
+          const homeAxeViolations = await auditContrast(page);
+          if (homeAxeViolations.length) failures.push({ browser: name, viewport, issue: "axe-core en portada", violations: homeAxeViolations });
 
           await page.goto("http://127.0.0.1:4173/curso.html?tema=1", { waitUntil: "networkidle" });
           await page.waitForSelector("#blocklyDiv .blocklySvg", { timeout: 30000 });
@@ -78,8 +80,8 @@ async function auditContrast(page) {
             failures.push({ browser: name, viewport, issue: "semántica accesible de resultados/Blockly incompleta", course });
           }
 
-          const homeAxeViolations = await auditContrast(page);
-          if (homeAxeViolations.length) failures.push({ browser: name, viewport, issue: "axe-core en portada", violations: homeAxeViolations });
+          const courseAxeViolations = await auditContrast(page);
+          if (courseAxeViolations.length) failures.push({ browser: name, viewport, issue: "axe-core en curso", violations: courseAxeViolations });
 
           await page.keyboard.press("Tab");
           const focus = await page.evaluate(() => {
