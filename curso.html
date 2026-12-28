@@ -688,15 +688,15 @@
     // evidencias de retos superados. Nunca se utiliza como control de seguridad.
     const PROGRESS_STORAGE_KEY = 'neurobot-progress-v1';
 
+    // Los temas son independientes: el avance en uno no bloquea los demás.
     function temaDesbloqueado(indiceTema) {
-      if (indiceTema === 0) return true;
-      const anterior = TEMAS[indiceTema - 1];
-      return !!anterior && anterior.niveles.every(niv => completados.has(niv.key));
+      return Number.isInteger(indiceTema) && indiceTema >= 0 && indiceTema < TEMAS.length;
     }
 
+    // Dentro de cada tema, los retos mantienen su secuencia.
     function nivelDesbloqueado(indiceTema, indiceNivel) {
       const tema = TEMAS[indiceTema];
-      if (!tema || !temaDesbloqueado(indiceTema) || indiceNivel < 0 || indiceNivel >= tema.niveles.length) return false;
+      if (!tema || indiceNivel < 0 || indiceNivel >= tema.niveles.length) return false;
       return indiceNivel === 0 || completados.has(tema.niveles[indiceNivel - 1].key);
     }
 
@@ -719,17 +719,13 @@
         guardados = new Set();
       }
 
-      // Normaliza a una secuencia continua: no conserva retos posteriores
-      // si falta un prerrequisito anterior.
+      // Normaliza la secuencia dentro de cada tema, sin dependencia entre temas.
       completados.clear();
-      for (let t = 0; t < TEMAS.length; t++) {
-        const tema = TEMAS[t];
-        if (t > 0 && !TEMAS[t - 1].niveles.every(niv => completados.has(niv.key))) break;
+      for (const tema of TEMAS) {
         for (const niv of tema.niveles) {
           if (!guardados.has(niv.key)) break;
           completados.add(niv.key);
         }
-        if (!tema.niveles.every(niv => completados.has(niv.key))) break;
       }
     }
 
@@ -1579,16 +1575,9 @@
         return;
       }
 
-      if (!temaDesbloqueado(tIdx)) {
-        document.getElementById('topicSelect').value = String(temaActual);
-        const statusEl = document.getElementById('statusMsg');
-        statusEl.className = 'status-box';
-        statusEl.textContent = 'Tema bloqueado: completa los retos del tema anterior para desbloquearlo.';
-        return;
-      }
-
       temaActual = tIdx;
-      nivelActual = primerNivelDisponible(tIdx);
+      // Cada entrada a un tema comienza siempre en su Reto 1.
+      nivelActual = 0;
 
       nivelSeleccionado = obtenerNivelDeTema(
         Number(TEMAS[temaActual].id)
@@ -1693,13 +1682,10 @@
 
       const nivel = obtenerNivelSeleccionado();
 
-      const destino = new URL(
-        'index.html',
-        window.location.href
-      );
-
+      const destino = new URL('index.html', window.location.href);
       destino.searchParams.set('nivel', nivel);
       destino.searchParams.set('mostrarTemas', '1');
+      destino.searchParams.set('tema', String(TEMAS[temaActual]?.id ?? ''));
 
       window.location.href = destino.toString();
 
@@ -2527,16 +2513,13 @@
 
 
       temaActual = obtenerIndiceTemaInicial();
-      if (!temaDesbloqueado(temaActual)) {
-        temaActual = TEMAS.findIndex((tema, idx) => temaDesbloqueado(idx));
-        if (temaActual < 0) temaActual = 0;
-      }
 
       nivelSeleccionado = obtenerNivelDeTema(
         Number(TEMAS[temaActual].id)
       );
 
-      cargarNivel(primerNivelDisponible(temaActual));
+      // La entrada directa o desde el catálogo siempre inicia en el Reto 1.
+      cargarNivel(0);
 
 
       console.info('NEUROBOT iniciado correctamente.');
