@@ -67,12 +67,12 @@ Se añadió un banco reproducible en Chromium con tres cargas representativas (a
 **Implementación incorporada en la rama de trabajo:**
 
 - La secuencia de retos es progresiva dentro de cada tema: el primer reto está disponible y cada reto posterior se habilita al superar el anterior.
-- Los temas también avanzan en secuencia: un tema nuevo se habilita cuando se han superado todos los retos del tema anterior.
+- El acceso a los temas es independiente. La secuencia de retos se aplica dentro de cada tema y no depende del avance en otros temas.
 - Los retos ya superados permanecen accesibles para repaso.
 - El progreso se conserva en el navegador mediante `localStorage`, con versión de esquema y normalización de la secuencia. Si el almacenamiento no está disponible, el curso sigue funcionando durante la sesión.
 - Las categorías de bloques visibles se derivan de `pista.categorias` del reto actual. Si un reto no contiene esa metadata, se mantiene el catálogo completo para no bloquearlo por ausencia de datos.
 - Antes de ejecutar, se comprueba que todos los tipos de bloque del workspace pertenezcan a las categorías disponibles en el reto. Esto también rechaza bloques de categorías no desbloqueadas que se hayan introducido en el workspace mediante XML.
-- Se añadieron pruebas de navegador para el desbloqueo inicial, la aprobación del primer reto, persistencia tras recarga, bloqueo de retos/temas posteriores y rechazo de un bloque no disponible introducido por XML.
+- Se añadieron pruebas de navegador para el desbloqueo inicial, la aprobación del primer reto, persistencia tras recarga, bloqueo de retos posteriores dentro del tema y rechazo de un bloque no disponible introducido por XML.
 
 **Alcance y límites deliberados:**
 
