@@ -3,6 +3,33 @@ const axePath = require.resolve("axe-core");
 const { spawn } = require("node:child_process");
 const path = require("node:path");
 
+
+async function auditContrast(page) {
+  await page.addScriptTag({ path: axePath });
+  const violations = [];
+  for (const theme of ["dark", "light"]) {
+    await page.evaluate(value => {
+      if (window.NeurobotTheme) window.NeurobotTheme.setTheme(value, false);
+    }, theme);
+    const audit = await page.evaluate(async () => {
+      const results = await axe.run(document, {
+        runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+        // El SVG interno de Blockly se mantiene fuera del alcance de esta auditoría.
+        exclude: [["#blocklyDiv"]]
+      });
+      return results.violations.map(v => ({
+        id: v.id,
+        impact: v.impact,
+        nodes: v.nodes.length,
+        summary: v.help,
+        samples: v.nodes.slice(0, 4).map(node => ({ target: node.target, summary: node.failureSummary }))
+      }));
+    });
+    if (audit.length) violations.push({ theme, violations: audit });
+  }
+  return violations;
+}
+
 (async () => {
   const root = path.resolve(__dirname, "..");
   const server = spawn("python3", ["-m", "http.server", "4173", "--bind", "127.0.0.1"], {
@@ -51,17 +78,8 @@ const path = require("node:path");
             failures.push({ browser: name, viewport, issue: "semántica accesible de resultados/Blockly incompleta", course });
           }
 
-          await page.addScriptTag({ path: axePath });
-          const audit = await page.evaluate(async () => {
-            const results = await axe.run(document, {
-              runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
-              rules: { "color-contrast": { enabled: false } },
-              // Blockly aporta su propio SVG/DOM; se audita el marco de la aplicación.
-              exclude: [["#blocklyDiv"]]
-            });
-            return { violations: results.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, summary: v.help })) };
-          });
-          if (audit.violations.length) failures.push({ browser: name, viewport, issue: "axe-core", violations: audit.violations });
+          const homeAxeViolations = await auditContrast(page);
+          if (homeAxeViolations.length) failures.push({ browser: name, viewport, issue: "axe-core en portada", violations: homeAxeViolations });
 
           await page.keyboard.press("Tab");
           const focus = await page.evaluate(() => {
@@ -70,7 +88,7 @@ const path = require("node:path");
           });
           if (focus.outlineStyle === "none" || focus.outlineWidth === "0px") failures.push({ browser: name, viewport, issue: "foco de teclado no visible", focus });
           if (pageErrors.length) failures.push({ browser: name, viewport, issue: "errores JavaScript", pageErrors });
-          console.log(JSON.stringify({ browser: name, viewport, home, course, axeViolations: audit.violations.length, keyboardFocus: focus }));
+          console.log(JSON.stringify({ browser: name, viewport, home, course, axeViolations: { home: homeAxeViolations.length, course: courseAxeViolations.length }, keyboardFocus: focus }));
           await page.close();
         }
       } finally {
@@ -78,8 +96,8 @@ const path = require("node:path");
       }
     }
     if (failures.length) throw new Error(JSON.stringify(failures, null, 2));
-    console.log("Accesibilidad estructural, foco de teclado y responsive: 9 combinaciones navegador/viewport aprobadas.");
-    console.log("Nota: el contraste de color y el interior SVG de Blockly quedan fuera de esta primera puerta automatizada.");
+    console.log("Accesibilidad estructural, contraste WCAG AA, foco de teclado y responsive: 9 combinaciones navegador/viewport aprobadas en ambos temas.");
+    console.log("Nota: el SVG interno de Blockly queda fuera de esta auditoría axe; sus bloques y colores se conservan.");
   } finally {
     server.kill();
   }
