@@ -2104,3 +2104,32 @@ button:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Ajustes de contraste finales: tokens explícitos por tema. */
+:root[data-theme="dark"] {
+  --text-secondary: #a1a1a6;
+  --text-muted: #85858b;
+  --bg-card: #1c1c1e;
+  --bg-card-hover: #232325;
+  --theme-toggle-bg: #232325;
+  --theme-toggle-text: #ededed;
+}
+:root[data-theme="light"] {
+  --text: #1f1b16;
+  --text-secondary: #5e554a;
+  --text-muted: #625b50;
+  --bg-card: #fdfbf7;
+  --bg-card-hover: #efe9df;
+  --theme-toggle-bg: #efe9df;
+  --theme-toggle-text: #1f1b16;
+}
+.theme-toggle,
+.theme-toggle-floating {
+  background: var(--theme-toggle-bg);
+  color: var(--theme-toggle-text);
+  border-color: var(--border);
+}
+.theme-toggle-floating {
+  color: var(--text);
+}
