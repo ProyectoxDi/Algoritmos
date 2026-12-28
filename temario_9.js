@@ -12,11 +12,11 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Misión 1: Arranque seguro",
         desc: "¡Bienvenido al Proyecto Integrador! Empezaremos encendiendo a Neurobot con un saludo, una nota de documentación y un separador visual.",
-        goal: "🎯 Reto: Agrega una nota (Notas), envía 'NEUROBOT ONLINE' y debajo imprime un 'separador'.",
+        goal: "Reto: Agrega una nota (Notas), envía 'NEUROBOT ONLINE' y debajo imprime un 'separador'.",
         pista: {
           categorias: ["Notas", "Salida", "Texto"],
           bloques: [
-            "Notas → 📝 nota:",
+            "Notas → nota:",
             "Salida → enviar a salida y Texto 'NEUROBOT ONLINE'",
             "Salida → ── imprimir separador ──"
           ],
@@ -33,7 +33,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Misión 2: Chequeo de batería",
         desc: "Antes de salir a explorar, Neurobot revisa su batería. Si está baja, activa el modo AHORRO; si no, modo NORMAL.",
-        goal: "🎯 Reto: Si (sensor batería < 20) ejecuta 'AHORRO', si no 'NORMAL'.",
+        goal: "Reto: Si (sensor batería < 20) ejecuta 'AHORRO', si no 'NORMAL'.",
         pista: {
           categorias: ["Lógica", "Cálculos", "Salida"],
           bloques: [
@@ -53,7 +53,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Misión 3: Patrulla cuadrada",
         desc: "Neurobot patrullará los 4 lados de una zona usando un bucle para caminar en cuadrado.",
-        goal: "🎯 Reto: Repite 4 veces: AVANZAR y GIRAR (8 acciones en total).",
+        goal: "Reto: Repite 4 veces: AVANZAR y GIRAR (8 acciones en total).",
         pista: {
           categorias: ["Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -73,7 +73,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Misión 4: Recarga de emergencia",
         desc: "Simula una recarga automática usando un bucle 'mientras' hasta llenar la batería a 100.",
-        goal: "🎯 Reto: Inicia 'energia' = 20. Mientras (energia < 100): suma 20 a 'energia'. Al final envía 'energia' (100).",
+        goal: "Reto: Inicia 'energia' = 20. Mientras (energia < 100): suma 20 a 'energia'. Al final envía 'energia' (100).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Bucles", "Lógica", "Salida"],
           bloques: [
@@ -95,7 +95,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Misión 5: Diagnóstico de temperatura",
         desc: "Usa una lista de 3 lecturas de temperatura para calcular su promedio.",
-        goal: "🎯 Reto: Guarda [24, 28, 32] en 'a' y envía el promedio de la lista (28).",
+        goal: "Reto: Guarda [24, 28, 32] en 'a' y envía el promedio de la lista (28).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -116,7 +116,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Misión 6: Alerta de pico máximo",
         desc: "Revisa las lecturas de un sensor y encuentra cuál fue el pico más alto.",
-        goal: "🎯 Reto: Guarda [18, 42, 31, 27] en 'a'. Guarda su máximo en 'resultado' y muestra: Max: 42",
+        goal: "Reto: Guarda [18, 42, 31, 27] en 'a'. Guarda su máximo en 'resultado' y muestra: Max: 42",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Texto", "Salida"],
           bloques: [
@@ -137,7 +137,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Misión 7: Decodificar comando",
         desc: "A veces los mensajes llegan con espacios sobrantes y en minúsculas. ¡Límpialo y ponlo en mayúsculas!",
-        goal: "🎯 Reto: Recorta los espacios de '  avanzar  ' y conviértelo a mayúsculas: AVANZAR",
+        goal: "Reto: Recorta los espacios de '  avanzar  ' y conviértelo a mayúsculas: AVANZAR",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -158,7 +158,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Misión 8: Ordenar prioridades",
         desc: "Neurobot recibió una lista de tareas desordenadas. Ordénalas de mayor a menor y envía la más urgente (la primera).",
-        goal: "🎯 Reto: Guarda [2, 9, 5, 7] en 'a'. Ordénala descendente en 'b' y envía el primero de 'b' (9).",
+        goal: "Reto: Guarda [2, 9, 5, 7] en 'a'. Ordénala descendente en 'b' y envía el primero de 'b' (9).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -179,7 +179,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Misión 9: Ruta cifrada",
         desc: "Toma una lista de órdenes, conviértela en un solo mensaje separado por guiones y envíalo a la base.",
-        goal: "🎯 Reto: Guarda ['AVANZAR', 'GIRAR', 'PULSO'] en 'a' y únela con '-' → AVANZAR-GIRAR-PULSO",
+        goal: "Reto: Guarda ['AVANZAR', 'GIRAR', 'PULSO'] en 'a' y únela con '-' → AVANZAR-GIRAR-PULSO",
         pista: {
           categorias: ["Memoria", "Listas", "Texto", "Salida"],
           bloques: [
@@ -198,11 +198,11 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "GRAN FINAL: Misión completada",
         desc: "¡Felicidades! Has completado el Proyecto Integrador de Neurobot. Para celebrar tu logro, programa el saludo final de victoria con una nota, un pulso y el mensaje oficial.",
-        goal: "🎯 Reto: Agrega una nota, ejecuta 'PULSO', imprime un 'separador' y envía 'MISION COMPLETADA'.",
+        goal: "Reto: Agrega una nota, ejecuta 'PULSO', imprime un 'separador' y envía 'MISION COMPLETADA'.",
         pista: {
           categorias: ["Notas", "Salida", "Texto"],
           bloques: [
-            "Notas → 📝 nota:",
+            "Notas → nota:",
             "Salida → acción Neurobot: [PULSO]",
             "Salida → ── imprimir separador ──",
             "Salida → enviar a salida y Texto 'MISION COMPLETADA'"
@@ -231,7 +231,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Palabra en espejo",
         desc: "Puedes invertir cualquier palabra si la separas en lista de letras, la inviertes y la vuelves a unir. ¡Vamos a probarlo con 'ABC'!",
-        goal: "🎯 Reto: Separa 'A,B,C' por ',' en 'a', inviértela en 'b' y únela con '' (texto vacío) → CBA",
+        goal: "Reto: Separa 'A,B,C' por ',' en 'a', inviértela en 'b' y únela con '' (texto vacío) → CBA",
         pista: {
           categorias: ["Memoria", "Listas", "Texto", "Salida"],
           bloques: [
@@ -252,7 +252,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Contar letras de una frase sin espacios",
         desc: "Si tienes dos palabras en variables distintas, puedes unirlas sin espacio y contar el total real de letras.",
-        goal: "🎯 Reto: Guarda 'Hola' en 'a' y 'Bot' en 'b'. Envía la longitud de (a + b) → 7.",
+        goal: "Reto: Guarda 'Hola' en 'a' y 'Bot' en 'b'. Envía la longitud de (a + b) → 7.",
         pista: {
           categorias: ["Memoria", "Texto", "Salida"],
           bloques: [
@@ -273,7 +273,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Verificar extensión .js",
         desc: "Para saber si un archivo es de JavaScript, comprobamos si el texto contiene '.js' usando 'encontrar la primera aparición'.",
-        goal: "🎯 Reto: Guarda 'app.js' en 'a'. Si (encontrar '.js' en leer [a] > 0) envía 'JS OK'.",
+        goal: "Reto: Guarda 'app.js' en 'a'. Si (encontrar '.js' en leer [a] > 0) envía 'JS OK'.",
         pista: {
           categorias: ["Memoria", "Lógica", "Texto", "Cálculos", "Salida"],
           bloques: [
@@ -294,7 +294,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Armar código de producto",
         desc: "Las tiendas crean códigos uniendo una categoría en mayúsculas, un guion y un número.",
-        goal: "🎯 Reto: Une 'rob' a MAYÚSCULAS, '-' y '101' → ROB-101",
+        goal: "Reto: Une 'rob' a MAYÚSCULAS, '-' y '101' → ROB-101",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -315,7 +315,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Ocultar parte de un código",
         desc: "Por seguridad, muchos sistemas solo muestran los últimos 3 dígitos de una clave.",
-        goal: "🎯 Reto: De '987654', obtén desde #4 hasta 'la última letra' y envíalo (654).",
+        goal: "Reto: De '987654', obtén desde #4 hasta 'la última letra' y envíalo (654).",
         pista: {
           categorias: ["Salida", "Texto", "Cálculos"],
           bloques: [
@@ -335,7 +335,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Detectar palíndromo de 3 letras",
         desc: "Un palíndromo es una palabra que se lee igual al derecho y al revés (como 'oso' o 'ana'). Basta comparar la primera letra con la última.",
-        goal: "🎯 Reto: Guarda 'oso' en 'a'. Si (primera letra = última letra) envía 'PALINDROMO'.",
+        goal: "Reto: Guarda 'oso' en 'a'. Si (primera letra = última letra) envía 'PALINDROMO'.",
         pista: {
           categorias: ["Memoria", "Lógica", "Texto", "Salida"],
           bloques: [
@@ -356,7 +356,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Separar y ordenar palabras",
         desc: "Recibe una lista de frutas separadas por comas, ordénala alfabéticamente y muestra la primera.",
-        goal: "🎯 Reto: Separa 'uva,pera,fresa' por ',' en 'a', ordénala alfabético ascendente en 'b' y envía el primero (fresa).",
+        goal: "Reto: Separa 'uva,pera,fresa' por ',' en 'a', ordénala alfabético ascendente en 'b' y envía el primero (fresa).",
         pista: {
           categorias: ["Memoria", "Listas", "Texto", "Salida"],
           bloques: [
@@ -377,7 +377,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Validar contraseña mínima",
         desc: "Un sistema seguro exige contraseñas de al menos 8 letras.",
-        goal: "🎯 Reto: Guarda 'clave123' en 'a'. Si (longitud de a ≥ 8) envía 'SEGURA', si no 'CORTA'.",
+        goal: "Reto: Guarda 'clave123' en 'a'. Si (longitud de a ≥ 8) envía 'SEGURA', si no 'CORTA'.",
         pista: {
           categorias: ["Memoria", "Lógica", "Texto", "Cálculos", "Salida"],
           bloques: [
@@ -398,7 +398,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Comparar longitudes de dos palabras",
         desc: "Descubre cuál de dos palabras es más larga comparando sus longitudes.",
-        goal: "🎯 Reto: Guarda 'Sol' en 'a' y 'Planeta' en 'b'. Si (longitud a > longitud b) envía a, si no envía b (Planeta).",
+        goal: "Reto: Guarda 'Sol' en 'a' y 'Planeta' en 'b'. Si (longitud a > longitud b) envía a, si no envía b (Planeta).",
         pista: {
           categorias: ["Memoria", "Lógica", "Texto", "Salida"],
           bloques: [
@@ -419,7 +419,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Etiqueta de iniciales en mayúscula",
         desc: "Une dos iniciales en minúscula y pásalas a mayúsculas para formar el código de usuario.",
-        goal: "🎯 Reto: Toma la primera letra de 'ana' y la primera de 'luis', únelas y conviértelas a mayúsculas: AL",
+        goal: "Reto: Toma la primera letra de 'ana' y la primera de 'luis', únelas y conviértelas a mayúsculas: AL",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -450,7 +450,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Serie de 3 en 3",
         desc: "Una serie numérica sigue una regla fija. Aquí sumamos 3 en cada paso.",
-        goal: "🎯 Reto: Envía los números: 3, 6, 9, 12.",
+        goal: "Reto: Envía los números: 3, 6, 9, 12.",
         pista: {
           categorias: ["Memoria", "Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -472,7 +472,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Serie descendente de 5 en 5",
         desc: "Ahora restamos 5 en cada paso empezando desde 20.",
-        goal: "🎯 Reto: Envía: 20, 15, 10, 5.",
+        goal: "Reto: Envía: 20, 15, 10, 5.",
         pista: {
           categorias: ["Memoria", "Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -494,7 +494,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Potencias de 2",
         desc: "Multiplicando por 2 en cada paso construyes la famosa serie de la computación: 2, 4, 8, 16.",
-        goal: "🎯 Reto: Inicia 'a' = 1. Repite 4 veces: a = a × 2 y envía 'a' (2, 4, 8, 16).",
+        goal: "Reto: Inicia 'a' = 1. Repite 4 veces: a = a × 2 y envía 'a' (2, 4, 8, 16).",
         pista: {
           categorias: ["Memoria", "Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -516,7 +516,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Potencias de 10",
         desc: "Multiplicar por 10 agrega un cero a la derecha en cada paso.",
-        goal: "🎯 Reto: Inicia 'a' = 1. Repite 3 veces: a = a × 10 y envía 'a' (10, 100, 1000).",
+        goal: "Reto: Inicia 'a' = 1. Repite 3 veces: a = a × 10 y envía 'a' (10, 100, 1000).",
         pista: {
           categorias: ["Memoria", "Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -538,7 +538,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Números triangulares",
         desc: "Los números triangulares se forman sumando 1, luego +2, luego +3, luego +4: 1, 3, 6, 10.",
-        goal: "🎯 Reto: Inicia 'suma'=0 y 'contador'=0. Repite 4 veces: contador+=1, suma+=contador y envía 'suma' (1, 3, 6, 10).",
+        goal: "Reto: Inicia 'suma'=0 y 'contador'=0. Repite 4 veces: contador+=1, suma+=contador y envía 'suma' (1, 3, 6, 10).",
         pista: {
           categorias: ["Memoria", "Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -560,7 +560,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Inicio de Fibonacci (1, 1, 2, 3)",
         desc: "En la serie de Fibonacci cada número es la suma de los dos anteriores. ¡Usa 'a', 'b' y 'resultado'!",
-        goal: "🎯 Reto: Inicia a=0 y b=1. Repite 4 veces: envía 'b', guarda (a+b) en 'resultado', guarda 'b' en 'a', guarda 'resultado' en 'b'.",
+        goal: "Reto: Inicia a=0 y b=1. Repite 4 veces: envía 'b', guarda (a+b) en 'resultado', guarda 'b' en 'a', guarda 'resultado' en 'b'.",
         pista: {
           categorias: ["Memoria", "Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -584,7 +584,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Alternar 1 y 0",
         desc: "Con el residuo entre 2 de un contador puedes crear una señal que se prende y apaga: 1, 0, 1, 0.",
-        goal: "🎯 Reto: Inicia 'contador'=0. Repite 4 veces: contador+=1 y envía (residuo de contador ÷ 2) → 1, 0, 1, 0.",
+        goal: "Reto: Inicia 'contador'=0. Repite 4 veces: contador+=1 y envía (residuo de contador ÷ 2) → 1, 0, 1, 0.",
         pista: {
           categorias: ["Memoria", "Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -606,7 +606,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Cubos del 1 al 3",
         desc: "Elevar un número al cubo significa multiplicarlo por sí mismo tres veces (n × n × n).",
-        goal: "🎯 Reto: Envía los cubos de 1, 2 y 3 → 1, 8, 27.",
+        goal: "Reto: Envía los cubos de 1, 2 y 3 → 1, 8, 27.",
         pista: {
           categorias: ["Memoria", "Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -628,7 +628,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Mitades sucesivas",
         desc: "Si divides entre 2 en cada vuelta, el número se va encogiendo a la mitad cada vez.",
-        goal: "🎯 Reto: Inicia 'a'=64. Repite 3 veces: a = a ÷ 2 y envía 'a' (32, 16, 8).",
+        goal: "Reto: Inicia 'a'=64. Repite 3 veces: a = a ÷ 2 y envía 'a' (32, 16, 8).",
         pista: {
           categorias: ["Memoria", "Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -650,7 +650,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Etiquetar serie doble",
         desc: "Combina una serie numérica con texto para etiquetar cada término.",
-        goal: "🎯 Reto: Envía: 'x1=2', 'x2=4', 'x3=6' usando un bucle.",
+        goal: "Reto: Envía: 'x1=2', 'x2=4', 'x3=6' usando un bucle.",
         pista: {
           categorias: ["Memoria", "Bucles", "Cálculos", "Texto", "Salida"],
           bloques: [
