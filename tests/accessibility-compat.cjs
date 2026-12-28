@@ -11,9 +11,26 @@ async function auditContrast(page) {
     await page.evaluate(value => {
       if (window.NeurobotTheme) window.NeurobotTheme.setTheme(value, false);
     }, theme);
-    // Espera a que terminen las transiciones CSS de color antes de medir contraste.
     await page.waitForTimeout(250);
-    const audit = await page.evaluateasync function auditBlocklyGrid(page) {
+    const audit = await page.evaluate(async () => {
+      const results = await axe.run(document, {
+        runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+        exclude: [["#blocklyDiv"]]
+      });
+      return results.violations.map(v => ({
+        id: v.id,
+        impact: v.impact,
+        nodes: v.nodes.length,
+        summary: v.help,
+        samples: v.nodes.slice(0, 4).map(node => ({ target: node.target, summary: node.failureSummary }))
+      }));
+    });
+    if (audit.length) violations.push({ theme, violations: audit });
+  }
+  return violations;
+}
+
+async function auditBlocklyGrid(page) {
   const results = [];
   for (const theme of ["dark", "light"]) {
     await page.evaluate(value => {
