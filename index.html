@@ -548,6 +548,22 @@
     // Botón volver.
     btnVolverInicio.addEventListener("click", volverInicio);
 
+    // El editor regresa directamente al catálogo del nivel y conserva
+    // el tema desde el que se volvió, sin abrir de nuevo la portada.
+    const parametrosEntrada = new URLSearchParams(window.location.search);
+    const nivelEntrada = parametrosEntrada.get("nivel");
+    const temaEntrada = Number(parametrosEntrada.get("tema"));
+    if (parametrosEntrada.get("mostrarTemas") === "1" && CONFIG_NIVELES[nivelEntrada]) {
+      abrirNivel(nivelEntrada);
+      if (Number.isInteger(temaEntrada) && temaEntrada > 0) {
+        const tarjetaTema = listaTemas.querySelector('[data-tema="' + temaEntrada + '"]');
+        if (tarjetaTema) {
+          tarjetaTema.focus({ preventScroll: true });
+          tarjetaTema.scrollIntoView({ block: "nearest" });
+        }
+      }
+    }
+
 
     // -----------------------------------------------------
     // 10. VERIFICACIÓN INICIAL DEL TEMARIO
