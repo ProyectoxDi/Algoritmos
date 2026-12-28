@@ -1921,3 +1921,70 @@ select.nav-select {
     gap: 8px;
   }
 }
+
+
+/* Pistas: las tarjetas explican el reto; no necesitan pictogramas ni gradientes. */
+.hint-welcome {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.hint-welcome-icon,
+.hint-category-icon {
+  display: none;
+}
+
+.hint-category-item,
+.hint-block-list li,
+.hint-steps-list li {
+  background: var(--panel);
+  border-color: var(--border);
+}
+
+.hint-category-item strong,
+.hint-category-item p,
+.hint-category-item small {
+  color: var(--text-soft);
+}
+
+.hint-category-item strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.hint-category-item small {
+  color: var(--muted);
+}
+
+:root[data-theme="light"] .hint-welcome,
+:root[data-theme="light"] .hint-category-item,
+:root[data-theme="light"] .hint-block-list li,
+:root[data-theme="light"] .hint-steps-list li {
+  background: var(--panel);
+  border-color: var(--border);
+}
+
+.nb-flyout-label > .blocklyFlyoutLabelText {
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+}
+
+.robot-avatar {
+  background: var(--surface-raised);
+  color: var(--text);
+  border-color: var(--border);
+  border-radius: 12px;
+  width: 64px;
+  height: 64px;
+  font-size: 24px;
+}
+
+.robot-avatar.mood-success {
+  border-color: var(--success);
+}
+
+.robot-avatar.mood-error,
+.robot-avatar.mood-alert {
+  border-color: var(--error);
+}
