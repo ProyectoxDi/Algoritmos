@@ -1389,8 +1389,11 @@ select:focus-visible {
 }
 
 .scratch-cat-btn.locked .scratch-label::after {
-  content: " 🔒";
-  font-size: 0.62rem;
+  content: "Bloq.";
+  display: block;
+  margin-top: 2px;
+  font-size: 0.5rem;
+  letter-spacing: 0.02em;
 }
 
 .scratch-cat-btn:disabled:hover {
