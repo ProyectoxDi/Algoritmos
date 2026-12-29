@@ -50,15 +50,21 @@ async function auditBlocklyGrid(page) {
         value !== "rgba(0, 0, 0, 0)"
       );
       return {
+        rootTheme: document.documentElement.getAttribute("data-theme"),
+        rootGridColor: getComputedStyle(document.documentElement).getPropertyValue("--workspace-grid-color").trim(),
         backgroundFill, patternExists: !!pattern,
         marks: pattern?.children.length || 0,
         markFill: fill, markStroke: stroke,
         markOpacity: markStyle?.opacity || "0", visiblePaint
       };
     });
-    const valid = sample.backgroundFill.includes("url(") &&
+    const expectedColor = theme === "light" ? "rgb(147, 136, 121)" : "rgb(119, 119, 127)";
+    const valid = sample.rootTheme === theme &&
+      sample.rootGridColor !== "" &&
+      sample.backgroundFill.includes("url(") &&
       sample.patternExists && sample.marks > 0 &&
-      Number(sample.markOpacity) > 0 && sample.visiblePaint;
+      Number(sample.markOpacity) > 0 && sample.visiblePaint &&
+      (sample.markFill === expectedColor || sample.markStroke === expectedColor);
     results.push({ theme, valid, sample });
   }
   return results;
