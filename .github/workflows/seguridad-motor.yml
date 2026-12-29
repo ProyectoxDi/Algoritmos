@@ -29,3 +29,12 @@ jobs:
         run: node tests/browser-smoke.cjs
       - name: Accesibilidad y responsive en Chromium, Firefox y WebKit
         run: node tests/accessibility-compat.cjs
+      - name: Capturar evidencia visual de portada y curso
+        run: node tests/visual-capture.cjs
+      - name: Publicar capturas de auditoría visual
+        uses: actions/upload-artifact@v4
+        with:
+          name: neurobot-visual-audit
+          path: artifacts/visual-audit/*.png
+          if-no-files-found: error
+          retention-days: 7
