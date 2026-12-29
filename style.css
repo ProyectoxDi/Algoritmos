@@ -2019,32 +2019,12 @@ select.nav-select {
 }
 /* El fondo Blockly y su mapa de puntos son parte del lenguaje visual del producto. */
 
-.blocklyGridPattern circle,
-.blocklyGridPattern line,
-.blocklyGridPattern path {
-  opacity: 0.5 !important;
-  fill-opacity: 0.5 !important;
-}
-
-
 /* Blockly recomienda definir el color del lienzo en el SVG, no en el rectángulo que usa el patrón. */
 #blocklyDiv .blocklySvg {
   background-color: var(--workspace-bg);
 }
 
-/* Puntos Blockly: tinta perceptible sin competir con los bloques. */
+/* Los atributos SVG de las marcas se actualizan desde js/theme.js.
+   Evitamos reglas CSS paralelas para que el cambio de tema no deje estilos obsoletos. */
 :root[data-theme="dark"] { --workspace-grid-color: #77777f; }
 :root[data-theme="light"] { --workspace-grid-color: #938879; }
-:root[data-theme="dark"] #blocklyDiv svg defs pattern > * {
-  stroke: #77777f !important;
-  fill: #77777f !important;
-  opacity: 1 !important;
-  fill-opacity: 1 !important;
-}
-
-:root[data-theme="light"] #blocklyDiv svg defs pattern > * {
-  stroke: #938879 !important;
-  fill: #938879 !important;
-  opacity: 1 !important;
-  fill-opacity: 1 !important;
-}
