@@ -5,6 +5,8 @@
   var STORAGE_KEY = "neurobot-theme";
   var mediaQuery = null;
   var initialized = false;
+  var gridObserver = null;
+  var themeObserver = null;
 
   function readPreference() {
     try {
@@ -41,16 +43,42 @@
     var color = theme === "light" ? "#938879" : "#77777f";
     var marks = root.document.querySelectorAll("#blocklyDiv svg defs pattern > *");
     for (var i = 0; i < marks.length; i += 1) {
-      marks[i].style.setProperty("fill", color, "important");
-      marks[i].style.setProperty("stroke", color, "important");
-      marks[i].style.setProperty("opacity", "1", "important");
-      marks[i].style.setProperty("fill-opacity", "1", "important");
+      var mark = marks[i];
+      // Atributos SVG + estilo inline: evita diferencias de recálculo CSS entre motores.
+      mark.setAttribute("fill", color);
+      mark.setAttribute("stroke", color);
+      mark.setAttribute("opacity", "1");
+      mark.setAttribute("fill-opacity", "1");
+      mark.style.cssText = "fill: " + color + " !important; stroke: " + color +
+        " !important; opacity: 1 !important; fill-opacity: 1 !important;";
     }
+  }
+
+  function observeBlocklyGrid() {
+    if (!root.document || typeof root.MutationObserver !== "function") return;
+    var workspace = root.document.getElementById("blocklyDiv");
+    if (workspace && !gridObserver) {
+      gridObserver = new root.MutationObserver(function () {
+        updateBlocklyGrid(root.document.documentElement.getAttribute("data-theme"));
+      });
+      gridObserver.observe(workspace, { childList: true, subtree: true });
+    }
+    if (!themeObserver) {
+      themeObserver = new root.MutationObserver(function () {
+        updateBlocklyGrid(root.document.documentElement.getAttribute("data-theme"));
+      });
+      themeObserver.observe(root.document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"]
+      });
+    }
+    updateBlocklyGrid(root.document.documentElement.getAttribute("data-theme"));
   }
 
   function setTheme(theme, persist) {
     if (VALID_THEMES.indexOf(theme) < 0 || !root.document) return false;
     root.document.documentElement.setAttribute("data-theme", theme);
+    observeBlocklyGrid();
     updateBlocklyGrid(theme);
     updateButton(theme);
     if (persist !== false) {
@@ -76,6 +104,7 @@
     var saved = readPreference();
     var theme = saved || systemTheme();
     setTheme(theme, false);
+    observeBlocklyGrid();
 
     if (!initialized) {
       initialized = true;
