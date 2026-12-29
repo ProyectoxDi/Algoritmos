@@ -41,6 +41,10 @@ async function auditBlocklyGrid(page) {
       const background = document.querySelector("#blocklyDiv .blocklyMainBackground");
       const pattern = document.querySelector("#blocklyDiv svg defs pattern");
       const mark = pattern?.querySelector("circle, path, line") || pattern?.firstElementChild;
+      // WebKit puede conservar un estilo calculado en caché tras cambiar atributos SVG.
+      // Forzar layout antes de leer el estilo refleja el estado que realmente se pinta.
+      if (mark) mark.getBoundingClientRect();
+      if (background) background.getBoundingClientRect();
       const backgroundFill = background ? getComputedStyle(background).fill : "";
       const markStyle = mark ? getComputedStyle(mark) : null;
       const fill = markStyle?.fill || "";
