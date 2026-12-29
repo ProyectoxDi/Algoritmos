@@ -44,13 +44,13 @@
     var marks = root.document.querySelectorAll("#blocklyDiv svg defs pattern > *");
     for (var i = 0; i < marks.length; i += 1) {
       var mark = marks[i];
-      // Atributos SVG + estilo inline: evita diferencias de recálculo CSS entre motores.
+      // Usar atributos de presentación SVG evita una segunda cascada CSS
+      // que puede quedar obsoleta al alternar temas en WebKit.
       mark.setAttribute("fill", color);
       mark.setAttribute("stroke", color);
       mark.setAttribute("opacity", "1");
       mark.setAttribute("fill-opacity", "1");
-      mark.style.cssText = "fill: " + color + " !important; stroke: " + color +
-        " !important; opacity: 1 !important; fill-opacity: 1 !important;";
+      mark.removeAttribute("style");
     }
   }
 
