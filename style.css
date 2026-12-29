@@ -2035,9 +2035,16 @@ select.nav-select {
 /* Puntos Blockly: tinta perceptible sin competir con los bloques. */
 :root[data-theme="dark"] { --workspace-grid-color: #77777f; }
 :root[data-theme="light"] { --workspace-grid-color: #938879; }
-#blocklyDiv svg defs pattern > * {
-  stroke: var(--workspace-grid-color) !important;
-  fill: var(--workspace-grid-color) !important;
+:root[data-theme="dark"] #blocklyDiv svg defs pattern > * {
+  stroke: #77777f !important;
+  fill: #77777f !important;
+  opacity: 1 !important;
+  fill-opacity: 1 !important;
+}
+
+:root[data-theme="light"] #blocklyDiv svg defs pattern > * {
+  stroke: #938879 !important;
+  fill: #938879 !important;
   opacity: 1 !important;
   fill-opacity: 1 !important;
 }
