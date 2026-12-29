@@ -105,3 +105,26 @@ La configuración del lienzo se afinó además a `length: 1` (puntos, en lugar d
 - Los logs del run 52558999715 mostraron que WebKit recibía los atributos SVG claros (#938879), pero `getComputedStyle` seguía devolviendo el color oscuro (#77777f), incluso tras forzar layout.
 - Se retiraron las reglas CSS temáticas duplicadas con `!important` y el estilo inline forzado. El tema actualiza ahora los atributos de presentación SVG de las marcas del patrón; se conserva el fondo Blockly y el mapa de puntos.
 - La prueba automatizada sigue exigiendo el color calculado en ambos temas y en Chromium, Firefox y WebKit. La corrección no se considera validada hasta que el CI termine.
+
+
+## Séptima pasada — inspección de capturas reales y pulido menor
+
+El workflow del commit `6a4414bfe0ce8ff3949c4a630dc5da556834038d` terminó correctamente y publicó el artefacto `neurobot-visual-audit`. Se generaron y revisaron manualmente doce capturas: portada y editor, en tema claro y oscuro, con viewports de 375×812, 768×1024 y 1365×900.
+
+### Resultado de la inspección
+
+- **Portada:** la composición de niveles se adapta a móvil, tableta y escritorio; los títulos, tarjetas y acciones mantienen jerarquía legible en ambos temas.
+- **Editor de escritorio:** categorías, lienzo, controles y panel de resultados conservan su separación funcional.
+- **Editor móvil:** la información del reto, la navegación de niveles, el área Blockly y los resultados se reorganizan verticalmente; no se observa pérdida de la cuadrícula.
+- **Cuadrícula Blockly:** el mapa de puntos se aprecia en tema claro y oscuro. Se mantienen los colores semánticos de las familias y los bloques.
+- **Temas:** la paleta clara y la oscura conservan contraste visual diferenciado sin alterar el lenguaje de bloques.
+
+### Pulido aplicado a partir de la evidencia
+
+La inspección encontró un candado emoji decorativo junto a las categorías que aún no están disponibles en el reto. Se sustituyó por la etiqueta textual compacta `Bloq.`, manteniendo el estado real `disabled`, el nombre accesible y el tooltip. No se cambió la disponibilidad curricular ni la lógica de desbloqueo.
+
+### Alcance y límites
+
+La inspección cubre las capturas de portada y del primer reto del Tema 1. No constituye una revisión de cada tema, reto, estado de ejecución, mensaje de error, finalización o panel expandido. Tampoco sustituye pruebas con usuarios ni validación pedagógica.
+
+**Estado:** la primera inspección visual de las doce capturas queda documentada. El último ajuste tipográfico requiere que CI vuelva a ejecutar smoke, accesibilidad, responsive y generación de capturas antes de cerrar la fase visual. La rama sigue separada de `main`; no se ha fusionado la PR.
