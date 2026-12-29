@@ -99,3 +99,9 @@ Se retiraron los prefijos decorativos de diana de las metas de los diez temarios
 **Estado:** corrección de CSS y prueba incorporadas en esta revisión; pendiente la nueva ejecución CI. La aprobación anterior corresponde al commit previo y no valida estos cambios.
 
 La configuración del lienzo se afinó además a `length: 1` (puntos, en lugar de pequeñas cruces) con separación de 20 px. El color de base se aplica al SVG de Blockly, dejando libre el `fill` del rectángulo principal para que muestre el patrón, tal como recomienda la documentación oficial de Blockly.
+
+
+## Sexta pasada — corrección de la cascada SVG en WebKit
+- Los logs del run 52558999715 mostraron que WebKit recibía los atributos SVG claros (#938879), pero `getComputedStyle` seguía devolviendo el color oscuro (#77777f), incluso tras forzar layout.
+- Se retiraron las reglas CSS temáticas duplicadas con `!important` y el estilo inline forzado. El tema actualiza ahora los atributos de presentación SVG de las marcas del patrón; se conserva el fondo Blockly y el mapa de puntos.
+- La prueba automatizada sigue exigiendo el color calculado en ambos temas y en Chromium, Firefox y WebKit. La corrección no se considera validada hasta que el CI termine.
