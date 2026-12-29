@@ -41,16 +41,25 @@
   function updateBlocklyGrid(theme) {
     if (!root.document) return;
     var color = theme === "light" ? "#938879" : "#77777f";
+    var workspace = root.document.getElementById("blocklyDiv");
+    var wasObserving = !!(gridObserver && workspace);
+    // WebKit conserva el recurso SVG de patrón si solo mutamos sus atributos.
+    // Reemplazar cada marca fuerza a reconstruir el nodo que pinta el patrón.
+    if (wasObserving) gridObserver.disconnect();
     var marks = root.document.querySelectorAll("#blocklyDiv svg defs pattern > *");
     for (var i = 0; i < marks.length; i += 1) {
       var mark = marks[i];
-      // Usar atributos de presentación SVG evita una segunda cascada CSS
-      // que puede quedar obsoleta al alternar temas en WebKit.
-      mark.setAttribute("fill", color);
-      mark.setAttribute("stroke", color);
-      mark.setAttribute("opacity", "1");
-      mark.setAttribute("fill-opacity", "1");
-      mark.removeAttribute("style");
+      if (!mark.parentNode) continue;
+      var replacement = mark.cloneNode(true);
+      replacement.setAttribute("fill", color);
+      replacement.setAttribute("stroke", color);
+      replacement.setAttribute("opacity", "1");
+      replacement.setAttribute("fill-opacity", "1");
+      replacement.removeAttribute("style");
+      mark.parentNode.replaceChild(replacement, mark);
+    }
+    if (wasObserving) {
+      gridObserver.observe(workspace, { childList: true, subtree: true });
     }
   }
 
