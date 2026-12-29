@@ -36,9 +36,22 @@
     button.setAttribute("aria-pressed", String(isLight));
   }
 
+  function updateBlocklyGrid(theme) {
+    if (!root.document) return;
+    var color = theme === "light" ? "#938879" : "#77777f";
+    var marks = root.document.querySelectorAll("#blocklyDiv svg defs pattern > *");
+    for (var i = 0; i < marks.length; i += 1) {
+      marks[i].style.setProperty("fill", color, "important");
+      marks[i].style.setProperty("stroke", color, "important");
+      marks[i].style.setProperty("opacity", "1", "important");
+      marks[i].style.setProperty("fill-opacity", "1", "important");
+    }
+  }
+
   function setTheme(theme, persist) {
     if (VALID_THEMES.indexOf(theme) < 0 || !root.document) return false;
     root.document.documentElement.setAttribute("data-theme", theme);
+    updateBlocklyGrid(theme);
     updateButton(theme);
     if (persist !== false) {
       try { root.localStorage.setItem(STORAGE_KEY, theme); } catch (_) {}
