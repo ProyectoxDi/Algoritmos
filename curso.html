@@ -1627,6 +1627,7 @@
     function cargarNivel(nIdx) {
 
       cancelarEjecucionNeurobot();
+      limpiarRetroalimentacionAprendizaje();
       if (TEMAS.length === 0) return;
 
       const tema = TEMAS[temaActual];
@@ -2498,7 +2499,9 @@
         if (!niv || typeof niv.validar !== 'function') {
           if (niv && niv.key) registrarIntentoAprendizaje(niv.key, 'needs-review');
           ultimoEstado = 'error'; statusEl.className = 'status-box error';
-          statusEl.textContent = 'No se pudo verificar este reto.'; renderSalidas(); return;
+          statusEl.textContent = 'No se pudo verificar este reto.';
+          mostrarRetroalimentacionAprendizaje('needs-review');
+          renderSalidas(); return;
         }
         let aprobado = false;
         const tiposWorkspace = workspace.getAllBlocks(false).map((block) => block.type);
