@@ -167,3 +167,10 @@ La extracción final del contenedor de acciones Blockly a la clase `.code-action
 - Pendiente: cobertura de programas Blockly complejos (listas, bucles, condicionales y composición), además de decidir si el mensaje de error previo debe persistir al cambiar a Pistas. No se convierte esta última observación en defecto sin definir el comportamiento esperado.
 
 **Estado de esta línea:** matriz visual mínima aprobada; cobertura visual/funcional de programas complejos continúa pendiente. PR #1 sigue abierta como borrador y no fusionada. `main` no se ha modificado.
+
+
+## Siguiente bloque — programas Blockly compuestos
+
+Se incorporó `tests/blockly-workspace-regression.cjs` y su ejecución en el workflow CI. La prueba construye workspaces reales del curso y valida el ciclo completo Blockly → JavaScript generado → Worker aislado en tres patrones: listas y reversa, bucle con acumulador de memoria, y condicional con sensor. Las salidas esperadas son exactas (`[3,2,1]`, `8` y `BAJA`).
+
+**Estado:** implementación incorporada; pendiente CI sobre la nueva cabeza. La evidencia previa de 14 patrones JavaScript no sustituye esta nueva prueba de bloques conectados reales. No se promueve ninguna recomendación curricular a obligatoria.
