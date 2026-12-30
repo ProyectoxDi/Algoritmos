@@ -181,3 +181,18 @@ Se incorporó `tests/blockly-workspace-regression.cjs` y su ejecución en el wor
 CI de push `52650981807` y pull_request `52650987798` completados con éxito sobre `da5814a557816624517317ae61c74a7fd228c058`. Resultado: 3/3 workspaces Blockly reales aprobados. Lista/reversa produjo `[3,2,1]`; bucle con acumulador produjo `8`; condicional con sensor produjo `BAJA`. El smoke integral previo también mantuvo 11/11 pruebas de seguridad, 300/300 retos y 948 comprobaciones estructurales, 17/17 hardening, 14/14 patrones Worker, 30/30 pruebas de política y 21/21 mediciones del banco (sin calibrar memoria ni cambiar límites).
 
 La cobertura de programas compuestos queda implementada y aprobada técnicamente en CI. La revisión pedagógica de workspaces de referencia sigue pendiente; no se han convertido recomendaciones en obligatoriedad.
+
+
+## Cierre de integración — 30 de diciembre de 2026
+
+**PR #1 integrada en main:** [Fase 1: motor de ejecución aislado y controlado](https://github.com/ProyectoxDi/Algoritmos/pull/1). Se fusionó mediante Squash después de comprobar que la PR era mergeable, sin conflictos, y que los checks de build, deploy y chromium-smoke estaban completados correctamente en la cabeza `200d41fcc2a2fa2bf6ed6fc308af96621693f1ff`.
+
+- Commit de integración en `main`: `e73e4983ed8dc9358dcf36aed61353af2a4d3322`.
+- CI de push: [52651480305](https://github.com/ProyectoxDi/Algoritmos/actions/runs/52651480305) — success.
+- CI de pull request: [52651483640](https://github.com/ProyectoxDi/Algoritmos/actions/runs/52651483640) — success.
+- Regresión de workspaces Blockly compuestos: 3/3 aprobados (listas/reversa, bucle/acumulador y condicional/sensor).
+- Auditoría visual automatizada: 42 capturas, con cuadrícula de puntos y colores semánticos conservados.
+
+**Decisión curricular conservadora:** 31 recomendaciones, 1 alternativa, 0 tipos obligatorios. No se activa enforcement por tipo. Las propuestas T16-N4/T16-N8 y el resto de candidatos siguen pendientes de revisión humana y evidencia positiva/negativa.
+
+**Pendientes para declarar el producto listo para producción:** calibración de tiempo y memoria real en hardware objetivo; revisión pedagógica de workspaces de referencia; auditoría del SVG interno de Blockly y pruebas con dispositivos físicos/estudiantes. La integración de esta fase técnica no equivale a una aprobación de producción.
