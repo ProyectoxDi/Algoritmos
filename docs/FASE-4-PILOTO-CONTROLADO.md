@@ -17,6 +17,10 @@ La normalización del progreso limita contadores, filtra claves desconocidas y p
 - Si el navegador rechaza el guardado (por permisos o cuota), el reto sigue ejecutándose y el indicador informa que el progreso solo dura la sesión actual.
 - Se añadieron pruebas de navegador para almacenamiento bloqueado, cuota excedida y JSON corrupto. La aprobación queda sujeta a CI completo de push y pull_request.
 
+### Bloque 3 — Restauración sin duplicar intentos
+
+La prueba de progresión recarga el curso después de dos intentos con resultados distintos y verifica que los contadores y el último resultado se restauran sin incrementar ni duplicar intentos. La validación sigue pendiente de CI completo en ambos eventos.
+
 ## Alcance del primer bloque
 
 1. **Resiliencia del progreso local**
@@ -70,10 +74,10 @@ Cada bloque de esta fase debe tener:
 
 ## Estado
 
-Los bloques 1 y 2 están implementados en la rama de trabajo. Las pruebas unitarias de resiliencia/minimización ya forman parte del workflow; las nuevas pruebas de persistencia real están pendientes de doble verificación en CI. No se ha iniciado un piloto, no se han incorporado participantes y no se ha recopilado información de estudiantes.
+Los bloques 1, 2 y 3 están implementados en la rama de trabajo. Las pruebas unitarias de resiliencia/minimización ya forman parte del workflow; las nuevas pruebas de persistencia real están pendientes de doble verificación en CI. No se ha iniciado un piloto, no se han incorporado participantes y no se ha recopilado información de estudiantes.
 
 ## Próximos bloques propuestos
 
-1. Pruebas de restauración y continuidad del progreso sin duplicar intentos, incluidos recargas y navegación entre temas.
+1. Ampliar la continuidad de progreso con navegación entre temas y escenarios de migración de versiones.
 2. Lista de verificación operativa, accesibilidad y manejo de incidencias para sesiones piloto, pendiente de revisión institucional.
 3. Revisión de seguridad y privacidad antes de cualquier decisión de instrumentación centralizada.
