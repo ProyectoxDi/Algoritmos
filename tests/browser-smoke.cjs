@@ -352,6 +352,11 @@ const path = require("node:path");
     if (!feedback.visible || !feedback.title.includes("revisar") || !feedback.message.includes("no coincide") || feedback.steps.length === 0) {
       throw new Error("La retroalimentación pedagógica no se mostró correctamente: " + JSON.stringify(feedback));
     }
+    await progressionPage.locator("#levelPills button").first().click();
+    const feedbackAfterNavigation = await progressionPage.locator("#learningFeedback").evaluate(el => el.hidden);
+    if (!feedbackAfterNavigation) {
+      throw new Error("La retroalimentación del reto anterior debe ocultarse al navegar a otro reto.");
+    }
     savedProgress = await progressionPage.evaluate(() => JSON.parse(localStorage.getItem("neurobot-progress-v1")));
     if (savedProgress.challenges?.["T1-N1"]?.attempts !== 2 ||
         savedProgress.challenges?.["T1-N1"]?.passedAttempts !== 1 ||
