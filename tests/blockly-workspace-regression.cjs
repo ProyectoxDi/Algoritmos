@@ -135,7 +135,7 @@ const path = require("node:path");
       return cases;
     });
 
-    console.log(JSON.stringify({ status: "completed", cases }, null, 2));
+    console.log(JSON.stringify({ status: "completed", cases: results }, null, 2));
     const failures = results.filter(result => !result.passed);
     if (failures.length || pageErrors.length) {
       throw new Error(JSON.stringify({ failures, pageErrors }, null, 2));
