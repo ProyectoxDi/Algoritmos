@@ -15,6 +15,7 @@ Ofrecer evidencia formativa útil sin convertir la actividad del estudiante en u
 2. **Retroalimentación contextual**
    - Distingue un programa que terminó pero no alcanzó el objetivo de un error técnico de ejecución.
    - Reutiliza objetivo, pasos y consejo de cada reto.
+   - Se limpia al navegar entre retos para no mostrar contexto obsoleto.
    - No prescribe una única estructura de bloques ni revela una solución única.
 
 3. **Comprobación de alternativas Blockly de extremo a extremo**
