@@ -155,3 +155,15 @@ La extracción final del contenedor de acciones Blockly a la clase `.code-action
 **Alcance futuro:** el desbloqueo secuencial entre temas queda expresamente aplazado. Podrá reconsiderarse en una fase posterior, sin afectar la secuencia interna de retos.
 
 **Estado:** cambios incorporados en la rama de trabajo; cierre sujeto al CI de la nueva cabeza. No se fusiona la PR ni se modifica main.
+
+
+## Actualización — auditoría visual con estados reales
+
+- Commit verificado: `44caf6bc4bcc9b023b4be557e14523d9c1210267`.
+- CI de push `52648791270` y CI de pull_request `52648797023`: ambos `completed/success`.
+- Artefacto `neurobot-visual-audit`: 42 capturas (12 portada/editor y 30 estados Blockly).
+- Matriz Blockly: 5 estados × 2 temas × 3 viewports; aserciones de conexión de bloques, cuadrícula, salida correcta, error y código generado aprobadas.
+- La inspección de capturas representativas confirma cuadrícula de puntos y colores semánticos preservados; el editor móvil reorganiza sus controles en vertical.
+- Pendiente: cobertura de programas Blockly complejos (listas, bucles, condicionales y composición), además de decidir si el mensaje de error previo debe persistir al cambiar a Pistas. No se convierte esta última observación en defecto sin definir el comportamiento esperado.
+
+**Estado de esta línea:** matriz visual mínima aprobada; cobertura visual/funcional de programas complejos continúa pendiente. PR #1 sigue abierta como borrador y no fusionada. `main` no se ha modificado.
