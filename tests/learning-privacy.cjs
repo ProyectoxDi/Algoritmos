@@ -48,5 +48,5 @@ assert.match(course, /localStorage\.setItem\(PROGRESS_STORAGE_KEY, JSON\.stringi
 assert.match(course, /const PROGRESS_STORAGE_KEY = ['"]neurobot-progress-v1['"]/);
 assert.equal(/localStorage\.setItem\([^,]+,\s*JSON\.stringify\(\{[^}]*?(?:code|xml|salidas|identificador)/i.test(course), false);
 
-console.log("learning-privacy: 15/15 comprobaciones de resiliencia y minimización de datos aprobadas");
+console.log("learning-privacy: suite de resiliencia y minimización de datos aprobada");
 console.log("Alcance: contrato del progreso local y superficie estática; no es una auditoría de privacidad independiente ni prueba de red completa.");
