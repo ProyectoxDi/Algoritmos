@@ -128,3 +128,22 @@ La inspección encontró un candado emoji decorativo junto a las categorías que
 La inspección cubre las capturas de portada y del primer reto del Tema 1. No constituye una revisión de cada tema, reto, estado de ejecución, mensaje de error, finalización o panel expandido. Tampoco sustituye pruebas con usuarios ni validación pedagógica.
 
 **Estado:** la primera inspección visual de las doce capturas queda documentada. El último ajuste tipográfico requiere que CI vuelva a ejecutar smoke, accesibilidad, responsive y generación de capturas antes de cerrar la fase visual. La rama sigue separada de `main`; no se ha fusionado la PR.
+
+
+## Octava pasada — estados reales con Blockly poblado
+
+Se incorpora `tests/visual-states.cjs` para ampliar la evidencia más allá del workspace vacío. El test construye un programa real con `nb_enviar` conectado a un bloque `text`, y recorre cinco estados de interfaz:
+
+- Programa construido, con bloques conectados y cuadrícula visible.
+- Ejecución correcta con salida `Hola Neurobot` y finalización del reto.
+- Retroalimentación de resultado incorrecto.
+- Panel de pistas.
+- Código JavaScript generado desde los bloques.
+
+La matriz cubre tema claro y oscuro, y viewports de 375×812, 768×1024 y 1365×900. Se esperan 30 capturas. El test verifica las conexiones, el patrón de puntos, el texto de salida, los estados de éxito/error y el código generado; no se limita a tomar imágenes.
+
+El workflow publica estas capturas junto con las de portada/editor en el artefacto `neurobot-visual-audit`.
+
+**Límites:** la ejecución correcta usa el Reto 1 del Tema 1 y un programa mínimo. No representa todavía la diversidad de retos, listas, bucles, condicionales ni programas extensos. La comprobación automática confirma contenido y estados del DOM; la revisión visual humana de las nuevas capturas sigue siendo necesaria.
+
+**Estado:** test y workflow incorporados en la rama. Pendiente CI sobre el commit actualizado y revisión de las 30 capturas antes de aceptar este bloque.
