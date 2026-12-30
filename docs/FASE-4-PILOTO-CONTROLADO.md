@@ -4,24 +4,24 @@
 
 Preparar NEUROBOT para una evaluación controlada sin activar telemetría, cuentas, analítica centralizada ni recopilación de datos de estudiantes. Esta fase establece barreras técnicas y criterios previos; no sustituye la autorización institucional, el consentimiento ni una evaluación ética cuando corresponda.
 
-## Bloques implementados y en verificación
+## Bloques implementados y verificados por CI
 
 ### Bloque 1 — Resiliencia del modelo local
 
-La normalización del progreso limita contadores, filtra claves desconocidas y propiedades adicionales, y conserva la compatibilidad con el esquema anterior sin inventar intentos históricos.
+La normalización del progreso limita contadores, filtra claves desconocidas y propiedades adicionales, y conserva la compatibilidad con el esquema anterior sin inventar intentos históricos. La suite de privacidad y resiliencia pasó en el workflow del commit candidato.
 
 ### Bloque 2 — Persistencia degradada y recuperación en navegador
 
 - La lectura de almacenamiento bloqueada no impide iniciar el curso.
 - Un JSON corrupto se descarta de forma segura y se informa al usuario; el siguiente guardado válido lo reemplaza.
 - Si el navegador rechaza el guardado (por permisos o cuota), el reto sigue ejecutándose y el indicador informa que el progreso solo dura la sesión actual.
-- Se añadieron pruebas de navegador para almacenamiento bloqueado, cuota excedida y JSON corrupto. La aprobación queda sujeta a CI completo de push y pull_request.
+- Los escenarios de almacenamiento bloqueado, cuota excedida y JSON corrupto pasaron en el smoke test de navegador real.
 
 ### Bloque 3 — Restauración sin duplicar intentos
 
-La prueba de progresión recarga el curso después de dos intentos con resultados distintos y verifica que los contadores y el último resultado se restauran sin incrementar ni duplicar intentos. La validación sigue pendiente de CI completo en ambos eventos.
+La prueba de progresión recarga el curso después de dos intentos con resultados distintos y verifica que los contadores y el último resultado se restauran sin incrementar ni duplicar intentos. El smoke test del commit candidato pasó en los eventos push y pull_request.
 
-## Alcance del primer bloque
+## Alcance técnico verificado
 
 1. **Resiliencia del progreso local**
    - Normalizar datos ausentes, malformados, de versión anterior o con forma inesperada.
@@ -32,13 +32,13 @@ La prueba de progresión recarga el curso después de dos intentos con resultado
 2. **Minimización y superficie de datos**
    - El módulo de progreso no realiza solicitudes de red ni utiliza APIs de telemetría.
    - El registro se limita a versión, claves de retos completados y contadores/resultados por reto.
-   - No se almacenan XML, código generado, salidas, nombres, correos ni identificadores personales.
+   - No se almacenan XML, código generado, salidas, nombres, correos ni identificadores personales en el modelo de progreso.
    - La prueba automatizada comprueba el contrato del módulo y la forma de persistencia; no reemplaza una auditoría integral de red o privacidad.
 
 3. **CI de la fase**
-   - Añadir la prueba de resiliencia y minimización al workflow.
-   - Ejecutarla tanto en push de la rama Fase 4 como en PR dirigida a la rama Fase 3.
-   - Mantener las suites anteriores de motor, currículo, Blockly, feedback, accesibilidad y capturas.
+   - La suite de resiliencia/minimización, smoke test, regresión Blockly, accesibilidad/responsive y capturas visuales están integradas en el workflow.
+   - El commit candidato `4614f32b8d7cb05067f1133f17579b498863f45f` pasó en ambos eventos: [push #426](https://github.com/ProyectoxDi/Algoritmos/actions/runs/52773690837) y [pull_request #427](https://github.com/ProyectoxDi/Algoritmos/actions/runs/52773697675).
+   - En ambos eventos finalizaron correctamente los pasos de privacidad/resiliencia, navegador real, regresión Blockly, accesibilidad/responsive en Chromium/Firefox/WebKit y capturas de auditoría visual.
 
 ## Condiciones para un piloto con estudiantes
 
@@ -67,21 +67,24 @@ Hasta que exista aprobación expresa y diseño específico:
 
 El checklist de preparación, operación, pausa y cierre está en [CHECKLIST-PILOTO-CONTROLADO.md](./CHECKLIST-PILOTO-CONTROLADO.md). Es un documento preparatorio: no autoriza el piloto y mantiene pendientes las aprobaciones institucionales, pedagógicas y de privacidad.
 
-## Doble verificación requerida
+## Doble verificación y límites
 
-Cada bloque de esta fase debe tener:
+Cada bloque debe tener una prueba directa, una segunda comprobación independiente en CI o navegador real, revisión del diff y registro de límites.
 
-1. Una prueba directa de su contrato o comportamiento.
-2. Una segunda comprobación independiente en CI o navegador real, cuando corresponda.
-3. Revisión del diff y del estado de la rama/PR.
-4. Registro explícito de límites y resultados no verificados.
+El CI acredita los escenarios automatizados en el entorno hospedado y las versiones de navegador instaladas por el workflow. No acredita funcionamiento en todos los dispositivos reales, cumplimiento legal, accesibilidad contextual ni ausencia absoluta de fugas de datos. Las pruebas de almacenamiento bloqueado/cuota/corrupción simulan esos escenarios mediante instrumentación del navegador.
 
 ## Estado
 
-Los bloques 1, 2 y 3 están implementados en la rama de trabajo. Las pruebas unitarias de resiliencia/minimización ya forman parte del workflow; las nuevas pruebas de persistencia real están pendientes de doble verificación en CI. No se ha iniciado un piloto, no se han incorporado participantes y no se ha recopilado información de estudiantes.
+- **Técnico automatizado:** aprobado para el commit candidato `4614f32` en push y pull_request.
+- **Revisión de accesibilidad en el contexto real de uso:** pendiente.
+- **Revisión institucional, ética y de privacidad del piloto:** pendiente.
+- **Aprobación pedagógica de retos, criterios y conclusiones:** pendiente.
+- **Piloto:** no iniciado; no hay participantes ni datos reales de estudiantes.
+
+La Fase 4 no se declara cerrada ni autoriza el piloto hasta completar las revisiones humanas e institucionales correspondientes.
 
 ## Próximos bloques propuestos
 
-1. Ampliar la continuidad de progreso con navegación entre temas y escenarios de migración de versiones.
-2. Lista de verificación operativa, accesibilidad y manejo de incidencias para sesiones piloto, pendiente de revisión institucional.
-3. Revisión de seguridad y privacidad antes de cualquier decisión de instrumentación centralizada.
+1. Completar la revisión manual de seguridad/privacidad y documentar el inventario de datos y superficies de almacenamiento.
+2. Validar accesibilidad con personas y dispositivos del contexto objetivo, con autorización y sin recopilar datos personales innecesarios.
+3. Mantener pendientes las decisiones pedagógicas y de gobernanza hasta disponer de evidencia y responsables humanos.
