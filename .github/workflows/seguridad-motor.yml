@@ -2,7 +2,7 @@ name: Seguridad del motor
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, feat/fase-2-evidencia-calibracion]
   push:
     branches: [feat/fase-1-motor-seguro, feat/fase-3-evaluacion-aprendizaje]
   workflow_dispatch:
