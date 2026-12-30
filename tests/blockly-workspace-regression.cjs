@@ -209,7 +209,7 @@ const path = require("node:path");
     if (failures.length || pageErrors.length) {
       throw new Error(JSON.stringify({ failures, pageErrors }, null, 2));
     }
-    console.log("3 programas Blockly reales (listas, bucles/memoria y condicional/sensor) ejecutados en el Worker aislado.");
+    console.log("5 programas Blockly reales (listas, bucles/memoria, condicional/sensor y 2 alternativas curriculares T16) ejecutados en el Worker aislado.");
   } finally {
     if (browser) await browser.close();
     server.kill();
