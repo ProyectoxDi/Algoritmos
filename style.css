@@ -2039,3 +2039,19 @@ select.nav-select {
   font-size: 12px;
   font-weight: 500;
 }
+
+
+/* Retroalimentación pedagógica: separada del estado técnico de ejecución. */
+.learning-feedback {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-soft, var(--surface));
+  color: var(--text-primary);
+}
+.learning-feedback[hidden] { display: none; }
+.learning-feedback h3 { margin: 0 0 6px; font-size: 0.98rem; }
+.learning-feedback p { margin: 0 0 8px; line-height: 1.5; }
+.learning-feedback ol { margin: 0; padding-left: 22px; }
+.learning-feedback li { margin: 4px 0; line-height: 1.45; }
