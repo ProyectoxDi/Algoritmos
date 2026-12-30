@@ -379,9 +379,17 @@ const path = require("node:path");
     }));
     if (restoredProgression.levels.filter(level => !level.disabled).length !== 2 ||
         !restoredProgression.levels[0].label.includes("completado") ||
-        !restoredProgression.levels[2].disabled ||
+        restoredProgression.levels[2].disabled ||
         restoredProgression.topicOptions.some(option => option.disabled)) {
       throw new Error("La restauración o la independencia de temas no es correcta: " + JSON.stringify(restoredProgression));
+    }
+    const evidenceAfterReload = await progressionPage.evaluate(() =>
+      JSON.parse(localStorage.getItem("neurobot-progress-v1"))
+    );
+    if (evidenceAfterReload.challenges?.["T1-N1"]?.attempts !== 2 ||
+        evidenceAfterReload.challenges?.["T1-N1"]?.passedAttempts !== 1 ||
+        evidenceAfterReload.challenges?.["T1-N1"]?.lastOutcome !== "needs-review") {
+      throw new Error("Recargar el curso no debe duplicar ni alterar intentos existentes: " + JSON.stringify(evidenceAfterReload));
     }
     await progressionPage.evaluate(() => {
       const xml = '<xml xmlns="https://developers.google.com/blockly/xml"><block type="math_number" x="20" y="20"><field name="NUM">7</field></block></xml>';
