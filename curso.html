@@ -8,6 +8,7 @@
   <script src="js/theme.js"></script>
   <script src="js/workspace-policy.js"></script>
   <script src="js/challenge-block-policy.js"></script>
+  <script src="js/learning-progress.js"></script>
   <script>NeurobotTheme.applyInitialTheme();</script>
   <link rel="stylesheet" href="style.css" />
 
@@ -155,6 +156,7 @@
         </div>
 
         <span id="progressLabel">0 / 0 completados</span>
+        <span id="learningEvidenceLabel" aria-live="polite">0 intentos registrados</span>
 
       </div>
 
@@ -707,17 +709,21 @@
       return indice < 0 ? Math.max(0, tema.niveles.length - 1) : indice;
     }
 
+    let evidenciaAprendizaje = { version: 2, completed: [], challenges: Object.create(null) };
+
+    function clavesDeRetos() {
+      return TEMAS.flatMap(tema => tema.niveles.map(niv => niv.key));
+    }
+
     function cargarProgresoPersistido() {
-      let guardados = new Set();
+      let raw = null;
       try {
-        const raw = JSON.parse(localStorage.getItem(PROGRESS_STORAGE_KEY) || 'null');
-        if (raw && raw.version === 1 && Array.isArray(raw.completed)) {
-          const conocidas = new Set(TEMAS.flatMap(tema => tema.niveles.map(niv => niv.key)));
-          guardados = new Set(raw.completed.filter(key => conocidas.has(key)));
-        }
+        raw = JSON.parse(localStorage.getItem(PROGRESS_STORAGE_KEY) || 'null');
       } catch (error) {
-        guardados = new Set();
+        raw = null;
       }
+      evidenciaAprendizaje = NeurobotLearningProgress.normalize(raw, clavesDeRetos());
+      const guardados = new Set(evidenciaAprendizaje.completed);
 
       // Normaliza la secuencia dentro de cada tema, sin dependencia entre temas.
       completados.clear();
@@ -727,17 +733,36 @@
           completados.add(niv.key);
         }
       }
+      evidenciaAprendizaje.completed = Array.from(completados);
     }
 
     function guardarProgresoPersistido() {
       try {
-        localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify({
-          version: 1,
-          completed: Array.from(completados)
-        }));
+        evidenciaAprendizaje.completed = Array.from(completados);
+        localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(evidenciaAprendizaje));
       } catch (error) {
         // El curso sigue funcionando aunque el navegador bloquee el almacenamiento.
       }
+    }
+
+    function registrarIntentoAprendizaje(key, outcome) {
+      try {
+        evidenciaAprendizaje = NeurobotLearningProgress.recordAttempt(
+          evidenciaAprendizaje,
+          key,
+          outcome,
+          clavesDeRetos()
+        );
+        if (outcome === 'passed') completados.add(key);
+        guardarProgresoPersistido();
+        renderLevelPills();
+      } catch (error) {
+        // La evaluación del reto no debe fallar si el almacenamiento local no está disponible.
+      }
+    }
+
+    function totalIntentosAprendizaje() {
+      return NeurobotLearningProgress.summary(evidenciaAprendizaje, clavesDeRetos()).attempts;
     }
 
     function categoriasDelNivelActual() {
@@ -1561,6 +1586,8 @@
 
       document.getElementById('progressLabel').textContent =
         `${completados.size} / ${TOTAL_NIVELES} completados`;
+      const evidenceLabel = document.getElementById('learningEvidenceLabel');
+      if (evidenceLabel) evidenceLabel.textContent = totalIntentosAprendizaje() + ' intentos registrados';
 
     }
 
@@ -2418,6 +2445,7 @@
         if (result.runId !== runId || runId !== idEjecucionNeurobot) return;
         worker.terminate(); if (workerNeurobot === worker) workerNeurobot = null;
         if (result.type !== 'RESULT' || result.status !== 'completed') {
+          if (TEMAS[temaActual]?.niveles[nivelActual]?.key) registrarIntentoAprendizaje(TEMAS[temaActual].niveles[nivelActual].key, 'execution-error');
           ultimasSalidas = null; ultimaMemoria = null; ultimoEstado = 'error';
           const messages = {
             syntax_error: 'El programa contiene una instrucción no compatible.',
@@ -2447,8 +2475,7 @@
         catch (error) { aprobado = false; }
         if (aprobado) {
           ultimoEstado = 'success';
-          completados.add(niv.key);
-          guardarProgresoPersistido();
+          registrarIntentoAprendizaje(niv.key, 'passed');
           initTopicSelector();
           renderLevelPills();
           statusEl.className = 'status-box success';
@@ -2462,13 +2489,15 @@
             statusEl.textContent = 'Completaste los ' + TOTAL_NIVELES + ' niveles disponibles de Neurobot.';
           }
         } else {
+          registrarIntentoAprendizaje(niv.key, 'needs-review');
           ultimoEstado = 'error'; statusEl.className = 'status-box error';
-          statusEl.textContent = 'El resultado aún no coincide con el reto. Revisa tus bloques.';
+          statusEl.textContent = 'El resultado aún no coincide con el reto. Revisa tus bloques y vuelve a intentarlo.';
         }
         renderSalidas();
       };
       worker.onerror = () => {
         if (runId !== idEjecucionNeurobot) return;
+        if (TEMAS[temaActual]?.niveles[nivelActual]?.key) registrarIntentoAprendizaje(TEMAS[temaActual].niveles[nivelActual].key, 'execution-error');
         worker.terminate(); if (workerNeurobot === worker) workerNeurobot = null;
         ultimasSalidas = null; ultimaMemoria = null; ultimoEstado = 'error';
         statusEl.className = 'status-box error';
