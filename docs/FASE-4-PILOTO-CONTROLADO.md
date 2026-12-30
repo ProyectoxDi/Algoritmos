@@ -63,6 +63,10 @@ Hasta que exista aprobación expresa y diseño específico:
 - No afirmar que una ejecución aprobada demuestra dominio, comprensión o transferencia.
 - No utilizar datos de estudiantes reales en fixtures, capturas ni CI.
 
+## Checklist operativo
+
+El checklist de preparación, operación, pausa y cierre está en [CHECKLIST-PILOTO-CONTROLADO.md](./CHECKLIST-PILOTO-CONTROLADO.md). Es un documento preparatorio: no autoriza el piloto y mantiene pendientes las aprobaciones institucionales, pedagógicas y de privacidad.
+
 ## Doble verificación requerida
 
 Cada bloque de esta fase debe tener:
