@@ -174,3 +174,10 @@ La extracción final del contenedor de acciones Blockly a la clase `.code-action
 Se incorporó `tests/blockly-workspace-regression.cjs` y su ejecución en el workflow CI. La prueba construye workspaces reales del curso y valida el ciclo completo Blockly → JavaScript generado → Worker aislado en tres patrones: listas y reversa, bucle con acumulador de memoria, y condicional con sensor. Las salidas esperadas son exactas (`[3,2,1]`, `8` y `BAJA`).
 
 **Estado:** implementación incorporada; pendiente CI sobre la nueva cabeza. La evidencia previa de 14 patrones JavaScript no sustituye esta nueva prueba de bloques conectados reales. No se promueve ninguna recomendación curricular a obligatoria.
+
+
+### Resultado — regresión de programas Blockly compuestos
+
+CI de push `52650981807` y pull_request `52650987798` completados con éxito sobre `da5814a557816624517317ae61c74a7fd228c058`. Resultado: 3/3 workspaces Blockly reales aprobados. Lista/reversa produjo `[3,2,1]`; bucle con acumulador produjo `8`; condicional con sensor produjo `BAJA`. El smoke integral previo también mantuvo 11/11 pruebas de seguridad, 300/300 retos y 948 comprobaciones estructurales, 17/17 hardening, 14/14 patrones Worker, 30/30 pruebas de política y 21/21 mediciones del banco (sin calibrar memoria ni cambiar límites).
+
+La cobertura de programas compuestos queda implementada y aprobada técnicamente en CI. La revisión pedagógica de workspaces de referencia sigue pendiente; no se han convertido recomendaciones en obligatoriedad.
