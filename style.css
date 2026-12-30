@@ -2031,3 +2031,27 @@ select.nav-select {
    Evitamos reglas CSS paralelas para que el cambio de tema no deje estilos obsoletos. */
 :root[data-theme="dark"] { --workspace-grid-color: #77777f; }
 :root[data-theme="light"] { --workspace-grid-color: #938879; }
+
+
+/* Indicador de intentos: evidencia de actividad, no una puntuación de dominio. */
+#learningEvidenceLabel {
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+
+/* Retroalimentación pedagógica: separada del estado técnico de ejecución. */
+.learning-feedback {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-raised);
+  color: var(--text);
+}
+.learning-feedback[hidden] { display: none; }
+.learning-feedback h3 { margin: 0 0 6px; font-size: 0.98rem; }
+.learning-feedback p { margin: 0 0 8px; line-height: 1.5; }
+.learning-feedback ol { margin: 0; padding-left: 22px; }
+.learning-feedback li { margin: 4px 0; line-height: 1.45; }

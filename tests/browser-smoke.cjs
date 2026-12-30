@@ -331,9 +331,38 @@ const path = require("node:path");
     }, challengeXml);
     await progressionPage.getByRole("button", { name: "Ejecutar algoritmo" }).click();
     await progressionPage.waitForFunction(() => document.querySelector("#statusMsg").textContent.includes("Nivel 1 completado"), { timeout: 15000 });
-    const savedProgress = await progressionPage.evaluate(() => JSON.parse(localStorage.getItem("neurobot-progress-v1")));
-    if (!savedProgress || savedProgress.version !== 1 || !savedProgress.completed.includes("T1-N1")) {
-      throw new Error("El progreso aprobado no se guardó correctamente: " + JSON.stringify(savedProgress));
+    let savedProgress = await progressionPage.evaluate(() => JSON.parse(localStorage.getItem("neurobot-progress-v1")));
+    if (!savedProgress || savedProgress.version !== 2 || !savedProgress.completed.includes("T1-N1") ||
+        savedProgress.challenges?.["T1-N1"]?.attempts !== 1 ||
+        savedProgress.challenges?.["T1-N1"]?.passedAttempts !== 1 ||
+        savedProgress.challenges?.["T1-N1"]?.lastOutcome !== "passed") {
+      throw new Error("El intento aprobado no se registró correctamente: " + JSON.stringify(savedProgress));
+    }
+    await progressionPage.evaluate(() => workspace.clear());
+    const incorrectXml = '<xml xmlns="https://developers.google.com/blockly/xml"><block type="nb_enviar" x="20" y="20"><value name="VAL"><block type="text"><field name="TEXT">Respuesta diferente</field></block></value></block></xml>';
+    await progressionPage.evaluate(xml => Blockly.Xml.domToWorkspace(Blockly.utils.xml.textToDom(xml), workspace), incorrectXml);
+    await progressionPage.getByRole("button", { name: "Ejecutar algoritmo" }).click();
+    await progressionPage.waitForFunction(() => document.querySelector("#statusMsg").textContent.includes("no coincide con el reto"), { timeout: 15000 });
+    const feedback = await progressionPage.locator("#learningFeedback").evaluate(el => ({
+      visible: !el.hidden,
+      title: document.querySelector("#learningFeedbackTitle").textContent,
+      message: document.querySelector("#learningFeedbackMessage").textContent,
+      steps: Array.from(document.querySelectorAll("#learningFeedbackSteps li")).map(item => item.textContent)
+    }));
+    if (!feedback.visible || !feedback.title.includes("revisar") || !feedback.message.includes("no coincide") || feedback.steps.length === 0) {
+      throw new Error("La retroalimentación pedagógica no se mostró correctamente: " + JSON.stringify(feedback));
+    }
+    await progressionPage.locator("#levelPills button").first().click();
+    const feedbackAfterNavigation = await progressionPage.locator("#learningFeedback").evaluate(el => el.hidden);
+    if (!feedbackAfterNavigation) {
+      throw new Error("La retroalimentación del reto anterior debe ocultarse al navegar a otro reto.");
+    }
+    savedProgress = await progressionPage.evaluate(() => JSON.parse(localStorage.getItem("neurobot-progress-v1")));
+    if (savedProgress.challenges?.["T1-N1"]?.attempts !== 2 ||
+        savedProgress.challenges?.["T1-N1"]?.passedAttempts !== 1 ||
+        savedProgress.challenges?.["T1-N1"]?.lastOutcome !== "needs-review" ||
+        !savedProgress.completed.includes("T1-N1")) {
+      throw new Error("El intento que requiere revisión no se registró correctamente: " + JSON.stringify(savedProgress));
     }
     await progressionPage.reload({ waitUntil: "networkidle" });
     await progressionPage.waitForFunction(() => document.querySelector("#levelTitle").textContent === "Primer encendido");
