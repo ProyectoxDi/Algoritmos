@@ -118,8 +118,8 @@ const path = require("node:path");
         await page.waitForFunction(() =>
           document.querySelector("#resultContainer .code-editor"));
         const generatedCode = await page.locator("#resultContainer").innerText();
-        if (!generatedCode.includes("enviar(") || !generatedCode.includes("Hola Neurobot")) {
-          throw new Error("La vista de código no refleja el workspace: " + generatedCode);
+        if (!generatedCode.includes("enviar(") || !generatedCode.includes("Salida incorrecta")) {
+          throw new Error("La vista de código no refleja el workspace actual: " + generatedCode);
         }
         await save("code");
 
