@@ -21,6 +21,46 @@ const path = require("node:path");
     });
 
     browser = await chromium.launch({ headless: true });
+
+    // Comprobar que el curso sobrevive si falla el CDN primario de Blockly.
+    const fallbackPage = await browser.newPage();
+    const fallbackErrors = [];
+    const fallbackRequests = [];
+    fallbackPage.on("pageerror", error => fallbackErrors.push(error.message));
+    fallbackPage.on("requestfailed", request => {
+      if (request.url().includes("unpkg.com/blockly@13.5.1/")) {
+        fallbackRequests.push(request.url());
+      }
+    });
+    fallbackPage.on("request", request => {
+      if (request.url().includes("cdn.jsdelivr.net/npm/blockly@13.5.1/")) {
+        fallbackRequests.push(request.url());
+      }
+    });
+    await fallbackPage.route("https://unpkg.com/blockly@13.5.1/**", route => route.abort());
+    await fallbackPage.goto("http://127.0.0.1:4173/curso.html", { waitUntil: "networkidle" });
+    await fallbackPage.waitForFunction(() =>
+      !!document.querySelector(".blocklyMainBackground") &&
+      !!window.Blockly &&
+      !!window.javascript?.javascriptGenerator,
+      { timeout: 90000 }
+    );
+    const fallbackLoaded = await fallbackPage.evaluate(() => ({
+      workspace: !!window.workspace,
+      blockly: !!window.Blockly,
+      generator: !!window.javascript?.javascriptGenerator
+    }));
+    const fallbackJsdelivrRequests = fallbackRequests.filter(url => url.includes("cdn.jsdelivr.net"));
+    if (fallbackErrors.length || fallbackRequests.filter(url => url.includes("unpkg.com")).length !== 4 ||
+        fallbackJsdelivrRequests.length !== 4 || !fallbackLoaded.workspace ||
+        !fallbackLoaded.blockly || !fallbackLoaded.generator) {
+      throw new Error("El fallback CDN de Blockly no completó la carga: " + JSON.stringify({
+        fallbackLoaded, fallbackRequests, fallbackErrors
+      }));
+    }
+    console.log("Fallback CDN Blockly: 4 recursos alternativos cargados y workspace inicializado.");
+    await fallbackPage.close();
+
     const page = await browser.newPage();
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
