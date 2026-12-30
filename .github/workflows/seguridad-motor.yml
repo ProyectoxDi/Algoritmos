@@ -27,6 +27,8 @@ jobs:
           npx playwright install --with-deps chromium firefox webkit
       - name: Ejecutar smoke test en navegador real
         run: node tests/browser-smoke.cjs
+      - name: Regresión de programas Blockly reales
+        run: node tests/blockly-workspace-regression.cjs
       - name: Accesibilidad y responsive en Chromium, Firefox y WebKit
         run: node tests/accessibility-compat.cjs
       - name: Capturar evidencia visual de portada y curso
