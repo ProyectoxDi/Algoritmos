@@ -10,7 +10,8 @@ Recopilar evidencia reproducible del Worker seguro en equipos reales antes de mo
 2. Registrar fabricante/modelo, CPU, RAM instalada, sistema operativo y versión exacta del navegador. Registrar si el equipo está conectado a corriente o batería y si hay ahorro de energía activo.
 3. Cerrar aplicaciones y pestañas no necesarias. No usar incógnito ni extensiones de bloqueo durante una ronda de referencia; documentar las excepciones.
 4. Ejecutar el banco tres veces en cada dispositivo. Cada ejecución incluye 3 escenarios y 7 repeticiones por escenario (21 ejecuciones Worker).
-5. Guardar el objeto `window.WORKER_PERFORMANCE_RESULT` desde la consola del navegador como JSON. Mantener juntos el JSON, la ficha del dispositivo y la fecha/hora.
+5. Al terminar la ronda, usar **Descargar evidencia JSON** en el banco. El botón se habilita cuando hay un resultado (completo o fallido) y descarga el objeto `window.WORKER_PERFORMANCE_RESULT`. Si se necesita auditoría adicional, el objeto también queda disponible en la consola.
+6. Mantener juntos el JSON descargado, la ficha del dispositivo y la fecha/hora. No editar el archivo original; si se anonimizan o transforman datos, conservar una copia derivada y documentar el cambio.
 6. Repetir en condiciones de batería/ahorro de energía si ese escenario forma parte del uso real del alumnado.
 7. No comparar equipos si cambian el navegador, versión, alimentación o condiciones de fondo sin anotar esas diferencias.
 
