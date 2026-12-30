@@ -435,6 +435,64 @@ const path = require("node:path");
     console.log("Acceso independiente al Tema 6, inicio en Reto 1 y regreso al catálogo: aprobados.");
     await independentTopicPage.close();
 
+    // Persistencia real: almacenamiento bloqueado, cuota excedida y JSON corrupto.
+    for (const storageMode of ["blocked", "quota", "corrupt"]) {
+      const storagePage = await browser.newPage();
+      const storageErrors = [];
+      storagePage.on("pageerror", error => storageErrors.push(error.message));
+      await storagePage.addInitScript(mode => {
+        const key = "neurobot-progress-v1";
+        const originalGet = Storage.prototype.getItem;
+        const originalSet = Storage.prototype.setItem;
+        Storage.prototype.getItem = function (name) {
+          if (this === window.localStorage && name === key) {
+            if (mode === "blocked") throw new DOMException("Storage blocked", "SecurityError");
+            if (mode === "corrupt") return "{not-valid-json";
+          }
+          return originalGet.call(this, name);
+        };
+        Storage.prototype.setItem = function (name, value) {
+          if (this === window.localStorage && name === key && mode !== "corrupt") {
+            const errorName = mode === "quota" ? "QuotaExceededError" : "SecurityError";
+            throw new DOMException("Storage write rejected", errorName);
+          }
+          return originalSet.call(this, name, value);
+        };
+      }, storageMode);
+      await storagePage.goto("http://127.0.0.1:4173/curso.html", { waitUntil: "networkidle" });
+      await storagePage.waitForSelector("#blocklyDiv .blocklySvg", { timeout: 90000 });
+      if (storageMode === "corrupt") {
+        const corruptNotice = await storagePage.locator("#learningEvidenceLabel").textContent();
+        if (!corruptNotice.includes("datos locales inválidos")) {
+          throw new Error("El JSON corrupto no se comunicó al iniciar: " + corruptNotice);
+        }
+      }
+      await storagePage.evaluate(xml => {
+        Blockly.Xml.domToWorkspace(Blockly.utils.xml.textToDom(xml), workspace);
+      }, challengeXml);
+      await storagePage.getByRole("button", { name: "Ejecutar algoritmo" }).click();
+      await storagePage.waitForFunction(() => document.querySelector("#statusMsg").textContent.includes("Nivel 1 completado"), { timeout: 15000 });
+      const storageState = await storagePage.evaluate(() => ({
+        label: document.querySelector("#learningEvidenceLabel").textContent,
+        status: document.querySelector("#statusMsg").textContent,
+        stored: localStorage.getItem("neurobot-progress-v1")
+      }));
+      if (storageErrors.length || !storageState.label.includes("1 intentos registrados")) {
+        throw new Error("El curso falló al registrar un intento con storage " + storageMode + ": " + JSON.stringify({ storageState, storageErrors }));
+      }
+      if (storageMode === "corrupt") {
+        const recovered = JSON.parse(storageState.stored);
+        if (recovered.challenges?.["T1-N1"]?.attempts !== 1 ||
+            !storageState.label.includes("guardado local disponible")) {
+          throw new Error("No se recuperó el almacenamiento corrupto tras un guardado válido: " + JSON.stringify(storageState));
+        }
+      } else if (!storageState.label.includes("solo dura esta sesión") || storageState.stored !== null) {
+        throw new Error("El fallo de persistencia no se informó correctamente (" + storageMode + "): " + JSON.stringify(storageState));
+      }
+      console.log("Persistencia " + storageMode + ": el reto se ejecuta sin error y el estado de guardado es explícito.");
+      await storagePage.close();
+    }
+
 
   } finally {
     if (browser) await browser.close();
