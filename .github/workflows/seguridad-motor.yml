@@ -13,7 +13,7 @@ permissions:
 jobs:
   chromium-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Obtener código
         uses: actions/checkout@v4
@@ -31,10 +31,14 @@ jobs:
         run: node tests/accessibility-compat.cjs
       - name: Capturar evidencia visual de portada y curso
         run: node tests/visual-capture.cjs
+      - name: Capturar estados reales de Blockly
+        run: node tests/visual-states.cjs
       - name: Publicar capturas de auditoría visual
         uses: actions/upload-artifact@v4
         with:
           name: neurobot-visual-audit
-          path: artifacts/visual-audit/*.png
+          path: |
+            artifacts/visual-audit/*.png
+            artifacts/visual-states/*.png
           if-no-files-found: error
           retention-days: 7
