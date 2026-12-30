@@ -15,6 +15,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.5rem;bo
 <h1>Medición de rendimiento del Worker seguro</h1>
 <p>Este banco recopila tiempo informado por el Worker, pasos interpretados y metadatos del entorno. La lectura de memoria, cuando existe, corresponde al heap JavaScript expuesto por el navegador; no a una medición aislada del Worker. No modifica límites ni declara calibración en equipos de gama baja.</p>
 <button id="run">Ejecutar mediciones</button>
+<button id="download" type="button" disabled>Descargar evidencia JSON</button>
 <p id="status" role="status" aria-live="polite">Pendiente.</p>
 <div id="results"></div>
 <pre id="evidence">Sin mediciones.</pre>
@@ -45,8 +46,8 @@ worker.onerror=function(event){if(done)return;done=true;clearTimeout(timer);work
 worker.postMessage({type:"RUN",runId:id,code:code});
 });}
 async function run(){
-var button=document.getElementById("run"),status=document.getElementById("status"),evidence=document.getElementById("evidence"),container=document.getElementById("results");
-button.disabled=true;status.textContent="Midiendo…";container.textContent="";
+var button=document.getElementById("run"),download=document.getElementById("download"),status=document.getElementById("status"),evidence=document.getElementById("evidence"),container=document.getElementById("results");
+button.disabled=true;download.disabled=true;status.textContent="Midiendo…";container.textContent="";
 var report={schemaVersion:2,repeats:REPEATS,limitsChanged:false,calibration:"not-calibrated",environment:environment(),heapBefore:heapSnapshot(),note:"durationMs es el tiempo observado dentro del Worker. performance.memory, cuando está disponible, representa el heap JavaScript del navegador y no aísla el heap del Worker. La ausencia de la API se informa como unavailable; no se infieren valores.",cases:[],failures:[]};
 try{
 for(var c=0;c<cases.length;c++){
@@ -63,14 +64,24 @@ report.cases.push({name:test.name,repetitions:REPEATS,status:"passed",expected:t
 report.heapAfter=heapSnapshot();
 report.heapDeltaBytes=report.heapBefore.status==="available"&&report.heapAfter.status==="available"?report.heapAfter.usedJSHeapSize-report.heapBefore.usedJSHeapSize:null;
 report.summary={passed:report.cases.length,total:cases.length,workerRuns:report.cases.length*REPEATS};
-window.WORKER_PERFORMANCE_RESULT=report;
+window.WORKER_PERFORMANCE_RESULT=report;download.disabled=false;
 status.textContent="Mediciones completadas: "+report.summary.workerRuns+" ejecuciones Worker aprobadas. Límites sin cambios; calibración pendiente.";
 container.innerHTML="<table><thead><tr><th>Caso</th><th>Tiempo mediano (ms)</th><th>Pasos medianos</th><th>Repeticiones</th></tr></thead><tbody>"+report.cases.map(function(item){return "<tr><td>"+item.name+"</td><td>"+item.durationMs.median+"</td><td>"+item.steps.median+"</td><td>"+REPEATS+"</td></tr>";}).join("")+"</tbody></table>";
 evidence.textContent=JSON.stringify(report,null,2);
-}catch(error){report.heapAfter=heapSnapshot();report.failures.push(error.message);report.summary={passed:report.cases.length,total:cases.length};window.WORKER_PERFORMANCE_RESULT=report;status.textContent="Medición incompleta: "+error.message;evidence.textContent=JSON.stringify(report,null,2);}
+}catch(error){report.heapAfter=heapSnapshot();report.failures.push(error.message);report.summary={passed:report.cases.length,total:cases.length};window.WORKER_PERFORMANCE_RESULT=report;download.disabled=false;status.textContent="Medición incompleta: "+error.message;evidence.textContent=JSON.stringify(report,null,2);}
 finally{button.disabled=false;}
 }
 document.getElementById("run").addEventListener("click",run);
+document.getElementById("download").addEventListener("click",function(){
+var report=window.WORKER_PERFORMANCE_RESULT;
+if(!report)return;
+var blob=new Blob([JSON.stringify(report,null,2)],{type:"application/json;charset=utf-8"});
+var url=URL.createObjectURL(blob),link=document.createElement("a");
+var stamp=new Date().toISOString().replace(/[:.]/g,"-");
+link.href=url;link.download="neurobot-worker-performance-"+stamp+".json";
+document.body.appendChild(link);link.click();link.remove();
+setTimeout(function(){URL.revokeObjectURL(url);},1000);
+});
 }());
 </script>
 </body>
