@@ -379,7 +379,7 @@ const path = require("node:path");
     }));
     if (restoredProgression.levels.filter(level => !level.disabled).length !== 2 ||
         !restoredProgression.levels[0].label.includes("completado") ||
-        restoredProgression.levels[2].disabled ||
+        !restoredProgression.levels[2].disabled ||
         restoredProgression.topicOptions.some(option => option.disabled)) {
       throw new Error("La restauración o la independencia de temas no es correcta: " + JSON.stringify(restoredProgression));
     }
