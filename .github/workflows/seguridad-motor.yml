@@ -2,9 +2,9 @@ name: Seguridad del motor
 
 on:
   pull_request:
-    branches: [main, feat/fase-2-evidencia-calibracion]
+    branches: [main, feat/fase-2-evidencia-calibracion, feat/fase-3-evaluacion-aprendizaje]
   push:
-    branches: [feat/fase-1-motor-seguro, feat/fase-3-evaluacion-aprendizaje]
+    branches: [feat/fase-1-motor-seguro, feat/fase-3-evaluacion-aprendizaje, feat/fase-4-piloto-controlado]
   workflow_dispatch:
 
 permissions:
@@ -29,6 +29,8 @@ jobs:
         run: node tests/learning-progress.cjs
       - name: Verificar retroalimentación pedagógica de Fase 3
         run: node tests/learning-feedback.cjs
+      - name: Verificar privacidad y resiliencia del progreso local
+        run: node tests/learning-privacy.cjs
       - name: Instalar Chromium y Playwright
         run: |
           npm install --no-save playwright axe-core
