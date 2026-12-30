@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pruebas de tema visual — Neurobot</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body>
+  <header class="section-info">
+    <div class="brand"><h1>Pruebas de tema</h1></div>
+    <button type="button" id="themeToggle" class="theme-toggle">☀️ Modo claro</button>
+  </header>
+  <main class="section-result" style="padding:24px">
+    <div id="sample" class="hint-card"><h3>Contraste</h3><p>Texto de prueba del tema.</p></div>
+    <pre id="results"></pre>
+  </main>
+  <script>
+    (function () {
+      var results = [];
+      function check(name, condition) {
+        results.push({ name: name, passed: !!condition });
+      }
+      function luminance(color) {
+        var values = color.match(/[0-9.]+/g).slice(0, 3).map(Number).map(function (value) {
+          value /= 255;
+          return value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * values[0] + 0.7152 * values[1] + 0.0722 * values[2];
+      }
+      function contrast(foreground, background) {
+        var a = luminance(foreground), b = luminance(background);
+        return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      }
+      try {
+      try { localStorage.removeItem("neurobot-theme"); } catch (_) {}
+      var originalMatchMedia = window.matchMedia;
+      window.matchMedia = function () {
+        return { matches: true, addEventListener: function () {} };
+      };
+      NeurobotTheme.init();
+      check("El sistema claro se respeta como preferencia inicial", NeurobotTheme.getTheme() === "light");
+      check("El atributo data-theme se aplica al documento", document.documentElement.getAttribute("data-theme") === "light");
+      check("El botón anuncia el estado actual", document.getElementById("themeToggle").getAttribute("aria-pressed") === "true");
+      var lightContrast = contrast(getComputedStyle(document.body).color, getComputedStyle(document.body).backgroundColor);
+      check("El contraste de texto en modo claro cumple WCAG AA", lightContrast >= 4.5);
+      NeurobotTheme.toggleTheme();
+      var darkContrast = contrast(getComputedStyle(document.body).color, getComputedStyle(document.body).backgroundColor);
+      check("El contraste de texto en modo oscuro cumple WCAG AA", darkContrast >= 4.5);
+      check("El usuario puede cambiar a modo oscuro", NeurobotTheme.getTheme() === "dark");
+      check("La preferencia manual se persiste", localStorage.getItem("neurobot-theme") === "dark");
+      NeurobotTheme.toggleTheme();
+      check("El cambio de vuelta a modo claro funciona", NeurobotTheme.getTheme() === "light");
+      var lightBackground = getComputedStyle(document.body).backgroundColor;
+      NeurobotTheme.toggleTheme();
+      var darkBackground = getComputedStyle(document.body).backgroundColor;
+      check("Las superficies tienen colores distintos en cada tema", lightBackground !== darkBackground);
+      check("El nombre accesible coincide con la etiqueta visible", document.getElementById("themeToggle").getAttribute("aria-label") === document.getElementById("themeToggle").textContent);
+      window.matchMedia = originalMatchMedia;
+      window.THEME_TEST_RESULT = { passed: results.filter(function (x) { return x.passed; }).length, total: results.length, failures: results.filter(function (x) { return !x.passed; }) };
+      document.getElementById("results").textContent = JSON.stringify(window.THEME_TEST_RESULT, null, 2);
+    } catch (error) {
+      window.THEME_TEST_RESULT = { passed: 0, total: 10, failures: [{ name: error.message }] };
+      document.getElementById("results").textContent = JSON.stringify(window.THEME_TEST_RESULT, null, 2);
+    }
+  }());
+  </script>
+</body>
+</html>

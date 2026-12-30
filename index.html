@@ -11,11 +11,15 @@
 
   <title>NEUROBOT — Academia de Algoritmos</title>
 
+  <script src="js/theme.js"></script>
+  <script>NeurobotTheme.applyInitialTheme();</script>
   <!-- ESTILOS EXCLUSIVOS DE LA PANTALLA PRINCIPAL -->
   <link rel="stylesheet" href="style-index.css">
 </head>
 
 <body>
+
+  <button type="button" id="themeToggle" class="theme-toggle theme-toggle-floating" aria-pressed="false">Modo claro</button>
 
   <!-- =====================================================
        PANTALLA 1: PRESENTACIÓN Y SELECCIÓN DE NIVEL
@@ -40,7 +44,7 @@
 
         <div class="brand-info">
           <h1>NEUROBOT</h1>
-          <p>ACADEMIA DE ALGORITMOS</p>
+          <p>Academia de algoritmos</p>
         </div>
 
       </div>
@@ -53,7 +57,7 @@
       <div class="welcome-content">
 
         <span class="section-eyebrow">
-          APRENDE · CREA · RESUELVE
+          Aprende · crea · resuelve
         </span>
 
         <h2>
@@ -86,7 +90,7 @@
             data-level="basico"
           >
 
-            <span class="level-icon">🌱</span>
+            <span class="level-icon" aria-hidden="true">01</span>
 
             <span class="level-name">Básico</span>
 
@@ -110,7 +114,7 @@
             data-level="intermedio"
           >
 
-            <span class="level-icon">🚀</span>
+            <span class="level-icon" aria-hidden="true">02</span>
 
             <span class="level-name">Intermedio</span>
 
@@ -134,7 +138,7 @@
             data-level="avanzado"
           >
 
-            <span class="level-icon">🏆</span>
+            <span class="level-icon" aria-hidden="true">03</span>
 
             <span class="level-name">Avanzado</span>
 
@@ -187,9 +191,7 @@
 
         <div class="topics-heading">
 
-          <span id="nivelIcono" class="topics-level-icon">
-            🌱
-          </span>
+          <span id="nivelIcono" class="topics-level-icon" aria-hidden="true">01</span>
 
           <div>
             <h1 id="tituloNivel">Nivel Básico</h1>
@@ -276,6 +278,8 @@
 
   <script>
 
+    NeurobotTheme.init();
+
     // -----------------------------------------------------
     // 1. CONFIGURACIÓN DE LOS NIVELES
     // -----------------------------------------------------
@@ -284,7 +288,7 @@
 
       basico: {
         nombre: "Básico",
-        icono: "🌱",
+        icono: "01",
         descripcion: "Comienza desde cero y aprende paso a paso.",
         inicio: 1,
         fin: 10
@@ -292,7 +296,7 @@
 
       intermedio: {
         nombre: "Intermedio",
-        icono: "🚀",
+        icono: "02",
         descripcion: "Resuelve retos y combina instrucciones.",
         inicio: 11,
         fin: 20
@@ -300,7 +304,7 @@
 
       avanzado: {
         nombre: "Avanzado",
-        icono: "🏆",
+        icono: "03",
         descripcion: "Desarrolla algoritmos con mayor dificultad.",
         inicio: 21,
         fin: 30
@@ -417,7 +421,6 @@
 
         listaTemas.innerHTML = `
           <div class="topics-error">
-            <span>⚠️</span>
             <h3>No se encontraron temas</h3>
             <p>
               Verifica que los archivos temario_1.js
@@ -544,6 +547,22 @@
 
     // Botón volver.
     btnVolverInicio.addEventListener("click", volverInicio);
+
+    // El editor regresa directamente al catálogo del nivel y conserva
+    // el tema desde el que se volvió, sin abrir de nuevo la portada.
+    const parametrosEntrada = new URLSearchParams(window.location.search);
+    const nivelEntrada = parametrosEntrada.get("nivel");
+    const temaEntrada = Number(parametrosEntrada.get("tema"));
+    if (parametrosEntrada.get("mostrarTemas") === "1" && CONFIG_NIVELES[nivelEntrada]) {
+      abrirNivel(nivelEntrada);
+      if (Number.isInteger(temaEntrada) && temaEntrada > 0) {
+        const tarjetaTema = listaTemas.querySelector('[data-tema="' + temaEntrada + '"]');
+        if (tarjetaTema) {
+          tarjetaTema.focus({ preventScroll: true });
+          tarjetaTema.scrollIntoView({ block: "nearest" });
+        }
+      }
+    }
 
 
     // -----------------------------------------------------

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEUROBOT — Medición de rendimiento del Worker</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;color:var(--text,#172033);background:var(--background,#fff)}
+button{padding:.65rem 1rem;border:1px solid #888;border-radius:7px;cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#8882;border-radius:8px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.5rem;border-bottom:1px solid #8886}
+</style>
+</head>
+<body>
+<h1>Medición de rendimiento del Worker seguro</h1>
+<p>Este banco recopila tiempo informado por el Worker y pasos interpretados en ejecuciones repetidas. No modifica límites ni declara calibración de memoria o rendimiento en equipos de gama baja.</p>
+<button id="run">Ejecutar mediciones</button>
+<p id="status" role="status" aria-live="polite">Pendiente.</p>
+<div id="results"></div>
+<pre id="evidence">Sin mediciones.</pre>
+<script>
+(function(){
+"use strict";
+var cases=[
+{name:"Aritmética y salida",code:"var total=0;for(var i=1;i<=100;i++){total+=i;}enviar(total);",expected:[5050]},
+{name:"Listas y transformación",code:"var a=[];for(var i=0;i<80;i++){a.push(i*2);}a.reverse();enviar(a.length);enviar(a[0]);enviar(a[79]);",expected:[80,158,0]},
+{name:"Texto y memoria",code:"memoria.contador=0;var s='neurobot';for(var i=0;i<40;i++){memoria.contador+=s.length;}enviar(memoria.contador);",expected:[320]}
+];
+var REPEATS=7;
+function same(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+function percentile(values,p){var sorted=values.slice().sort(function(a,b){return a-b;});return sorted[Math.min(sorted.length-1,Math.ceil(p*sorted.length)-1)];}
+function execute(code){return new Promise(function(resolve,reject){
+var worker=new Worker("../js/runner.worker.js"),id=Date.now()+Math.floor(Math.random()*100000),done=false;
+var timer=setTimeout(function(){if(done)return;done=true;worker.terminate();reject(Error("Tiempo de espera externo agotado."));},9000);
+worker.onmessage=function(event){if(done||event.data.runId!==id||event.data.type!=="RESULT")return;done=true;clearTimeout(timer);worker.terminate();resolve(event.data);};
+worker.onerror=function(event){if(done)return;done=true;clearTimeout(timer);worker.terminate();reject(Error(event.message||"Error del Worker."));};
+worker.postMessage({type:"RUN",runId:id,code:code});
+});}
+async function run(){
+var button=document.getElementById("run"),status=document.getElementById("status"),evidence=document.getElementById("evidence"),container=document.getElementById("results");
+button.disabled=true;status.textContent="Midiendo…";container.textContent="";
+var report={schemaVersion:1,repeats:REPEATS,limitsChanged:false,calibration:"not-calibrated",note:"durationMs es el tiempo observado dentro del Worker; no es medición de memoria real ni representa equipos de bajo rendimiento.",cases:[],failures:[]};
+try{
+for(var c=0;c<cases.length;c++){
+var test=cases[c],durations=[],steps=[],outputs=[],statuses=[];
+for(var n=0;n<REPEATS;n++){
+var result=await execute(test.code);
+statuses.push(result.status);
+if(result.status!=="completed"||!same(result.salidas,test.expected)){
+throw Error(test.name+" falló en repetición "+(n+1)+": "+JSON.stringify({status:result.status,outputs:result.salidas,message:result.message}));
+}
+durations.push(result.durationMs);steps.push(result.steps);outputs.push(result.salidas);
+}
+report.cases.push({name:test.name,repetitions:REPEATS,status:"passed",expected:test.expected,outputs:outputs[0],durationMs:{min:Math.min.apply(null,durations),median:percentile(durations,.5),p95:percentile(durations,.95),max:Math.max.apply(null,durations)},steps:{min:Math.min.apply(null,steps),median:percentile(steps,.5),p95:percentile(steps,.95),max:Math.max.apply(null,steps)}});
+}
+report.summary={passed:report.cases.length,total:cases.length,workerRuns:report.cases.length*REPEATS};
+window.WORKER_PERFORMANCE_RESULT=report;
+status.textContent="Mediciones completadas: "+report.summary.workerRuns+" ejecuciones Worker aprobadas. Límites sin cambios; calibración pendiente.";
+container.innerHTML="<table><thead><tr><th>Caso</th><th>Tiempo mediano (ms)</th><th>Pasos medianos</th><th>Repeticiones</th></tr></thead><tbody>"+report.cases.map(function(item){return "<tr><td>"+item.name+"</td><td>"+item.durationMs.median+"</td><td>"+item.steps.median+"</td><td>"+REPEATS+"</td></tr>";}).join("")+"</tbody></table>";
+evidence.textContent=JSON.stringify(report,null,2);
+}catch(error){report.failures.push(error.message);report.summary={passed:report.cases.length,total:cases.length};window.WORKER_PERFORMANCE_RESULT=report;status.textContent="Medición incompleta: "+error.message;evidence.textContent=JSON.stringify(report,null,2);}
+finally{button.disabled=false;}
+}
+document.getElementById("run").addEventListener("click",run);
+}());
+</script>
+</body>
+</html>

@@ -12,7 +12,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Crear una lista vacía",
         desc: "Una lista es como una fila de casilleros donde puedes guardar varios datos juntos. Hoy vas a crear tu primera lista vacía.",
-        goal: "🎯 Reto: Crea una lista vacía, guárdala en 'a' y envíala a salida.",
+        goal: "Reto: Crea una lista vacía, guárdala en 'a' y envíala a salida.",
         pista: {
           categorias: ["Memoria", "Listas", "Salida"],
           bloques: [
@@ -33,7 +33,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Lista con tres números",
         desc: "Con 'crear lista con' puedes guardar varios números de una sola vez, como si pusieras tres objetos en una caja.",
-        goal: "🎯 Reto: Crea la lista [10, 20, 30], guárdala en 'a' y envíala a salida.",
+        goal: "Reto: Crea la lista [10, 20, 30], guárdala en 'a' y envíala a salida.",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -55,7 +55,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Lista con textos",
         desc: "Las listas también pueden guardar palabras, nombres o colores.",
-        goal: "🎯 Reto: Crea la lista ['Rojo', 'Verde', 'Azul'], guárdala en 'a' y envíala a salida.",
+        goal: "Reto: Crea la lista ['Rojo', 'Verde', 'Azul'], guárdala en 'a' y envíala a salida.",
         pista: {
           categorias: ["Memoria", "Listas", "Texto", "Salida"],
           bloques: [
@@ -77,7 +77,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Lista repetida",
         desc: "Si necesitas una lista con el mismo valor repetido varias veces, usa 'crear lista con elemento ... repetido ... veces'.",
-        goal: "🎯 Reto: Crea una lista con el número 5 repetido 4 veces ([5, 5, 5, 5]) en 'a' y envíala.",
+        goal: "Reto: Crea una lista con el número 5 repetido 4 veces ([5, 5, 5, 5]) en 'a' y envíala.",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -99,7 +99,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "¿La lista está vacía?",
         desc: "El bloque 'está vacía' de Listas responde 'true' si no tiene elementos o 'false' si ya tiene alguno.",
-        goal: "🎯 Reto: Guarda una lista vacía en 'a' y envía si 'a' está vacía (true).",
+        goal: "Reto: Guarda una lista vacía en 'a' y envía si 'a' está vacía (true).",
         pista: {
           categorias: ["Memoria", "Listas", "Salida"],
           bloques: [
@@ -121,7 +121,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Lista no vacía",
         desc: "Ahora comprueba lo mismo, pero sobre una lista que sí tiene elementos.",
-        goal: "🎯 Reto: Guarda [1, 2, 3] en 'a' y envía si 'a' está vacía (false).",
+        goal: "Reto: Guarda [1, 2, 3] en 'a' y envía si 'a' está vacía (false).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -143,7 +143,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Longitud de una lista",
         desc: "El bloque 'longitud de' cuenta cuántos elementos hay dentro de una lista.",
-        goal: "🎯 Reto: Guarda [10, 20, 30] en 'a' y envía la longitud de 'a' (3).",
+        goal: "Reto: Guarda [10, 20, 30] en 'a' y envía la longitud de 'a' (3).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -165,7 +165,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Invertir una lista",
         desc: "El bloque 'invertir' cambia el orden de los elementos: el primero pasa a ser el último y el último pasa a ser el primero.",
-        goal: "🎯 Reto: Guarda [1, 2, 3] en 'a' y envía el resultado de invertir 'a' ([3, 2, 1]).",
+        goal: "Reto: Guarda [1, 2, 3] en 'a' y envía el resultado de invertir 'a' ([3, 2, 1]).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -187,7 +187,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Lista de un solo elemento",
         desc: "También puedes guardar un único dato dentro de una lista; su longitud será 1.",
-        goal: "🎯 Reto: Guarda [42] en 'a' y envía su longitud (1).",
+        goal: "Reto: Guarda [42] en 'a' y envía su longitud (1).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -209,7 +209,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Etiqueta con cantidad",
         desc: "Combina texto con la longitud de una lista para informar cuántos elementos tiene.",
-        goal: "🎯 Reto: Guarda [5, 10, 15] en 'a' y muestra exactamente: Elementos: 3",
+        goal: "Reto: Guarda [5, 10, 15] en 'a' y muestra exactamente: Elementos: 3",
         pista: {
           categorias: ["Memoria", "Listas", "Texto", "Salida"],
           bloques: [
@@ -242,7 +242,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Primer elemento",
         desc: "Con el bloque 'en la lista ... obtener' puedes consultar un elemento puntual sin borrar los demás. ¡Empecemos por el primero!",
-        goal: "🎯 Reto: Guarda [10, 20, 30] en 'a' y obtén el primer elemento (10).",
+        goal: "Reto: Guarda [10, 20, 30] en 'a' y obtén el primer elemento (10).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -264,7 +264,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Último elemento",
         desc: "Sin importar qué tan larga sea la lista, elegir 'último' siempre te devuelve el elemento del final.",
-        goal: "🎯 Reto: Guarda [10, 20, 30] en 'a' y obtén el último elemento (30).",
+        goal: "Reto: Guarda [10, 20, 30] en 'a' y obtén el último elemento (30).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -285,7 +285,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Segundo elemento (#2)",
         desc: "Para obtener un elemento del medio usamos '#' seguido de su posición. En estos bloques, la primera posición es #1.",
-        goal: "🎯 Reto: Guarda [10, 20, 30] en 'a' y obtén el elemento #2 (20).",
+        goal: "Reto: Guarda [10, 20, 30] en 'a' y obtén el elemento #2 (20).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -307,7 +307,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Sumar primero + último",
         desc: "Puedes obtener dos elementos de la misma lista y hacer operaciones matemáticas con ellos.",
-        goal: "🎯 Reto: Guarda [5, 15, 25] en 'a' y envía la suma del primero más el último (30).",
+        goal: "Reto: Guarda [5, 15, 25] en 'a' y envía la suma del primero más el último (30).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -331,7 +331,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Buscar posición de un valor",
         desc: "El bloque 'encontrar la primera aparición de' busca un valor dentro de la lista y devuelve la posición en la que aparece.",
-        goal: "🎯 Reto: Guarda [10, 20, 30] en 'a' y envía la posición del número 20 (2).",
+        goal: "Reto: Guarda [10, 20, 30] en 'a' y envía la posición del número 20 (2).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -353,7 +353,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Posición de un texto",
         desc: "La búsqueda también funciona con palabras dentro de una lista de textos.",
-        goal: "🎯 Reto: Guarda ['Sol', 'Luna', 'Mar'] en 'a' y busca la posición de 'Mar' (3).",
+        goal: "Reto: Guarda ['Sol', 'Luna', 'Mar'] en 'a' y busca la posición de 'Mar' (3).",
         pista: {
           categorias: ["Memoria", "Listas", "Texto", "Salida"],
           bloques: [
@@ -375,7 +375,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Reemplazar un elemento",
         desc: "Con 'en la lista ... establecer' puedes cambiar el valor que está en una posición específica sin modificar los demás elementos.",
-        goal: "🎯 Reto: Guarda [10, 20, 30] en 'a', cambia el elemento #2 por 99 y envía la lista.",
+        goal: "Reto: Guarda [10, 20, 30] en 'a', cambia el elemento #2 por 99 y envía la lista.",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -397,7 +397,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Eliminar y obtener el primero",
         desc: "En el bloque de listas puedes elegir 'eliminar' para quitar un elemento. Después, la lista tendrá un elemento menos.",
-        goal: "🎯 Reto: Guarda [10, 20, 30] en 'a'. Elimina el primero y envía la longitud nueva de 'a' (2).",
+        goal: "Reto: Guarda [10, 20, 30] en 'a'. Elimina el primero y envía la longitud nueva de 'a' (2).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -419,7 +419,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Insertar al final",
         desc: "Con el bloque de listas puedes cambiar la opción 'establecer' por 'insertar en' y agregar un nuevo elemento al final.",
-        goal: "🎯 Reto: Guarda [1, 2] en 'a', inserta 3 en la última posición y envía la longitud de 'a' (3).",
+        goal: "Reto: Guarda [1, 2] en 'a', inserta 3 en la última posición y envía la longitud de 'a' (3).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -441,7 +441,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Primero y último",
         desc: "Muestra en dos resultados distintos el primer elemento y el último elemento de una lista.",
-        goal: "🎯 Reto: Guarda [7, 14, 21, 28] en 'a'. Envía primero el primer elemento (7) y luego el último (28).",
+        goal: "Reto: Guarda [7, 14, 21, 28] en 'a'. Envía primero el primer elemento (7) y luego el último (28).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -473,7 +473,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Imprimir cada elemento",
         desc: "Con un bucle y un contador puedes recorrer una lista elemento por elemento y mostrar todos sus valores en orden.",
-        goal: "🎯 Reto: Guarda [10, 20, 30] en 'a'. Recorre sus 3 elementos y envíalos en orden: 10, 20, 30.",
+        goal: "Reto: Guarda [10, 20, 30] en 'a'. Recorre sus 3 elementos y envíalos en orden: 10, 20, 30.",
         pista: {
           categorias: ["Memoria", "Listas", "Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -497,7 +497,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Sumar toda una lista",
         desc: "Una tarea muy útil es recorrer una lista y sumar todos los números que contiene usando un acumulador.",
-        goal: "🎯 Reto: Guarda [10, 20, 30] en 'a'. Súmalos en 'suma' y envía el resultado (60).",
+        goal: "Reto: Guarda [10, 20, 30] en 'a'. Súmalos en 'suma' y envía el resultado (60).",
         pista: {
           categorias: ["Memoria", "Listas", "Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -520,7 +520,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Duplicar cada elemento al mostrar",
         desc: "Mientras recorres la lista, puedes hacer un cálculo con cada elemento antes de enviarlo a salida.",
-        goal: "🎯 Reto: Guarda [1, 2, 3] en 'a'. Envía el doble de cada elemento: 2, 4, 6.",
+        goal: "Reto: Guarda [1, 2, 3] en 'a'. Envía el doble de cada elemento: 2, 4, 6.",
         pista: {
           categorias: ["Memoria", "Listas", "Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -544,7 +544,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Imprimir al revés",
         desc: "Si inicias el contador en la última posición de la lista y restas 1 en cada vuelta, recorres los elementos desde el final hasta el principio.",
-        goal: "🎯 Reto: Guarda [10, 20, 30] en 'a' y envía sus elementos al revés: 30, 20, 10.",
+        goal: "Reto: Guarda [10, 20, 30] en 'a' y envía sus elementos al revés: 30, 20, 10.",
         pista: {
           categorias: ["Memoria", "Listas", "Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -567,7 +567,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Suma rápida con bloque",
         desc: "En la categoría Cálculos hay un bloque llamado 'suma de la lista' que permite sumar todos los números de una lista directamente.",
-        goal: "🎯 Reto: Guarda [5, 10, 15] en 'a' y usa 'suma de la lista' para enviar el resultado (30).",
+        goal: "Reto: Guarda [5, 10, 15] en 'a' y usa 'suma de la lista' para enviar el resultado (30).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -589,7 +589,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Promedio de una lista",
         desc: "El promedio se obtiene al sumar todos los valores y dividir el resultado entre la cantidad de elementos. El bloque de lista puede calcularlo directamente.",
-        goal: "🎯 Reto: Guarda [10, 20, 30] en 'a' y envía el promedio de 'a' (20).",
+        goal: "Reto: Guarda [10, 20, 30] en 'a' y envía el promedio de 'a' (20).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -611,7 +611,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Valor máximo",
         desc: "Puedes encontrar el número más grande guardado en una lista usando la opción 'máximo'.",
-        goal: "🎯 Reto: Guarda [12, 45, 8] en 'a' y envía el valor máximo (45).",
+        goal: "Reto: Guarda [12, 45, 8] en 'a' y envía el valor máximo (45).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -633,7 +633,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Valor mínimo",
         desc: "Ahora puedes encontrar el número más pequeño de una lista usando la opción 'mínimo'.",
-        goal: "🎯 Reto: Guarda [12, 45, 8] en 'a' y envía el valor mínimo (8).",
+        goal: "Reto: Guarda [12, 45, 8] en 'a' y envía el valor mínimo (8).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -655,7 +655,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Recorrer una lista de textos",
         desc: "Con un bucle y un contador también puedes recorrer una lista de palabras y mostrarlas una por una en el mismo orden.",
-        goal: "🎯 Reto: Guarda ['Uno', 'Dos', 'Tres'] en 'a' y envía sus elementos uno por uno.",
+        goal: "Reto: Guarda ['Uno', 'Dos', 'Tres'] en 'a' y envía sus elementos uno por uno.",
         pista: {
           categorias: ["Memoria", "Listas", "Bucles", "Texto", "Salida"],
           bloques: [
@@ -678,7 +678,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Etiquetar suma total",
         desc: "Combina texto con el bloque 'suma de la lista' para presentar el resultado final con una etiqueta.",
-        goal: "🎯 Reto: Guarda [4, 6, 10] en 'a' y muestra exactamente: Total: 20",
+        goal: "Reto: Guarda [4, 6, 10] en 'a' y muestra exactamente: Total: 20",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Texto", "Salida"],
           bloques: [

@@ -12,7 +12,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Primer encendido",
         desc: "Un programa es como una receta de cocina: sus instrucciones se siguen en orden, una después de otra. Hoy aprenderás a enviar tu primer saludo a la pantalla de Neurobot.",
-        goal: "🎯 Reto: Envía a la Consola el texto exacto: Hola Neurobot",
+        goal: "Reto: Envía a la Consola el texto exacto: Hola Neurobot",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -33,7 +33,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Dos pasos en orden",
         desc: "Neurobot sigue las instrucciones de arriba hacia abajo, como si bajara una escalera. Si quieres mostrar dos mensajes, debes colocar un bloque debajo del otro y respetar el orden.",
-        goal: "🎯 Reto: Envía primero 'Paso 1' y después 'Paso 2', utilizando dos bloques de salida.",
+        goal: "Reto: Envía primero 'Paso 1' y después 'Paso 2', utilizando dos bloques de salida.",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -54,7 +54,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Cuenta regresiva corta",
         desc: "En programación, el orden de las instrucciones es muy importante. Si cambias el orden de los bloques, también cambiará el resultado. Vamos a realizar una cuenta regresiva antes de un despegue: 3, 2, 1.",
-        goal: "🎯 Reto: Envía los números en este orden: 3, luego 2 y finalmente 1.",
+        goal: "Reto: Envía los números en este orden: 3, luego 2 y finalmente 1.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -75,7 +75,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Separador visual",
         desc: "Cuando mostramos varios mensajes, podemos colocar una línea para dividirlos y hacer que la información sea más fácil de leer. Esa línea se llama separador.",
-        goal: "🎯 Reto: Muestra 'Inicio', después una línea separadora y finalmente 'Fin'.",
+        goal: "Reto: Muestra 'Inicio', después una línea separadora y finalmente 'Fin'.",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -91,13 +91,13 @@ window.TEMARIO_COMPLETO.push(
           ],
           tip: "No necesitas escribir los guiones. Utiliza el bloque especial de separador."
         },
-        validar: (s) => s.length === 3 && String(s[0]).trim() === "Inicio" && String(s[1]).includes("─") && String(s[2]).trim() === "Fin"
+        validar: (s) => s.length === 3 && String(s[0]).trim() === "Inicio" && String(s[1]) === "──────────" && String(s[2]).trim() === "Fin"
       },
       {
         numero: 5,
         title: "Secuencia de movimientos",
         desc: "Neurobot también puede realizar movimientos siguiendo instrucciones. En este reto aprenderás a combinar dos movimientos para crear una pequeña secuencia: primero avanzará dos veces y después girará.",
-        goal: "🎯 Reto: Ejecuta esta secuencia de movimientos: AVANZAR, AVANZAR y GIRAR.",
+        goal: "Reto: Ejecuta esta secuencia de movimientos: AVANZAR, AVANZAR y GIRAR.",
         pista: {
           categorias: ["Salida"],
           bloques: [
@@ -119,7 +119,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Estados de Neurobot",
         desc: "Neurobot puede mostrar diferentes estados para indicar lo que está haciendo. En este reto cambiarás sus estados siguiendo un orden: primero estará en alerta, después ahorrará energía y finalmente volverá a su estado normal.",
-        goal: "🎯 Reto: Envía las acciones en este orden: ALERTA, AHORRO y NORMAL.",
+        goal: "Reto: Envía las acciones en este orden: ALERTA, AHORRO y NORMAL.",
         pista: {
           categorias: ["Salida"],
           bloques: [
@@ -142,29 +142,29 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Agrega una nota a tu programa",
         desc: "Los programadores pueden escribir notas para explicar qué hace su programa. Estas notas sirven como recordatorios y ayudan a otras personas a comprender las instrucciones.",
-        goal: "🎯 Reto: Agrega un bloque de nota y después envía el mensaje 'Listo' a la Consola.",
+        goal: "Reto: Agrega un bloque de nota y después envía el mensaje 'Listo' a la Consola.",
         pista: {
           categorias: ["Notas", "Salida", "Texto"],
           bloques: [
-            "Notas → 📝 nota:",
+            "Notas → nota:",
             "Salida → enviar a salida",
             "Texto → bloque de texto"
           ],
           pasos: [
-            "Abre la categoría Notas y arrastra el bloque amarillo '📝 nota:'.",
+            "Abre la categoría Notas y arrastra el bloque amarillo 'nota:'.",
             "Escribe un comentario corto dentro de la nota. Por ejemplo: Mi programa.",
             "Debajo de la nota, conecta un bloque 'enviar a salida' con el texto 'Listo'.",
             "Pulsa ▶ y comprueba que en la Consola aparezca únicamente el mensaje 'Listo'."
           ],
           tip: "Si abres la pestaña Código JS, podrás observar que la nota aparece como un comentario que comienza con //."
         },
-        validar: (s, code) => code.includes("// Nota:") && s.length === 1 && String(s[0]).trim() === "Listo"
+        validar: (s, code, memoria, sensores, blockTypes) => Array.isArray(blockTypes) && blockTypes.indexOf("nb_comentario") !== -1 && s.length === 1 && String(s[0]).trim() === "Listo"
       },
       {
         numero: 8,
         title: "Recorriendo dos lados",
         desc: "Imagina que Neurobot quiere recorrer dos lados de un cuadrado. Primero debe avanzar por un lado, girar en la esquina, avanzar por el segundo lado y volver a girar.",
-        goal: "🎯 Reto: Ejecuta esta secuencia: AVANZAR, GIRAR, AVANZAR y GIRAR.",
+        goal: "Reto: Ejecuta esta secuencia: AVANZAR, GIRAR, AVANZAR y GIRAR.",
         pista: {
           categorias: ["Salida"],
           bloques: [
@@ -186,7 +186,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Mensaje y dos pulsos",
         desc: "En un programa podemos combinar mensajes de texto con acciones de Neurobot. Primero mostraremos que está calibrando, después enviaremos dos pulsos y finalmente mostraremos que todo está listo.",
-        goal: "🎯 Reto: Envía 'Calibrando', luego 'PULSO', después otro 'PULSO' y finalmente 'OK'.",
+        goal: "Reto: Envía 'Calibrando', luego 'PULSO', después otro 'PULSO' y finalmente 'OK'.",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -208,7 +208,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Secuencia de despegue",
         desc: "¡Llegaste al desafío final del Tema 1! Ahora combinarás números, texto y un separador para crear una cuenta regresiva y simular el despegue de un cohete.",
-        goal: "🎯 Reto: Muestra los números 3, 2 y 1; después el mensaje 'DESPEGUE' y termina con una línea separadora.",
+        goal: "Reto: Muestra los números 3, 2 y 1; después el mensaje 'DESPEGUE' y termina con una línea separadora.",
         pista: {
           categorias: ["Salida", "Cálculos", "Texto"],
           bloques: [
@@ -225,7 +225,7 @@ window.TEMARIO_COMPLETO.push(
           ],
           tip: "El resultado debe tener exactamente cinco líneas: 3, 2, 1, DESPEGUE y el separador."
         },
-        validar: (s) => s.length === 5 && Number(s[0]) === 3 && Number(s[1]) === 2 && Number(s[2]) === 1 && String(s[3]).trim() === "DESPEGUE" && String(s[4]).includes("─")
+        validar: (s) => s.length === 5 && Number(s[0]) === 3 && Number(s[1]) === 2 && Number(s[2]) === 1 && String(s[3]).trim() === "DESPEGUE" && String(s[4]) === "──────────"
       }
     ]
   },
@@ -241,7 +241,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Primer mensaje de texto",
         desc: "En programación, a cualquier palabra o frase la llamamos 'cadena de texto'. Para trabajar con textos utilizamos un bloque especial que permite escribir palabras y mensajes.",
-        goal: "🎯 Reto: Envía a la Consola el texto exacto: Sistema activo",
+        goal: "Reto: Envía a la Consola el texto exacto: Sistema activo",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -262,7 +262,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Uniendo dos palabras",
         desc: "A veces queremos unir dos palabras para formar una frase, como si juntáramos dos piezas de un rompecabezas. Para hacerlo utilizamos el bloque 'crear texto con'.",
-        goal: "🎯 Reto: Une 'Hola ' y 'Mundo' para mostrar exactamente: Hola Mundo",
+        goal: "Reto: Une 'Hola ' y 'Mundo' para mostrar exactamente: Hola Mundo",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -284,7 +284,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Todo en mayúsculas",
         desc: "Cuando queremos destacar un mensaje, podemos convertir todas sus letras a mayúsculas. Para hacerlo utilizaremos el bloque 'a MAYÚSCULAS'.",
-        goal: "🎯 Reto: Convierte el texto 'neurobot' a mayúsculas para obtener: NEUROBOT",
+        goal: "Reto: Convierte el texto 'neurobot' a mayúsculas para obtener: NEUROBOT",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -305,7 +305,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Todo en minúsculas",
         desc: "También podemos convertir un texto que está en mayúsculas para que todas sus letras aparezcan en minúsculas. En este reto transformarás la palabra ALERTA.",
-        goal: "🎯 Reto: Convierte el texto 'ALERTA' a minúsculas para obtener: alerta",
+        goal: "Reto: Convierte el texto 'ALERTA' a minúsculas para obtener: alerta",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -327,7 +327,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Longitud de un texto",
         desc: "El bloque 'longitud de' permite contar cuántos caracteres tiene una palabra o frase. Es como contar sus letras una por una.",
-        goal: "🎯 Reto: Calcula y muestra la cantidad de caracteres de la palabra 'Algoritmo'. El resultado debe ser 9.",
+        goal: "Reto: Calcula y muestra la cantidad de caracteres de la palabra 'Algoritmo'. El resultado debe ser 9.",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -348,7 +348,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Limpiando espacios",
         desc: "A veces escribimos una palabra dejando espacios en blanco antes o después de ella. El bloque 'recortar espacios' permite quitar esos espacios para dejar el texto limpio.",
-        goal: "🎯 Reto: Quita los espacios de antes y después del texto '  Robot  ' para mostrar exactamente: Robot",
+        goal: "Reto: Quita los espacios de antes y después del texto '  Robot  ' para mostrar exactamente: Robot",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -369,7 +369,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "¿El texto está vacío?",
         desc: "Un texto está vacío cuando no contiene ninguna letra, número ni espacio. El bloque 'está vacío' permite comprobar si hay algo escrito o si el texto no contiene ningún carácter.",
-        goal: "🎯 Reto: Comprueba si un texto sin contenido está vacío y muestra el resultado.",
+        goal: "Reto: Comprueba si un texto sin contenido está vacío y muestra el resultado.",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -390,7 +390,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Saludo y cantidad de letras",
         desc: "Ahora combinarás dos operaciones: escribir un mensaje y calcular cuántas letras tiene una palabra. Neurobot contará los caracteres de 'Peru' y los unirá con el mensaje.",
-        goal: "🎯 Reto: Utiliza la longitud de 'Peru' para mostrar exactamente: Letras: 4",
+        goal: "Reto: Utiliza la longitud de 'Peru' para mostrar exactamente: Letras: 4",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -413,7 +413,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Etiqueta de estado",
         desc: "Los robots pueden mostrar mensajes cortos para indicar su estado. En este reto crearás la etiqueta 'ESTADO: OK', convirtiendo la palabra 'ok' a mayúsculas.",
-        goal: "🎯 Reto: Muestra exactamente: ESTADO: OK, convirtiendo 'ok' a mayúsculas.",
+        goal: "Reto: Muestra exactamente: ESTADO: OK, convirtiendo 'ok' a mayúsculas.",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -436,7 +436,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Mensaje limpio y en mayúsculas",
         desc: "¡Llegaste al desafío final del Tema 2! Combinarás dos operaciones de texto: primero quitarás los espacios sobrantes y después convertirás todas las letras a mayúsculas.",
-        goal: "🎯 Reto: Quita los espacios de '  listo  ' y convierte la palabra a mayúsculas para obtener: LISTO",
+        goal: "Reto: Quita los espacios de '  listo  ' y convierte la palabra a mayúsculas para obtener: LISTO",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -469,7 +469,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Suma de energía",
         desc: "Neurobot también puede resolver operaciones matemáticas. En este reto utilizarás el bloque de suma (+) para juntar dos cantidades de energía y calcular el total.",
-        goal: "🎯 Reto: Calcula e imprime 25 + 75. El resultado esperado es 100.",
+        goal: "Reto: Calcula e imprime 25 + 75. El resultado esperado es 100.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -491,7 +491,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Consumo de batería",
         desc: "Cuando un robot realiza movimientos o enciende sus luces, consume energía. Si tiene 100 unidades de batería y gasta 37, podemos utilizar una resta para calcular cuánta energía le queda.",
-        goal: "🎯 Reto: Calcula cuánta batería queda después de restar 37 a 100. El resultado esperado es 63.",
+        goal: "Reto: Calcula cuánta batería queda después de restar 37 a 100. El resultado esperado es 63.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -513,7 +513,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Suma de tres sensores",
         desc: "Podemos colocar una suma dentro de otra suma para calcular el total de varias cantidades. En este reto sumarás tres valores, como si estuvieras reuniendo las lecturas de tres sensores.",
-        goal: "🎯 Reto: Calcula e imprime 10 + 20 + 35. El resultado esperado es 65.",
+        goal: "Reto: Calcula e imprime 10 + 20 + 35. El resultado esperado es 65.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -535,7 +535,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Potencia al cuadrado",
         desc: "Elevar un número al cuadrado significa multiplicarlo por sí mismo. Por ejemplo, 6 al cuadrado es 6 × 6. En este reto utilizarás la operación de potencia (^).",
-        goal: "🎯 Reto: Calcula 6 elevado a la 2. El resultado esperado es 36.",
+        goal: "Reto: Calcula 6 elevado a la 2. El resultado esperado es 36.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -557,7 +557,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Raíz cuadrada",
         desc: "La raíz cuadrada nos permite descubrir qué número, multiplicado por sí mismo, da como resultado otro número. Por ejemplo, 9 × 9 = 81, por eso la raíz cuadrada de 81 es 9.",
-        goal: "🎯 Reto: Calcula la raíz cuadrada de 81. El resultado esperado es 9.",
+        goal: "Reto: Calcula la raíz cuadrada de 81. El resultado esperado es 9.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -578,7 +578,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Redondeando decimales",
         desc: "Algunos números tienen una parte decimal, como 7.6. El bloque 'redondear' permite convertirlos al número entero más cercano. En este caso, 7.6 está más cerca de 8 que de 7.",
-        goal: "🎯 Reto: Redondea el número 7.6 al entero más cercano. El resultado esperado es 8.",
+        goal: "Reto: Redondea el número 7.6 al entero más cercano. El resultado esperado es 8.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -599,7 +599,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Valor absoluto",
         desc: "El valor absoluto permite conocer la distancia de un número al cero. Por eso, el valor absoluto de un número negativo se muestra como un número positivo. Por ejemplo, el valor absoluto de -42 es 42.",
-        goal: "🎯 Reto: Calcula el valor absoluto de -42. El resultado esperado es 42.",
+        goal: "Reto: Calcula el valor absoluto de -42. El resultado esperado es 42.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -621,7 +621,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Limitar un número",
         desc: "A veces necesitamos que un número se mantenga dentro de ciertos límites. Por ejemplo, si permitimos valores entre 0 y 100, cualquier número mayor que 100 se ajustará a 100 y cualquier número menor que 0 se ajustará a 0.",
-        goal: "🎯 Reto: Limita el número 150 entre un mínimo de 0 y un máximo de 100. El resultado esperado es 100.",
+        goal: "Reto: Limita el número 150 entre un mínimo de 0 y un máximo de 100. El resultado esperado es 100.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -643,7 +643,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Balance de carga",
         desc: "Ahora combinarás dos operaciones matemáticas para calcular la energía que queda después de cargar y gastar batería. Primero sumarás 80 y 40, y después restarás 25 al resultado.",
-        goal: "🎯 Reto: Calcula (80 + 40) - 25. El resultado esperado es 95.",
+        goal: "Reto: Calcula (80 + 40) - 25. El resultado esperado es 95.",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -666,7 +666,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Etiqueta y cálculo",
         desc: "¡Llegaste al desafío final del Tema 3! En este reto combinarás textos y operaciones matemáticas para mostrar un mensaje acompañado de un resultado calculado por Neurobot.",
-        goal: "🎯 Reto: Utiliza 'crear texto con' para mostrar exactamente: Total: 50. Debes obtener el resultado sumando 18 + 32.",
+        goal: "Reto: Utiliza 'crear texto con' para mostrar exactamente: Total: 50. Debes obtener el resultado sumando 18 + 32.",
         pista: {
           categorias: ["Salida", "Texto", "Cálculos"],
           bloques: [

@@ -12,7 +12,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Los dos primeros elementos",
         desc: "Una sublista es como cortar una rebanada de un pastel. Con 'obtener sublista desde # ... hasta #' puedes sacar una parte de la lista.",
-        goal: "🎯 Reto: Guarda [10, 20, 30, 40] en 'a' y obtén la sublista desde #1 hasta #2 ([10, 20]).",
+        goal: "Reto: Guarda [10, 20, 30, 40] en 'a' y obtén la sublista desde #1 hasta #2 ([10, 20]).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -39,7 +39,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Los dos últimos elementos",
         desc: "También puedes cortar el final de la lista indicando desde #3 hasta #4 (o hasta 'último').",
-        goal: "🎯 Reto: Guarda [10, 20, 30, 40] en 'a' y obtén desde #3 hasta 'último' ([30, 40]).",
+        goal: "Reto: Guarda [10, 20, 30, 40] en 'a' y obtén desde #3 hasta 'último' ([30, 40]).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -65,7 +65,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "La parte del medio",
         desc: "Cortar desde #2 hasta #3 te deja exactamente los elementos que estaban en el centro.",
-        goal: "🎯 Reto: Guarda [10, 20, 30, 40] en 'a' y obtén desde #2 hasta #3 ([20, 30]).",
+        goal: "Reto: Guarda [10, 20, 30, 40] en 'a' y obtén desde #2 hasta #3 ([20, 30]).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -91,7 +91,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Desde el primero hasta el #3",
         desc: "Usar 'primero' como inicio hace tu código aún más fácil de leer.",
-        goal: "🎯 Reto: Guarda [1, 2, 3, 4, 5] en 'a' y obtén desde 'primero' hasta #3 ([1, 2, 3]).",
+        goal: "Reto: Guarda [1, 2, 3, 4, 5] en 'a' y obtén desde 'primero' hasta #3 ([1, 2, 3]).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -118,7 +118,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Longitud de una sublista",
         desc: "Si guardas la rebanada en otra variable 'b', puedes preguntarle cuántos elementos tiene.",
-        goal: "🎯 Reto: Guarda [1, 2, 3, 4, 5] en 'a'. Guarda sublista (#2 a #4) en 'b' y envía la longitud de 'b' (3).",
+        goal: "Reto: Guarda [1, 2, 3, 4, 5] en 'a'. Guarda sublista (#2 a #4) en 'b' y envía la longitud de 'b' (3).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -139,7 +139,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Sumar solo una parte",
         desc: "Combinando sublista + suma de la lista, puedes sumar solo un pedazo de los datos.",
-        goal: "🎯 Reto: Guarda [10, 20, 30, 40] en 'a'. Guarda sublista (#1 a #2) en 'b' y envía la suma de 'b' (30).",
+        goal: "Reto: Guarda [10, 20, 30, 40] en 'a'. Guarda sublista (#1 a #2) en 'b' y envía la suma de 'b' (30).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -160,7 +160,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Sublista de textos",
         desc: "Cortar sublista funciona exactamente igual con palabras o nombres.",
-        goal: "🎯 Reto: Guarda ['L', 'M', 'X', 'J'] en 'a'. Obtén desde #2 hasta #3 (['M', 'X']).",
+        goal: "Reto: Guarda ['L', 'M', 'X', 'J'] en 'a'. Obtén desde #2 hasta #3 (['M', 'X']).",
         pista: {
           categorias: ["Memoria", "Listas", "Texto", "Salida"],
           bloques: [
@@ -185,7 +185,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Sublista invertida",
         desc: "Puedes encadenar 'invertir' por fuera de 'obtener sublista' para darle la vuelta solo a la rebanada.",
-        goal: "🎯 Reto: Guarda [1, 2, 3, 4] en 'a'. Guarda sublista (#1 a #3) en 'b' y envía 'invertir leer [b]' ([3, 2, 1]).",
+        goal: "Reto: Guarda [1, 2, 3, 4] en 'a'. Guarda sublista (#1 a #3) en 'b' y envía 'invertir leer [b]' ([3, 2, 1]).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -212,7 +212,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Unir una sublista en texto",
         desc: "Después de sacar un pedazo de una lista de letras, puedes unirlo en una sola palabra.",
-        goal: "🎯 Reto: Guarda ['A', 'B', 'C', 'D'] en 'a'. Guarda sublista (#1 a #2) en 'b' y únela con '' (texto vacío) → AB",
+        goal: "Reto: Guarda ['A', 'B', 'C', 'D'] en 'a'. Guarda sublista (#1 a #2) en 'b' y únela con '' (texto vacío) → AB",
         pista: {
           categorias: ["Memoria", "Listas", "Texto", "Salida"],
           bloques: [
@@ -233,7 +233,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Top 2 de puntajes",
         desc: "Un clásico de los videojuegos: ordenas todos los puntajes de mayor a menor y recortas solo los 2 primeros lugares.",
-        goal: "🎯 Reto: Guarda [50, 90, 20, 80] en 'a'. Ordénala descendente en 'b' y envía sublista (#1 a #2) ([90, 80]).",
+        goal: "Reto: Guarda [50, 90, 20, 80] en 'a'. Ordénala descendente en 'b' y envía sublista (#1 a #2) ([90, 80]).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -269,7 +269,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Primera letra",
         desc: "Igual que con las listas, puedes sacar una sola letra de una palabra usando 'en el texto ... obtener la letra'.",
-        goal: "🎯 Reto: De la palabra 'Neurobot', obtén la primera letra y envíala (N).",
+        goal: "Reto: De la palabra 'Neurobot', obtén la primera letra y envíala (N).",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -289,7 +289,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Última letra",
         desc: "Cambia el desplegable a 'la última letra' para obtener siempre el final de cualquier palabra.",
-        goal: "🎯 Reto: De la palabra 'Neurobot', obtén la última letra y envíala (t).",
+        goal: "Reto: De la palabra 'Neurobot', obtén la última letra y envíala (t).",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -308,7 +308,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Letra en posición #3",
         desc: "Elige '#' para sacar la letra que está exactamente en el lugar que tú quieras.",
-        goal: "🎯 Reto: De la palabra 'Robot', obtén la letra #3 y envíala (b).",
+        goal: "Reto: De la palabra 'Robot', obtén la letra #3 y envíala (b).",
         pista: {
           categorias: ["Salida", "Texto", "Cálculos"],
           bloques: [
@@ -327,7 +327,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Cortar una subcadena",
         desc: "Con 'obtener subcadena desde ... hasta ...' puedes recortar un trozo completo de una palabra.",
-        goal: "🎯 Reto: De 'Programacion', obtén la subcadena desde #1 hasta #4 (Prog).",
+        goal: "Reto: De 'Programacion', obtén la subcadena desde #1 hasta #4 (Prog).",
         pista: {
           categorias: ["Salida", "Texto", "Cálculos"],
           bloques: [
@@ -347,7 +347,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Segunda mitad de una palabra",
         desc: "Recorta la palabra 'Neurobot' desde la letra #6 hasta la última para descubrir 'bot'.",
-        goal: "🎯 Reto: De 'Neurobot', obtén la subcadena desde #6 hasta 'la última letra' (bot).",
+        goal: "Reto: De 'Neurobot', obtén la subcadena desde #6 hasta 'la última letra' (bot).",
         pista: {
           categorias: ["Salida", "Texto", "Cálculos"],
           bloques: [
@@ -366,7 +366,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Buscar una palabra dentro de otra",
         desc: "El bloque 'encontrar la primera aparición del texto ... en el texto ...' busca dónde empieza un pedazo dentro de una frase.",
-        goal: "🎯 Reto: Busca la posición de 'bot' dentro de 'Neurobot' y envíala (esperado: 6).",
+        goal: "Reto: Busca la posición de 'bot' dentro de 'Neurobot' y envíala (esperado: 6).",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -386,7 +386,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Buscar texto que no está",
         desc: "Si la palabra buscada no aparece, el bloque devuelve 0.",
-        goal: "🎯 Reto: Busca la posición de 'xyz' dentro de 'Neurobot' y envíala (0).",
+        goal: "Reto: Busca la posición de 'xyz' dentro de 'Neurobot' y envíala (0).",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -405,7 +405,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Detectar si contiene una palabra",
         desc: "Con 'si (primera aparición > 0)' puedes hacer que Neurobot reaccione solo cuando un mensaje contiene una palabra clave.",
-        goal: "🎯 Reto: Si 'Hola Neurobot' contiene 'Neuro' (aparición > 0), envía 'SI'.",
+        goal: "Reto: Si 'Hola Neurobot' contiene 'Neuro' (aparición > 0), envía 'SI'.",
         pista: {
           categorias: ["Lógica", "Texto", "Cálculos", "Salida"],
           bloques: [
@@ -425,7 +425,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Primera letra en mayúscula",
         desc: "Aquí combinamos 'obtener la primera letra' con 'a MAYÚSCULAS' para resaltar una inicial.",
-        goal: "🎯 Reto: Toma la primera letra de 'robot' y conviértela a mayúsculas: R",
+        goal: "Reto: Toma la primera letra de 'robot' y conviértela a mayúsculas: R",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -446,7 +446,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Iniciales de un nombre",
         desc: "Junta la primera letra de 'Hola' y la primera letra de 'Neurobot' con 'crear texto con'.",
-        goal: "🎯 Reto: Une la primera letra de 'Hola' y la primera letra de 'Neurobot' → HN",
+        goal: "Reto: Une la primera letra de 'Hola' y la primera letra de 'Neurobot' → HN",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -478,7 +478,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Validar y sumar",
         desc: "En proyectos reales combinamos variables, decisiones y matemáticas en un mismo programa.",
-        goal: "🎯 Reto: Guarda a = 15 y b = 25. Si (a + b ≥ 40) envía 'OK', si no 'BAJO'.",
+        goal: "Reto: Guarda a = 15 y b = 25. Si (a + b ≥ 40) envía 'OK', si no 'BAJO'.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Lógica", "Texto", "Salida"],
           bloques: [
@@ -500,7 +500,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Promedio con veredicto",
         desc: "Calcula el promedio de una lista y decide automáticamente si el grupo aprobó.",
-        goal: "🎯 Reto: Guarda [14, 16, 18] en 'a'. Guarda su promedio en 'resultado'. Si (resultado ≥ 11) envía 'APROBADO'.",
+        goal: "Reto: Guarda [14, 16, 18] en 'a'. Guarda su promedio en 'resultado'. Si (resultado ≥ 11) envía 'APROBADO'.",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Lógica", "Texto", "Salida"],
           bloques: [
@@ -524,7 +524,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Contar elementos altos",
         desc: "Recorre una lista y usa una condición para contar cuántos números superan un límite.",
-        goal: "🎯 Reto: Guarda [10, 50, 80, 20] en 'a'. Cuenta en 'resultado' cuántos son ≥ 50 y envíalo (2).",
+        goal: "Reto: Guarda [10, 50, 80, 20] en 'a'. Cuenta en 'resultado' cuántos son ≥ 50 y envíalo (2).",
         pista: {
           categorias: ["Memoria", "Listas", "Bucles", "Lógica", "Cálculos", "Salida"],
           bloques: [
@@ -553,7 +553,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Suma de los dos mayores",
         desc: "Ordena una lista de mayor a menor y suma sus dos primeros lugares.",
-        goal: "🎯 Reto: Guarda [10, 40, 20, 30] en 'a'. Ordénala descendente en 'b' y envía (#1 + #2) = 70.",
+        goal: "Reto: Guarda [10, 40, 20, 30] en 'a'. Ordénala descendente en 'b' y envía (#1 + #2) = 70.",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -575,7 +575,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Diferencia entre máximo y mínimo",
         desc: "A la diferencia entre el valor más grande y el más pequeño de una lista se le llama 'rango'.",
-        goal: "🎯 Reto: Guarda [15, 45, 25] en 'a'. Calcula (máximo - mínimo) y envíalo (30).",
+        goal: "Reto: Guarda [15, 45, 25] en 'a'. Calcula (máximo - mínimo) y envíalo (30).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -597,7 +597,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Texto limpio y contado",
         desc: "Limpia los espacios sobrantes de una palabra y luego cuenta cuántas letras reales tiene.",
-        goal: "🎯 Reto: Recorta espacios de '  Hola  ' en 'a' y envía su longitud (4).",
+        goal: "Reto: Recorta espacios de '  Hola  ' en 'a' y envía su longitud (4).",
         pista: {
           categorias: ["Memoria", "Texto", "Salida"],
           bloques: [
@@ -616,7 +616,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Bucle con condición de sensor",
         desc: "Haz que Neurobot dé 3 pasos y luego decida girar porque el sensor detecta un obstáculo cerca.",
-        goal: "🎯 Reto: Repite 3 veces 'AVANZAR'. Luego, si (distancia < 50), ejecuta 'GIRAR'.",
+        goal: "Reto: Repite 3 veces 'AVANZAR'. Luego, si (distancia < 50), ejecuta 'GIRAR'.",
         pista: {
           categorias: ["Bucles", "Cálculos", "Lógica", "Salida"],
           bloques: [
@@ -641,7 +641,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Reemplazar valor negativo por 0",
         desc: "Si un sensor da una lectura negativa imposible, la lógica la corrige dejándola en 0.",
-        goal: "🎯 Reto: Guarda -15 en 'energia'. Si (energia < 0), guarda 0 en 'energia'. Envía 'energia' (0).",
+        goal: "Reto: Guarda -15 en 'energia'. Si (energia < 0), guarda 0 en 'energia'. Envía 'energia' (0).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Lógica", "Salida"],
           bloques: [
@@ -665,7 +665,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Etiqueta de estado de lista",
         desc: "Pregunta si una lista está vacía antes de usarla y responde con un mensaje claro.",
-        goal: "🎯 Reto: Guarda [] (vacía) en 'a'. Si (a está vacía) envía 'VACIA', si no 'CON DATOS'.",
+        goal: "Reto: Guarda [] (vacía) en 'a'. Si (a está vacía) envía 'VACIA', si no 'CON DATOS'.",
         pista: {
           categorias: ["Memoria", "Listas", "Lógica", "Texto", "Salida"],
           bloques: [
@@ -686,7 +686,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Resumen completo",
         desc: "Combina lista, suma, promedio y salida múltiple en un solo algoritmo.",
-        goal: "🎯 Reto: Guarda [10, 20, 30] en 'a'. Envía la suma (60) y debajo el promedio (20).",
+        goal: "Reto: Guarda [10, 20, 30] en 'a'. Envía la suma (60) y debajo el promedio (20).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [

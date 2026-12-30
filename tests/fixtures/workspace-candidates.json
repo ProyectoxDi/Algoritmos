@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Inventario de retos candidatos para fixtures Blockly. No contiene soluciones de referencia ni convierte candidatos en requisitos obligatorios.",
+  "referenceWorkspaceStatus": "pending",
+  "challenges": [
+    {
+      "id": "T16-N4",
+      "candidateTypes": [
+        "lists_repeat"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T16-N8",
+      "candidateTypes": [
+        "lists_reverse"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T18-N4",
+      "candidateTypes": [
+        "lists_reverse"
+      ],
+      "requirement": "candidate",
+      "classification": "alternative",
+      "classificationBasis": "La pista describe un recorrido inverso con contador y bucle; lists_reverse no es necesario para la estrategia enseñada y queda como alternativa."
+    },
+    {
+      "id": "T18-N5",
+      "candidateTypes": [
+        "math_on_list"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T18-N6",
+      "candidateTypes": [
+        "math_on_list"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T18-N7",
+      "candidateTypes": [
+        "math_on_list"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T18-N8",
+      "candidateTypes": [
+        "math_on_list"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T20-N9",
+      "candidateTypes": [
+        "lists_reverse"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T21-N1",
+      "candidateTypes": [
+        "lists_split"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T22-N1",
+      "candidateTypes": [
+        "lists_getSublist"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T22-N5",
+      "candidateTypes": [
+        "lists_getSublist"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T22-N6",
+      "candidateTypes": [
+        "lists_getSublist"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T22-N7",
+      "candidateTypes": [
+        "lists_getSublist"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T22-N8",
+      "candidateTypes": [
+        "lists_reverse",
+        "lists_getSublist"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T22-N9",
+      "candidateTypes": [
+        "lists_getSublist"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T22-N10",
+      "candidateTypes": [
+        "lists_getSublist"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T23-N1",
+      "candidateTypes": [
+        "text_charAt"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T23-N2",
+      "candidateTypes": [
+        "text_charAt"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T23-N3",
+      "candidateTypes": [
+        "text_charAt"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T23-N4",
+      "candidateTypes": [
+        "text_getSubstring"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T23-N5",
+      "candidateTypes": [
+        "text_getSubstring"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T23-N6",
+      "candidateTypes": [
+        "text_indexOf"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T23-N7",
+      "candidateTypes": [
+        "text_indexOf"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T23-N8",
+      "candidateTypes": [
+        "text_indexOf"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T23-N9",
+      "candidateTypes": [
+        "text_charAt"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T23-N10",
+      "candidateTypes": [
+        "text_charAt"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T26-N5",
+      "candidateTypes": [
+        "text_getSubstring"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T26-N6",
+      "candidateTypes": [
+        "text_charAt"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T26-N10",
+      "candidateTypes": [
+        "text_charAt"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T28-N1",
+      "candidateTypes": [
+        "math_on_list"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T28-N2",
+      "candidateTypes": [
+        "math_on_list"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    },
+    {
+      "id": "T30-N8",
+      "candidateTypes": [
+        "lists_getSublist",
+        "math_on_list"
+      ],
+      "requirement": "candidate",
+      "classification": "recommended",
+      "classificationBasis": "La pista o los pasos del reto nombran explícitamente la operación/bloque asociado; se recomienda pedagógicamente, pero no se declara obligatorio sin fixture negativo."
+    }
+  ],
+  "classificationPolicy": {
+    "mandatory": 0,
+    "recommended": 31,
+    "alternative": 1,
+    "unresolved": 0,
+    "enforcement": "none",
+    "note": "La clasificación orienta la toolbox y la revisión curricular; no autoriza todavía una allowlist de ejecución. Ningún bloque es obligatorio sin workspace de referencia y prueba negativa de alternativas."
+  }
+}

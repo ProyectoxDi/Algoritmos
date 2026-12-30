@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEUROBOT — Compatibilidad de bloques</title>
+<style>body{font:16px system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;background:#0f172a;color:#e2e8f0}#summary{font-weight:700}li{padding:.35rem 0}.pass{color:#86efac}.fail{color:#fca5a5}</style>
+</head><body><h1>Compatibilidad de código generado — bloques NEUROBOT</h1>
+<p>Ejecuta patrones JavaScript representativos de los bloques curriculares dentro del Worker aislado.</p>
+<div id="summary">Ejecutando…</div><ol id="results"></ol>
+<script>
+(function(){
+"use strict";
+var cases=[
+{name:"Salida y texto",code:"enviar('Hola '+'Neurobot');",expected:["Hola Neurobot"]},
+{name:"Operaciones aritméticas",code:"enviar((12*2)+(28/4));",expected:[31]},
+{name:"Funciones matemáticas",code:"enviar(Math.round(3.6));enviar(Math.sqrt(81));",expected:[4,9]},
+{name:"Condicional si / si no",code:"if(sensores.bateria<20){enviar('BAJA');}else{enviar('NORMAL');}",expected:["BAJA"]},
+{name:"Bucle repetir y acumulador",code:"var suma=0;for(var i=1;i<=5;i++){suma+=i;}enviar(suma);",expected:[15]},
+{name:"Bucle mientras y condición",code:"var n=0;while(n<3){n++;}enviar(n);",expected:[3]},
+{name:"Interrupción de bucle",code:"var n=0;for(var i=0;i<10;i++){n++;if(n===4)break;}enviar(n);",expected:[4]},
+{name:"Crear lista y leer posiciones",code:"var a=[10,20,30];enviar(a[0]);enviar(a[2]);",expected:[10,30]},
+{name:"Modificar lista por índice",code:"var a=[1,2,3];a[1]=9;enviar(a);",expected:[[1,9,3]]},
+{name:"Buscar elemento en lista",code:"var a=['C','A','B'];enviar(a.indexOf('A'));",expected:[1]},
+{name:"Ordenar lista",code:"var a=[12,85,43,67];a.sort(function(x,y){return y-x;});enviar(a);",expected:[[85,67,43,12]]},
+{name:"Texto: longitud, mayúsculas y recorte",code:"enviar(' Neurobot '.trim().toUpperCase());enviar('robot'.length);",expected:["NEUROBOT",5]},
+{name:"Texto compuesto con memoria",code:"memoria.contador=3;enviar('Paso '+memoria.contador);",expected:["Paso 3"]},
+{name:"Sensores simulados",code:"enviar(sensores.bateria);enviar(sensores.temperatura);enviar(sensores.distancia);",expected:[15,28,40]}
+];
+function equal(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+function execute(code){return new Promise(function(resolve,reject){
+var worker=new Worker("../js/runner.worker.js"),id=Date.now()+Math.floor(Math.random()*100000),done=false;
+var timer=setTimeout(function(){if(done)return;done=true;worker.terminate();reject(Error("Timeout del Worker"));},7000);
+worker.onmessage=function(e){if(done||e.data.runId!==id)return;if(e.data.type==="RESULT"){done=true;clearTimeout(timer);worker.terminate();resolve(e.data);}};
+worker.onerror=function(e){if(done)return;done=true;clearTimeout(timer);worker.terminate();reject(Error(e.message||"Worker error"));};
+worker.postMessage({type:"RUN",runId:id,code:code});
+});}
+async function run(){
+var passed=0,failures=[],list=document.getElementById("results");
+for(var i=0;i<cases.length;i++){
+var t=cases[i],li=document.createElement("li");
+li.textContent=t.name+" — ejecutando";list.appendChild(li);
+try{
+var r=await execute(t.code),ok=r.status==="completed"&&equal(r.salidas,t.expected);
+li.textContent=t.name+" — "+(ok?"APROBADA":"FALLIDA")+" ("+r.status+")"+(ok?"":"; esperado="+JSON.stringify(t.expected)+"; recibido="+JSON.stringify(r.salidas||r.message||null));
+li.className=ok?"pass":"fail";if(ok)passed++;else failures.push(t.name);
+}catch(e){li.textContent=t.name+" — ERROR: "+e.message;li.className="fail";failures.push(t.name);}
+}
+window.BLOCK_REGRESSION_RESULT={passed:passed,total:cases.length,failures:failures};
+document.getElementById("summary").textContent=passed+" / "+cases.length+" pruebas de compatibilidad aprobadas.";
+}
+run();
+}());
+</script></body></html>

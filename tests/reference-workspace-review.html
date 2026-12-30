@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NEUROBOT — Revisión de workspaces de referencia</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="https://unpkg.com/blockly@13.5.1/blockly_compressed.js"></script>
+  <script src="https://unpkg.com/blockly@13.5.1/blocks_compressed.js"></script>
+  <script src="https://unpkg.com/blockly@13.5.1/javascript_compressed.js"></script>
+  <script src="https://unpkg.com/blockly@13.5.1/msg/es.js"></script>
+  <script src="../js/workspace-policy.js"></script>
+  <script src="../temario_6.js"></script>
+  <style>
+    body { min-height:100vh; height:auto; overflow:auto; padding:16px; gap:12px; }
+    .review-panel { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:14px; }
+    #reviewWorkspace { height:480px; min-height:360px; background:var(--workspace-bg); border:1px solid var(--border); }
+    .review-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .review-actions button { padding:8px 12px; border:1px solid var(--border); border-radius:7px; background:var(--surface-raised); color:var(--text); cursor:pointer; font-weight:650; }
+    .review-actions button:disabled { opacity:.45; cursor:not-allowed; }
+    #reviewStatus { min-height:48px; white-space:pre-wrap; color:var(--text); }
+    #reviewEvidence { max-height:260px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; font-size:.78rem; color:var(--text-soft); }
+    @media(max-width:640px){body{padding:8px}#reviewWorkspace{height:420px}}
+  </style>
+</head>
+<body>
+  <header class="review-panel">
+    <h1>Revisión de workspaces Blockly</h1>
+    <p>Construye manualmente una solución en el workspace, ejecútala en el Worker seguro y contrástala con el validador curricular original. Solo una solución aprobada permite exportar el XML.</p>
+    <label for="challengeSelect">Reto que se está revisando</label>
+    <select id="challengeSelect" class="nav-select">
+      <option value="T16-N4">T16-N4 — Lista repetida</option>
+      <option value="T16-N8">T16-N8 — Invertir una lista</option>
+    </select>
+  </header>
+  <main class="review-panel">
+    <div id="reviewWorkspace"></div>
+    <div class="review-actions">
+      <button id="loadCandidate" type="button">Cargar solución propuesta</button>
+      <label for="xmlImport">Importar XML de referencia</label>
+      <input id="xmlImport" type="file" accept=".xml,text/xml,application/xml">
+      <button id="runReview" type="button">Ejecutar y validar</button>
+      <button id="exportXml" type="button" disabled>Exportar XML validado para revisión</button>
+      <button id="clearWorkspace" type="button">Limpiar workspace</button>
+    </div>
+    <p id="reviewStatus" role="status" aria-live="polite">Carga Blockly para comenzar.</p>
+    <details>
+      <summary>Evidencia del workspace y XML</summary>
+      <pre id="reviewEvidence">Todavía no hay una solución validada.</pre>
+    </details>
+  </main>
+<script>
+(function () {
+  "use strict";
+  var select = document.getElementById("challengeSelect");
+  var runButton = document.getElementById("runReview");
+  var loadCandidateButton = document.getElementById("loadCandidate");
+  var exportButton = document.getElementById("exportXml");
+  var clearButton = document.getElementById("clearWorkspace");
+  var xmlImport = document.getElementById("xmlImport");
+  var approvedChallenge = null;
+  var sourceKind = "manual-workspace";
+  var suppressWorkspaceChanges = false;
+  var MAX_XML_BYTES = 256 * 1024;
+  var MAX_IMPORTED_BLOCKS = 300;
+  var status = document.getElementById("reviewStatus");
+  var evidence = document.getElementById("reviewEvidence");
+  var approvedXml = null;
+
+  Blockly.Blocks.nb_guardar_var = {
+    init: function () {
+      this.appendValueInput("VAL").setCheck(null)
+        .appendField("guardar en memoria")
+        .appendField(new Blockly.FieldDropdown([["a","a"],["b","b"]]), "VAR")
+        .appendField("=");
+      this.setPreviousStatement(true, null);
+      this.setNextStatement(true, null);
+      this.setColour("#ec4899");
+    }
+  };
+  Blockly.Blocks.nb_leer_var = {
+    init: function () {
+      this.appendDummyInput().appendField("leer memoria")
+        .appendField(new Blockly.FieldDropdown([["a","a"],["b","b"]]), "VAR");
+      this.setOutput(true, null);
+      this.setColour("#ec4899");
+    }
+  };
+  Blockly.Blocks.nb_enviar = {
+    init: function () {
+      this.appendValueInput("VAL").setCheck(null).appendField("enviar a salida");
+      this.setPreviousStatement(true, null);
+      this.setNextStatement(true, null);
+      this.setColour("#0ea5e9");
+    }
+  };
+  javascript.javascriptGenerator.forBlock.nb_guardar_var = function (block, generator) {
+    var name = block.getFieldValue("VAR");
+    return "memoria['" + name + "'] = " +
+      (generator.valueToCode(block, "VAL", javascript.Order.ATOMIC) || "0") + ";\n";
+  };
+  javascript.javascriptGenerator.forBlock.nb_leer_var = function (block) {
+    var name = block.getFieldValue("VAR");
+    return ["(memoria['" + name + "'] == null ? 0 : memoria['" + name + "'])", javascript.Order.ATOMIC];
+  };
+  javascript.javascriptGenerator.forBlock.nb_enviar = function (block, generator) {
+    return "enviar(" + (generator.valueToCode(block, "VAL", javascript.Order.ATOMIC) || "''") + ");\n";
+  };
+
+  var toolbox = '<xml>' +
+    '<category name="Memoria" colour="#ec4899"><block type="nb_guardar_var"></block><block type="nb_leer_var"></block></category>' +
+    '<category name="Salida" colour="#0ea5e9"><block type="nb_enviar"></block></category>' +
+    '<category name="Listas" colour="#a855f7"><block type="lists_create_with"></block><block type="lists_repeat"></block><block type="lists_reverse"></block></category>' +
+    '<category name="Cálculos" colour="#6366f1"><block type="math_number"></block></category>' +
+    '</xml>';
+  var workspace = Blockly.inject("reviewWorkspace", {
+    toolbox: toolbox,
+    grid: { spacing: 20, length: 3, colour: "#94a3b8", snap: true },
+    trashcan: true,
+    scrollbars: true
+  });
+
+  function challengeData(id) {
+    var topic = window.TEMARIO_COMPLETO.find(function (item) { return item.id === 16; });
+    return topic && topic.niveles.find(function (level) { return "T16-N" + level.numero === id; });
+  }
+  function resetApproval(message) {
+    approvedXml = null;
+    approvedChallenge = null;
+    exportButton.disabled = true;
+    status.textContent = message || "Workspace modificado. Debe ejecutarse y validarse otra vez.";
+  }
+  function execute(code) {
+    return new Promise(function (resolve, reject) {
+      var worker = new Worker("../js/runner.worker.js");
+      var runId = Date.now() + Math.floor(Math.random() * 100000);
+      var finished = false;
+      var timer = setTimeout(function () {
+        if (finished) return;
+        finished = true;
+        worker.terminate();
+        reject(new Error("Tiempo de espera agotado al validar."));
+      }, 8000);
+      worker.onmessage = function (event) {
+        if (finished || event.data.runId !== runId || event.data.type !== "RESULT") return;
+        finished = true;
+        clearTimeout(timer);
+        worker.terminate();
+        resolve(event.data);
+      };
+      worker.onerror = function (event) {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timer);
+        worker.terminate();
+        reject(new Error(event.message || "Error del Worker."));
+      };
+      worker.postMessage({ type: "RUN", runId: runId, code: code });
+    });
+  }
+
+  function createNumber(value) {
+    var block = workspace.newBlock("math_number");
+    block.setFieldValue(String(value), "NUM");
+    block.initSvg();
+    block.render();
+    return block;
+  }
+
+  function connectValue(parent, inputName, child) {
+    parent.getInput(inputName).connection.connect(child.outputConnection);
+  }
+
+  function loadCandidate(id) {
+    workspace.clear();
+    sourceKind = "generated-proposal";
+    var save = workspace.newBlock("nb_guardar_var");
+    save.setFieldValue("a", "VAR");
+    save.initSvg();
+    save.render();
+
+    if (id === "T16-N4") {
+      var repeat = workspace.newBlock("lists_repeat");
+      repeat.initSvg();
+      repeat.render();
+      connectValue(repeat, "ITEM", createNumber(5));
+      connectValue(repeat, "NUM", createNumber(4));
+      connectValue(save, "VAL", repeat);
+    } else if (id === "T16-N8") {
+      var list = workspace.newBlock("lists_create_with");
+      var mutation = document.createElement("mutation");
+      mutation.setAttribute("items", "3");
+      list.domToMutation(mutation);
+      list.initSvg();
+      list.render();
+      connectValue(list, "ADD0", createNumber(1));
+      connectValue(list, "ADD1", createNumber(2));
+      connectValue(list, "ADD2", createNumber(3));
+      connectValue(save, "VAL", list);
+    } else {
+      throw new Error("No existe una propuesta para " + id);
+    }
+
+    var output = workspace.newBlock("nb_enviar");
+    output.initSvg();
+    output.render();
+    var read = workspace.newBlock("nb_leer_var");
+    read.setFieldValue("a", "VAR");
+    read.initSvg();
+    read.render();
+
+    if (id === "T16-N8") {
+      var reverse = workspace.newBlock("lists_reverse");
+      reverse.initSvg();
+      reverse.render();
+      connectValue(reverse, "LIST", read);
+      connectValue(output, "VAL", reverse);
+    } else {
+      connectValue(output, "VAL", read);
+    }
+    save.nextConnection.connect(output.previousConnection);
+    workspace.render();
+    resetApproval("Propuesta cargada para " + id + ". Es una solución candidata; revisa los bloques y ejecuta el Worker antes de exportar.");
+    evidence.textContent = "Propuesta generada desde la consigna. Aprobación pedagógica humana: pendiente.";
+  }
+
+  loadCandidateButton.addEventListener("click", function () {
+    try { loadCandidate(select.value); }
+    catch (error) { resetApproval("No se pudo cargar la propuesta: " + error.message); }
+  });
+
+
+  xmlImport.addEventListener("change", function () {
+    var file = xmlImport.files && xmlImport.files[0];
+    if (!file) return;
+    resetApproval("Leyendo XML…");
+    if (file.size <= 0 || file.size > MAX_XML_BYTES) {
+      workspace.clear();
+      sourceKind = "imported-xml";
+      evidence.textContent = "XML rechazado: tamaño vacío o superior a 256 KiB.";
+      status.textContent = "NO IMPORTADO: el archivo debe pesar entre 1 byte y 256 KiB.";
+      xmlImport.value = "";
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var xmlText = String(reader.result || "");
+        var xmlDom = Blockly.utils.xml.textToDom(xmlText);
+        if (!xmlDom || xmlDom.nodeName.toLowerCase() !== "xml") {
+          throw new Error("La raíz del documento debe ser <xml>.");
+        }
+        if (xmlDom.querySelectorAll("*").length > MAX_IMPORTED_BLOCKS * 8) {
+          throw new Error("El documento contiene demasiados nodos.");
+        }
+        suppressWorkspaceChanges = true;
+        workspace.clear();
+        Blockly.Xml.domToWorkspace(xmlDom, workspace);
+        var inspection = NeurobotWorkspacePolicy.inspectWorkspace(workspace);
+        if (!inspection.ok || inspection.blockCount === 0 || inspection.blockCount > MAX_IMPORTED_BLOCKS) {
+          workspace.clear();
+          throw new Error("El XML debe contener entre 1 y " + MAX_IMPORTED_BLOCKS + " bloques Blockly válidos.");
+        }
+        sourceKind = "imported-xml";
+        resetApproval("XML importado. Todavía no está aprobado: ejecuta el Worker y el validador del reto.");
+        evidence.textContent = JSON.stringify({
+          challenge: select.value,
+          source: sourceKind,
+          importedFile: file.name,
+          blockCount: inspection.blockCount,
+          usedTypes: inspection.usedTypes,
+          pedagogicalApproval: "pending-human-review",
+          executionApproval: "not-run"
+        }, null, 2);
+      } catch (error) {
+        suppressWorkspaceChanges = true;
+        workspace.clear();
+        sourceKind = "imported-xml";
+        resetApproval("XML rechazado. Importa un XML Blockly válido y vuelve a intentarlo.");
+        evidence.textContent = "Importación rechazada: " + error.message;
+      } finally {
+        // Blockly puede despachar eventos de importación tras el siguiente
+        // frame. Mantener una ventana corta de supresión evita que esos eventos
+        // invaliden el estado importado antes de que pueda revisarse.
+        window.setTimeout(function () {
+          suppressWorkspaceChanges = false;
+        }, 250);
+        xmlImport.value = "";
+      }
+    };
+    reader.onerror = function () {
+      workspace.clear();
+      sourceKind = "imported-xml";
+      resetApproval("No se pudo leer el archivo XML.");
+      evidence.textContent = "Error de lectura del archivo.";
+      xmlImport.value = "";
+    };
+    reader.readAsText(file);
+  });
+
+  runButton.addEventListener("click", async function () {
+    runButton.disabled = true;
+    resetApproval("Ejecutando el JavaScript generado en el Worker seguro…");
+    try {
+      var challenge = challengeData(select.value);
+      if (!challenge || typeof challenge.validar !== "function") {
+        throw new Error("No se encontró el validador curricular del reto.");
+      }
+      var inspection = NeurobotWorkspacePolicy.inspectWorkspace(workspace);
+      if (!inspection.ok || inspection.blockCount === 0) {
+        throw new Error("El workspace está vacío o no se pudo inspeccionar.");
+      }
+      var code = javascript.javascriptGenerator.workspaceToCode(workspace);
+      var result = await execute(code);
+      if (result.status !== "completed") {
+        throw new Error("El Worker terminó con estado " + result.status + ": " + (result.message || ""));
+      }
+      var passed = challenge.validar(result.salidas, code, result.memoria);
+      var xml = Blockly.Xml.domToText(Blockly.Xml.workspaceToDom(workspace));
+      evidence.textContent = JSON.stringify({
+        challenge: select.value,
+        candidateGenerated: sourceKind === "generated-proposal",
+        source: sourceKind,
+        pedagogicalApproval: "pending-human-review",
+        passed: !!passed,
+        status: result.status,
+        outputs: result.salidas,
+        memory: result.memoria,
+        usedTypes: inspection.usedTypes,
+        blockCount: inspection.blockCount,
+        generatedCode: code,
+        workspaceXml: passed ? xml : "No exportado: el validador no aprobó la solución."
+      }, null, 2);
+      if (!passed) {
+        throw new Error("La ejecución terminó, pero el validador curricular rechazó la solución.");
+      }
+      approvedXml = xml;
+      approvedChallenge = select.value;
+      exportButton.disabled = false;
+      status.textContent = "EJECUCIÓN Y VALIDADOR APROBADOS para " + select.value +
+        ". El XML es una propuesta y requiere revisión pedagógica humana antes de aceptarse como referencia.";
+    } catch (error) {
+      status.textContent = "NO APROBADO: " + error.message;
+    } finally {
+      runButton.disabled = false;
+    }
+  });
+
+  exportButton.addEventListener("click", function () {
+    if (!approvedXml || approvedChallenge !== select.value) return;
+    var blob = new Blob([approvedXml], { type: "text/xml;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = select.value.toLowerCase() + "-workspace-validado.xml";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+  clearButton.addEventListener("click", function () {
+    workspace.clear();
+    sourceKind = "manual-workspace";
+    resetApproval("Workspace limpio. Construye una solución con bloques.");
+    evidence.textContent = "Todavía no hay una solución validada.";
+  });
+  select.addEventListener("change", function () {
+    workspace.clear();
+    sourceKind = "manual-workspace";
+    resetApproval("Reto cambiado. Construye la solución para " + select.value + ".");
+    evidence.textContent = "Todavía no hay una solución validada.";
+  });
+  workspace.addChangeListener(function (event) {
+    if (event.isUiEvent || suppressWorkspaceChanges) return;
+    resetApproval("Workspace modificado. Ejecuta otra vez antes de exportar.");
+  });
+
+  window.REFERENCE_REVIEW_READY = {
+    challenges: ["T16-N4", "T16-N8"],
+    candidateLoader: true,
+    candidateStatus: "proposal-only; human pedagogical approval required",
+    blockTypes: ["nb_guardar_var", "nb_leer_var", "nb_enviar", "lists_repeat", "lists_reverse", "math_number"],
+    validatorSource: "temario_6.js",
+    workerSource: "../js/runner.worker.js",
+    exportRequiresValidation: true,
+    xmlImport: true,
+    maxXmlBytes: MAX_XML_BYTES,
+    maxImportedBlocks: MAX_IMPORTED_BLOCKS
+  };
+  status.textContent = "Blockly 13.5.1 listo. Construye manualmente el programa y ejecuta la validación.";
+}());
+</script>
+</body>
+</html>

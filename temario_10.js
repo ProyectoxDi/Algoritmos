@@ -12,7 +12,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Media aritmética",
         desc: "En estadística, a lo que llamamos promedio también se le conoce como 'media aritmética'.",
-        goal: "🎯 Reto: Guarda [10, 20, 30, 40] en 'a' y envía el promedio de 'a' (25).",
+        goal: "Reto: Guarda [10, 20, 30, 40] en 'a' y envía el promedio de 'a' (25).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -31,7 +31,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Mediana con bloque directo",
         desc: "El bloque 'suma de la lista' de Cálculos también tiene la opción 'mediana', que ordena los datos y te da el valor del centro.",
-        goal: "🎯 Reto: Guarda [50, 10, 30] en 'a' y envía la mediana de 'a' (30).",
+        goal: "Reto: Guarda [50, 10, 30] en 'a' y envía la mediana de 'a' (30).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -51,7 +51,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Rango estadístico",
         desc: "El rango te dice qué tan separados están los datos: es la resta del máximo menos el mínimo.",
-        goal: "🎯 Reto: Guarda [8, 22, 14] en 'a' y envía (máximo - mínimo) = 14.",
+        goal: "Reto: Guarda [8, 22, 14] en 'a' y envía (máximo - mínimo) = 14.",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -71,7 +71,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Contar notas aprobatorias",
         desc: "Recorre la lista de notas de un salón y cuenta cuántas son mayores o iguales a 11.",
-        goal: "🎯 Reto: Guarda [8, 12, 15, 9, 18] en 'a'. Cuenta en 'resultado' las ≥ 11 y envíalo (3).",
+        goal: "Reto: Guarda [8, 12, 15, 9, 18] en 'a'. Cuenta en 'resultado' las ≥ 11 y envíalo (3).",
         pista: {
           categorias: ["Memoria", "Listas", "Bucles", "Lógica", "Cálculos", "Salida"],
           bloques: [
@@ -100,7 +100,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Contar ceros en un sensor",
         desc: "A veces los sensores fallan y mandan ceros. Vamos a contar cuántos ceros hay en la lista.",
-        goal: "🎯 Reto: Guarda [10, 0, 5, 0, 0] en 'a'. Cuenta en 'resultado' cuántos son = 0 y envíalo (3).",
+        goal: "Reto: Guarda [10, 0, 5, 0, 0] en 'a'. Cuenta en 'resultado' cuántos son = 0 y envíalo (3).",
         pista: {
           categorias: ["Memoria", "Listas", "Bucles", "Lógica", "Cálculos", "Salida"],
           bloques: [
@@ -129,7 +129,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Desviación de un dato respecto a la media",
         desc: "Si sabes el promedio de un grupo y el puntaje de un alumno, puedes ver por cuántos puntos se aleja del promedio.",
-        goal: "🎯 Reto: Guarda [10, 20, 30] en 'a'. Calcula (30 - promedio de 'a') y envíalo (10).",
+        goal: "Reto: Guarda [10, 20, 30] en 'a'. Calcula (30 - promedio de 'a') y envíalo (10).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -149,7 +149,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Porcentaje de aciertos",
         desc: "Si acertaste 3 preguntas de un total de 4, el porcentaje se calcula como (aciertos ÷ total) × 100.",
-        goal: "🎯 Reto: Calcula (3 ÷ 4) × 100 y envíalo (75).",
+        goal: "Reto: Calcula (3 ÷ 4) × 100 y envíalo (75).",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -169,7 +169,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Promedio redondeado",
         desc: "Cuando el promedio sale con decimales, puedes usar 'redondear' para mostrar una nota entera.",
-        goal: "🎯 Reto: Guarda [10, 11, 13] en 'a' y envía 'redondear' del promedio de 'a' (11).",
+        goal: "Reto: Guarda [10, 11, 13] en 'a' y envía 'redondear' del promedio de 'a' (11).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -189,7 +189,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Comparar dos promedios",
         desc: "Compara dos listas de puntajes y descubre cuál equipo tuvo mejor promedio.",
-        goal: "🎯 Reto: Guarda [10, 20] en 'a' y [30, 40] en 'b'. Si (promedio a > promedio b) envía 'A', si no 'B'.",
+        goal: "Reto: Guarda [10, 20] en 'a' y [30, 40] en 'b'. Si (promedio a > promedio b) envía 'A', si no 'B'.",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Lógica", "Texto", "Salida"],
           bloques: [
@@ -210,7 +210,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Reporte mínimo y máximo",
         desc: "Muestra en dos líneas el mínimo y el máximo de una muestra de datos.",
-        goal: "🎯 Reto: Guarda [14, 7, 29, 12] en 'a'. Envía el mínimo (7) y debajo el máximo (29).",
+        goal: "Reto: Guarda [14, 7, 29, 12] en 'a'. Envía el mínimo (7) y debajo el máximo (29).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -244,7 +244,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Lectura de distancia",
         desc: "El sensor ultrasónico mide cuántos centímetros faltan para chocar con un obstáculo.",
-        goal: "🎯 Reto: Envía a salida el valor actual de 'sensor [distancia (cm)]' (40).",
+        goal: "Reto: Envía a salida el valor actual de 'sensor [distancia (cm)]' (40).",
         pista: {
           categorias: ["Salida", "Lógica"],
           bloques: [
@@ -263,7 +263,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Lectura de temperatura",
         desc: "El termómetro interno ayuda a Neurobot a saber si sus motores están calientes.",
-        goal: "🎯 Reto: Envía a salida el valor de 'sensor [temperatura (°C)]' (28).",
+        goal: "Reto: Envía a salida el valor de 'sensor [temperatura (°C)]' (28).",
         pista: {
           categorias: ["Salida", "Lógica"],
           bloques: [
@@ -281,7 +281,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Lectura de batería",
         desc: "Siempre es buena idea revisar cuánta carga queda antes de iniciar un movimiento.",
-        goal: "🎯 Reto: Envía a salida el valor de 'sensor [batería (%)]' (15).",
+        goal: "Reto: Envía a salida el valor de 'sensor [batería (%)]' (15).",
         pista: {
           categorias: ["Salida", "Lógica"],
           bloques: [
@@ -299,7 +299,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Evasión de obstáculo",
         desc: "Si hay algo a menos de 50 cm, Neurobot gira para no chocar y luego envía un pulso.",
-        goal: "🎯 Reto: Si (distancia < 50), ejecuta 'GIRAR' y luego 'PULSO'.",
+        goal: "Reto: Si (distancia < 50), ejecuta 'GIRAR' y luego 'PULSO'.",
         pista: {
           categorias: ["Lógica", "Cálculos", "Salida"],
           bloques: [
@@ -322,7 +322,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Calcular batería faltante",
         desc: "Restando el porcentaje actual de batería a 100 sabes exactamente cuánto le falta por cargar.",
-        goal: "🎯 Reto: Calcula (100 - sensor batería) y envíalo (85).",
+        goal: "Reto: Calcula (100 - sensor batería) y envíalo (85).",
         pista: {
           categorias: ["Salida", "Cálculos", "Lógica"],
           bloques: [
@@ -342,7 +342,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Convertir °C a °F (aproximado)",
         desc: "Una fórmula sencilla para estimar grados Fahrenheit es (Celsius × 2) + 30.",
-        goal: "🎯 Reto: Calcula (sensor temperatura × 2) + 30 y envíalo (86).",
+        goal: "Reto: Calcula (sensor temperatura × 2) + 30 y envíalo (86).",
         pista: {
           categorias: ["Salida", "Cálculos", "Lógica"],
           bloques: [
@@ -362,7 +362,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Distancia en milímetros",
         desc: "Cada centímetro tiene 10 milímetros. Multiplica el sensor de distancia por 10.",
-        goal: "🎯 Reto: Calcula (sensor distancia × 10) y envíalo (400).",
+        goal: "Reto: Calcula (sensor distancia × 10) y envíalo (400).",
         pista: {
           categorias: ["Salida", "Cálculos", "Lógica"],
           bloques: [
@@ -380,7 +380,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Patrulla en L",
         desc: "Haz que Neurobot avance 2 veces, gire, y vuelva a avanzar 2 veces.",
-        goal: "🎯 Reto: Ejecuta: AVANZAR, AVANZAR, GIRAR, AVANZAR, AVANZAR.",
+        goal: "Reto: Ejecuta: AVANZAR, AVANZAR, GIRAR, AVANZAR, AVANZAR.",
         pista: {
           categorias: ["Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -406,7 +406,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Estado térmico del robot",
         desc: "Clasifica la temperatura de Neurobot en 'FRIO' (< 15), 'OPTIMO' (15 a 30) o 'ALTO' (> 30).",
-        goal: "🎯 Reto: Con sensor temperatura (28), envía 'OPTIMO'.",
+        goal: "Reto: Con sensor temperatura (28), envía 'OPTIMO'.",
         pista: {
           categorias: ["Lógica", "Cálculos", "Texto", "Salida"],
           bloques: [
@@ -429,7 +429,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Etiqueta de telemetría",
         desc: "Arma un mensaje de telemetría profesional uniendo texto con la lectura real del sensor.",
-        goal: "🎯 Reto: Muestra exactamente: Bateria: 15% (usando sensor batería).",
+        goal: "Reto: Muestra exactamente: Bateria: 15% (usando sensor batería).",
         pista: {
           categorias: ["Salida", "Texto", "Lógica"],
           bloques: [
@@ -461,7 +461,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Suma de tres condiciones",
         desc: "¡Llegaste al Tema 30! Demuestra que dominas las listas, los bucles y las decisiones.",
-        goal: "🎯 Reto: Guarda [5, 10, 15, 20] en 'a'. Suma en 'suma' solo los ≥ 10 y envíala (45).",
+        goal: "Reto: Guarda [5, 10, 15, 20] en 'a'. Suma en 'suma' solo los ≥ 10 y envíala (45).",
         pista: {
           categorias: ["Memoria", "Listas", "Bucles", "Lógica", "Cálculos", "Salida"],
           bloques: [
@@ -490,7 +490,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Multiplicar y redondear",
         desc: "Combina operaciones decimales con el bloque 'redondear hacia arriba'.",
-        goal: "🎯 Reto: Calcula redondear hacia arriba de (17 ÷ 5) y envíalo (4).",
+        goal: "Reto: Calcula redondear hacia arriba de (17 ÷ 5) y envíalo (4).",
         pista: {
           categorias: ["Salida", "Cálculos"],
           bloques: [
@@ -508,7 +508,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Encontrar el segundo mayor",
         desc: "Un clásico de las entrevistas de programación: ordena descendente y obtén el elemento #2.",
-        goal: "🎯 Reto: Guarda [12, 85, 43, 67] en 'a'. Ordénala descendente en 'b' y envía el #2 (67).",
+        goal: "Reto: Guarda [12, 85, 43, 67] en 'a'. Ordénala descendente en 'b' y envía el #2 (67).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -529,7 +529,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Contar múltiplos de 5 del 1 al 20",
         desc: "Recorre los números del 1 al 20 y cuenta cuántos son divisibles entre 5.",
-        goal: "🎯 Reto: Inicia 'contador'=0 y 'resultado'=0. Repite 20 veces: contador+=1; si (residuo de contador ÷ 5 = 0) resultado+=1. Envía 'resultado' (4).",
+        goal: "Reto: Inicia 'contador'=0 y 'resultado'=0. Repite 20 veces: contador+=1; si (residuo de contador ÷ 5 = 0) resultado+=1. Envía 'resultado' (4).",
         pista: {
           categorias: ["Memoria", "Bucles", "Lógica", "Cálculos", "Salida"],
           bloques: [
@@ -558,7 +558,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Limpiar y unir comando",
         desc: "Recorta espacios, convierte a mayúsculas y agrega una etiqueta delante.",
-        goal: "🎯 Reto: Limpia '  ok  ', pásalo a MAYÚSCULAS y únelo con 'CMD:' → CMD:OK",
+        goal: "Reto: Limpia '  ok  ', pásalo a MAYÚSCULAS y únelo con 'CMD:' → CMD:OK",
         pista: {
           categorias: ["Salida", "Texto"],
           bloques: [
@@ -581,7 +581,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Doble bucle mental: suma de pares hasta 10",
         desc: "Suma 2 + 4 + 6 + 8 + 10 usando un bucle con condición de paridad.",
-        goal: "🎯 Reto: Calcula 2+4+6+8+10 en 'suma' y envíala (30).",
+        goal: "Reto: Calcula 2+4+6+8+10 en 'suma' y envíala (30).",
         pista: {
           categorias: ["Memoria", "Bucles", "Cálculos", "Salida"],
           bloques: [
@@ -606,7 +606,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Intercambio de variables",
         desc: "Intercambia dos variables usando 'resultado' y al final comprueba que 'a' tiene el valor que antes tenía 'b'.",
-        goal: "🎯 Reto: Inicia a = 12, b = 34. Intercámbialos y envía 'a' (34) y luego 'b' (12).",
+        goal: "Reto: Inicia a = 12, b = 34. Intercámbialos y envía 'a' (34) y luego 'b' (12).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Salida"],
           bloques: [
@@ -635,7 +635,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Sublista y promedio",
         desc: "Calcula el promedio únicamente de los tres primeros elementos de una lista más larga.",
-        goal: "🎯 Reto: Guarda [10, 20, 30, 99, 99] en 'a'. Guarda sublista (#1 a #3) en 'b' y envía promedio de 'b' (20).",
+        goal: "Reto: Guarda [10, 20, 30, 99, 99] en 'a'. Guarda sublista (#1 a #3) en 'b' y envía promedio de 'b' (20).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -657,7 +657,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Freno de emergencia en patrulla",
         desc: "Neurobot intenta avanzar 10 veces, pero un 'salir del bucle' lo frena justo al cuarto paso.",
-        goal: "🎯 Reto: Inicia 'contador'=0. Repite 10 veces: contador+=1, ejecuta 'AVANZAR', y si (contador=4) sal del bucle.",
+        goal: "Reto: Inicia 'contador'=0. Repite 10 veces: contador+=1, ejecuta 'AVANZAR', y si (contador=4) sal del bucle.",
         pista: {
           categorias: ["Memoria", "Bucles", "Lógica", "Cálculos", "Salida"],
           bloques: [
@@ -685,11 +685,11 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "LEYENDA: 300 de 300",
         desc: "¡Has llegado al reto #300! Eres oficialmente un Gran Maestro de la programación con Neurobot. Cierra con broche de oro.",
-        goal: "🎯 Reto: Agrega una nota, ejecuta 'AVANZAR', 'GIRAR', 'PULSO', imprime un separador y envía 'GRAN MAESTRO'.",
+        goal: "Reto: Agrega una nota, ejecuta 'AVANZAR', 'GIRAR', 'PULSO', imprime un separador y envía 'GRAN MAESTRO'.",
         pista: {
           categorias: ["Notas", "Salida", "Texto"],
           bloques: [
-            "Notas → 📝 nota:",
+            "Notas → nota:",
             "Salida → acciones: [AVANZAR], [GIRAR], [PULSO]",
             "Salida → ── imprimir separador ──",
             "Salida → enviar a salida 'GRAN MAESTRO'"
@@ -702,13 +702,14 @@ window.TEMARIO_COMPLETO.push(
           ],
           tip: "¡Felicitaciones totales! Completaste toda la ruta de Neurobot."
         },
-        validar: (s, code) =>
-          code.includes("// Nota:") &&
+        validar: (s, code, memoria, sensores, blockTypes) =>
+          Array.isArray(blockTypes) &&
+          blockTypes.indexOf("nb_comentario") !== -1 &&
           s.length === 5 &&
           s[0] === "AVANZAR" &&
           s[1] === "GIRAR" &&
           s[2] === "PULSO" &&
-          String(s[3]).includes("─") &&
+          String(s[3]) === "──────────" &&
           String(s[4]).trim() === "GRAN MAESTRO"
       }
     ]

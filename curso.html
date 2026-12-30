@@ -5,11 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Neurobot — Entorno de Programación</title>
 
+  <script src="js/theme.js"></script>
+  <script src="js/workspace-policy.js"></script>
+  <script src="js/challenge-block-policy.js"></script>
+  <script>NeurobotTheme.applyInitialTheme();</script>
   <link rel="stylesheet" href="style.css" />
 
-  <script src="https://unpkg.com/blockly/blockly.min.js"></script>
-  <script src="https://unpkg.com/blockly/javascript_compressed.js"></script>
-  <script src="https://unpkg.com/blockly/msg/es.js"></script>
+  <!-- Blockly fijado: no usar alias latest ni rangos flotantes. -->
+  <script src="https://unpkg.com/blockly@13.5.1/blockly_compressed.js"></script>
+  <script src="https://unpkg.com/blockly@13.5.1/blocks_compressed.js"></script>
+  <script src="https://unpkg.com/blockly@13.5.1/javascript_compressed.js"></script>
+  <script src="https://unpkg.com/blockly@13.5.1/msg/es.js"></script>
 
   <script src="temario_1.js"></script>
   <script src="temario_2.js"></script>
@@ -33,7 +39,7 @@
     <div class="info-top-row">
 
       <div class="brand">
-        <h1>🤖 Neurobot</h1>
+        <h1>Neurobot</h1>
         <span class="badge" id="levelBadge">Cargando tema...</span>
       </div>
 
@@ -45,19 +51,11 @@
           onclick="volverASeleccionTemas()"
           title="Volver a la selección de temas"
           aria-label="Volver a la selección de temas"
-          style="
-            padding: 9px 14px;
-            border: 1px solid #475569;
-            border-radius: 9px;
-            background: #1e293b;
-            color: #f8fafc;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-          "
         >
           ← Temas
         </button>
+
+        <button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false">Modo claro</button>
 
         <label>
           Tema:
@@ -77,7 +75,7 @@
       <div class="lesson-text">
         <strong id="levelTitle">Título del nivel</strong>
         <p id="levelDesc">Descripción de la lección...</p>
-        <span class="goal" id="levelGoal">🎯 Reto: ...</span>
+        <span class="goal" id="levelGoal">Reto: ...</span>
       </div>
     </div>
   </header>
@@ -97,12 +95,7 @@
 
         <span>Área de Programación</span>
 
-        <div style="
-          display:flex;
-          align-items:center;
-          gap:10px;
-          flex-wrap:wrap;
-        ">
+        <div class="code-actions">
 
           <span class="block-count" id="blockCountLabel">
             0 bloques en uso
@@ -111,24 +104,11 @@
           <button
             type="button"
             id="btnDescargarPNG"
+            class="export-btn"
             onclick="descargarProgramaPNG()"
             title="Descargar el programa construido como imagen PNG"
-            aria-label="Descargar programa como imagen PNG"
-            style="
-              padding:7px 11px;
-              border:1px solid #0ea5e9;
-              border-radius:7px;
-              background:#075985;
-              color:#ffffff;
-              font-size:0.76rem;
-              font-weight:700;
-              cursor:pointer;
-              white-space:nowrap;
-              transition:background 0.15s, opacity 0.15s;
-            "
-          >
-            📷 Descargar PNG
-          </button>
+            aria-label="Descargar PNG"
+          >Descargar PNG</button>
 
         </div>
       </div>
@@ -141,7 +121,7 @@
           aria-label="Categorías de bloques"
         ></nav>
 
-        <div id="blocklyDiv"></div>
+        <div id="blocklyDiv" role="region" aria-label="Espacio de trabajo Blockly"></div>
 
       </div>
 
@@ -162,7 +142,7 @@
             onclick="ejecutarCodigo()"
             title="Ejecutar algoritmo"
             aria-label="Ejecutar algoritmo"
-          >▶</button>
+          >Ejecutar</button>
 
           <button
             type="button"
@@ -170,7 +150,7 @@
             onclick="limpiarWorkspace()"
             title="Limpiar el área de programación"
             aria-label="Limpiar bloques"
-          >🗑</button>
+          >Limpiar</button>
 
         </div>
 
@@ -210,15 +190,15 @@
 
       </div>
 
-      <div id="resultContainer">
+      <div id="resultContainer" role="region" aria-label="Resultados del programa" aria-live="polite" aria-atomic="false">
         <span class="empty-msg">
           Esperando instrucciones para Neurobot...
         </span>
       </div>
 
-      <div id="statusMsg" class="status-box">
+      <div id="statusMsg" class="status-box" role="status" aria-live="polite" aria-atomic="true">
         <span>
-          Construye tu programa con bloques y pulsa ▶ para probarlo.
+          Construye tu programa con bloques y pulsa Ejecutar para probarlo.
         </span>
       </div>
 
@@ -229,6 +209,9 @@
 
   <script>
 
+    // La preferencia visual se inicializa antes de crear el workspace Blockly.
+    NeurobotTheme.init();
+
     // =========================================================================
     // 1. DEFINICIÓN DE BLOQUES PERSONALIZADOS DE NEUROBOT
     // =========================================================================
@@ -237,7 +220,7 @@
       init: function() {
 
         this.appendDummyInput()
-          .appendField('📝 nota:')
+          .appendField('Nota:')
           .appendField(
             new Blockly.FieldTextInput(
               'Explica tu algoritmo aquí...'
@@ -252,8 +235,10 @@
       }
     };
 
-    javascript.javascriptGenerator.forBlock['nb_comentario'] = (b) =>
-      `// Nota: ${b.getFieldValue('TEXTO')}\n`;
+    javascript.javascriptGenerator.forBlock['nb_comentario'] = (b) => {
+      const texto = String(b.getFieldValue('TEXTO') || '').replace(/[\r\n\u2028\u2029]/g, ' ');
+      return '// Nota: ' + texto + '\n';
+    };
 
 
     Blockly.Blocks['nb_separador'] = {
@@ -353,7 +338,7 @@
 
       const v = b.getFieldValue('VAR');
 
-      return `memoria['${v}'] = Number(memoria['${v}'] ?? 0) + Number(${
+      return `memoria['${v}'] = Number(memoria['${v}'] == null ? 0 : memoria['${v}']) + Number(${
         g.valueToCode(b, 'VAL', javascript.Order.ATOMIC) || '0'
       });\n`;
 
@@ -383,11 +368,10 @@
       }
     };
 
-    javascript.javascriptGenerator.forBlock['nb_leer_var'] = (b) =>
-      [
-        `(memoria['${b.getFieldValue('VAR')}'] ?? 0)`,
-        javascript.Order.ATOMIC
-      ];
+    javascript.javascriptGenerator.forBlock['nb_leer_var'] = (b) => {
+      const variable = b.getFieldValue('VAR');
+      return ["(memoria['" + variable + "'] == null ? 0 : memoria['" + variable + "'])", javascript.Order.ATOMIC];
+    };
 
 
     Blockly.Blocks['nb_sensor'] = {
@@ -456,7 +440,7 @@
         nombre: 'Salida',
         color: '#0ea5e9',
         xml: `
-          <label text="── 🚀 SALIDA Y ACCIONES ──" web-class="nb-flyout-label"></label>
+          <label text="SALIDA Y ACCIONES" web-class="nb-flyout-label"></label>
           <block type="nb_enviar"></block>
           <block type="nb_accion"></block>
           <block type="nb_separador"></block>
@@ -468,7 +452,7 @@
         nombre: 'Texto',
         color: '#8DB08D',
         xml: `
-          <label text="── 💬 TEXTO Y CADENAS ──" web-class="nb-flyout-label"></label>
+          <label text="TEXTO Y CADENAS" web-class="nb-flyout-label"></label>
           <block type="text"><field name="TEXT">Hola Neurobot</field></block>
           <block type="text_join"></block>
           <block type="text_length"></block>
@@ -483,7 +467,7 @@
         nombre: 'Cálculos',
         color: '#6366f1',
         xml: `
-          <label text="── 🔢 MATEMÁTICAS ──" web-class="nb-flyout-label"></label>
+          <label text="MATEMÁTICAS" web-class="nb-flyout-label"></label>
           <block type="math_number"><field name="NUM">10</field></block>
           <block type="math_arithmetic"></block>
           <block type="math_single"></block>
@@ -510,7 +494,7 @@
         nombre: 'Memoria',
         color: '#ec4899',
         xml: `
-          <label text="── 💾 VARIABLES Y MEMORIA ──" web-class="nb-flyout-label"></label>
+          <label text="VARIABLES Y MEMORIA" web-class="nb-flyout-label"></label>
           <block type="nb_guardar_var"></block>
           <block type="nb_sumar_var"></block>
           <block type="nb_leer_var"></block>
@@ -522,7 +506,7 @@
         nombre: 'Lógica',
         color: '#8D9EB0',
         xml: `
-          <label text="── 🔀 CONDICIONALES Y LÓGICA ──" web-class="nb-flyout-label"></label>
+          <label text="CONDICIONALES Y LÓGICA" web-class="nb-flyout-label"></label>
           <block type="controls_if"></block>
           <block type="controls_if">
             <mutation else="1"></mutation>
@@ -541,7 +525,7 @@
         nombre: 'Bucles',
         color: '#22c55e',
         xml: `
-          <label text="── 🔁 BUCLES E ITERACIÓN ──" web-class="nb-flyout-label"></label>
+          <label text="BUCLES E ITERACIÓN" web-class="nb-flyout-label"></label>
           <block type="controls_repeat_ext">
             <value name="TIMES">
               <shadow type="math_number">
@@ -576,7 +560,7 @@
         nombre: 'Listas',
         color: '#a855f7',
         xml: `
-          <label text="── 📚 LISTAS Y ARREGLOS ──" web-class="nb-flyout-label"></label>
+          <label text="LISTAS Y ARREGLOS" web-class="nb-flyout-label"></label>
           <block type="lists_create_with"></block>
           <block type="lists_length"></block>
           <block type="lists_isEmpty"></block>
@@ -592,7 +576,7 @@
         nombre: 'Notas',
         color: '#64748b',
         xml: `
-          <label text="── 📝 NOTAS Y COMENTARIOS ──" web-class="nb-flyout-label"></label>
+          <label text="NOTAS Y COMENTARIOS" web-class="nb-flyout-label"></label>
           <block type="nb_comentario"></block>
         `
       }
@@ -667,6 +651,14 @@
 
     const completados = new Set();
 
+    let workerNeurobot = null;
+    let idEjecucionNeurobot = 0;
+    function cancelarEjecucionNeurobot() {
+      idEjecucionNeurobot += 1;
+      if (workerNeurobot) { workerNeurobot.terminate(); workerNeurobot = null; }
+    }
+
+
 
     // =========================================================================
     // 3A. CONFIGURACIÓN DE NIVELES DE LA PANTALLA INICIAL
@@ -690,6 +682,110 @@
       }
 
     };
+
+    
+    // Progresión del estudiante: el almacenamiento local conserva únicamente
+    // evidencias de retos superados. Nunca se utiliza como control de seguridad.
+    const PROGRESS_STORAGE_KEY = 'neurobot-progress-v1';
+
+    // Los temas son independientes: el avance en uno no bloquea los demás.
+    function temaDesbloqueado(indiceTema) {
+      return Number.isInteger(indiceTema) && indiceTema >= 0 && indiceTema < TEMAS.length;
+    }
+
+    // Dentro de cada tema, los retos mantienen su secuencia.
+    function nivelDesbloqueado(indiceTema, indiceNivel) {
+      const tema = TEMAS[indiceTema];
+      if (!tema || indiceNivel < 0 || indiceNivel >= tema.niveles.length) return false;
+      return indiceNivel === 0 || completados.has(tema.niveles[indiceNivel - 1].key);
+    }
+
+    function primerNivelDisponible(indiceTema) {
+      const tema = TEMAS[indiceTema];
+      if (!tema) return 0;
+      const indice = tema.niveles.findIndex((niv, idx) => !completados.has(niv.key) && nivelDesbloqueado(indiceTema, idx));
+      return indice < 0 ? Math.max(0, tema.niveles.length - 1) : indice;
+    }
+
+    function cargarProgresoPersistido() {
+      let guardados = new Set();
+      try {
+        const raw = JSON.parse(localStorage.getItem(PROGRESS_STORAGE_KEY) || 'null');
+        if (raw && raw.version === 1 && Array.isArray(raw.completed)) {
+          const conocidas = new Set(TEMAS.flatMap(tema => tema.niveles.map(niv => niv.key)));
+          guardados = new Set(raw.completed.filter(key => conocidas.has(key)));
+        }
+      } catch (error) {
+        guardados = new Set();
+      }
+
+      // Normaliza la secuencia dentro de cada tema, sin dependencia entre temas.
+      completados.clear();
+      for (const tema of TEMAS) {
+        for (const niv of tema.niveles) {
+          if (!guardados.has(niv.key)) break;
+          completados.add(niv.key);
+        }
+      }
+    }
+
+    function guardarProgresoPersistido() {
+      try {
+        localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify({
+          version: 1,
+          completed: Array.from(completados)
+        }));
+      } catch (error) {
+        // El curso sigue funcionando aunque el navegador bloquee el almacenamiento.
+      }
+    }
+
+    function categoriasDelNivelActual() {
+      const tema = TEMAS[temaActual];
+      const nivel = tema && tema.niveles[nivelActual];
+      const sugeridas = nivel && nivel.pista && nivel.pista.categorias;
+      if (!Array.isArray(sugeridas) || !sugeridas.length) return CATEGORIAS_SCRATCH;
+      const nombres = new Set(sugeridas.map(nombre => String(nombre).trim().toLocaleLowerCase('es')));
+      // Algunos retos exigen nb_comentario en el validador aunque su pista
+      // antigua no enumerara la categoría Notas. No ocultar un requisito real.
+      if (nivel && typeof nivel.validar === 'function' && nivel.validar.toString().includes('nb_comentario')) {
+        nombres.add('notas');
+      }
+      return CATEGORIAS_SCRATCH.filter(cat => nombres.has(cat.nombre.toLocaleLowerCase('es')));
+    }
+
+    function tiposPermitidosDelNivelActual() {
+      const permitidos = new Set();
+      categoriasDelNivelActual().forEach(cat => {
+        try {
+          const dom = Blockly.utils.xml.textToDom('<xml>' + cat.xml + '</xml>');
+          dom.querySelectorAll('block, shadow').forEach(nodo => {
+            const tipo = nodo.getAttribute('type');
+            if (tipo) permitidos.add(tipo);
+          });
+        } catch (error) {
+          // Una categoría no parseable no amplía los permisos.
+        }
+      });
+      return permitidos;
+    }
+
+    function renderCategoriasDisponibles() {
+      const disponibles = new Set(categoriasDelNivelActual().map(cat => cat.id));
+      document.querySelectorAll('.scratch-cat-btn').forEach((btn, idx) => {
+        const cat = CATEGORIAS_SCRATCH[idx];
+        const visible = !!cat && disponibles.has(cat.id);
+        btn.hidden = false;
+        btn.disabled = !visible;
+        btn.classList.toggle('locked', !visible);
+        btn.title = visible ? cat.nombre : cat.nombre + ' · Bloqueada en este reto';
+        btn.setAttribute('aria-label', visible ? 'Abrir categoría ' + cat.nombre : 'Categoría ' + cat.nombre + ', bloqueada hasta un reto posterior');
+        btn.setAttribute('aria-disabled', String(!visible));
+      });
+      const rail = document.getElementById('scratchRail');
+      if (rail) rail.setAttribute('aria-label', 'Categorías disponibles para este reto');
+    }
+
 
 
     const parametrosURL = new URLSearchParams(
@@ -780,7 +876,7 @@
 
       grid: {
         spacing: 20,
-        length: 3,
+        length: 1,
         colour: 'rgba(51, 65, 85, 0.5)',
         snap: true
       },
@@ -806,6 +902,8 @@
 
     });
 
+    // Blockly crea el patrón SVG después de inicializar el tema; aplicar aquí el color activo.
+    NeurobotTheme.setTheme(NeurobotTheme.getTheme(), false);
 
     const flyout = workspace.getFlyout();
 
@@ -848,7 +946,7 @@
 
       const cat = CATEGORIAS_SCRATCH[index];
 
-      if (!cat) return;
+      if (!cat || !categoriasDelNivelActual().some(disponible => disponible.id === cat.id)) return;
 
       if (categoriaActiva === index) {
 
@@ -949,7 +1047,7 @@
       try {
 
         boton.disabled = true;
-        boton.innerHTML = '⏳ Generando PNG...';
+        boton.innerHTML = 'Generando PNG…';
         boton.style.opacity = '0.7';
         boton.style.cursor = 'wait';
 
@@ -1416,8 +1514,9 @@
       }
 
       sel.innerHTML = TEMAS.map((tema, idx) =>
-        `<option value="${idx}">${tema.id}. ${escaparHtml(tema.nombre)}</option>`
+        `<option value="${idx}" ${temaDesbloqueado(idx) ? '' : 'disabled'}>${tema.id}. ${escaparHtml(tema.nombre)}${temaDesbloqueado(idx) ? '' : ' · Bloqueado'}</option>`
       ).join('');
+      sel.value = String(temaActual);
 
     }
 
@@ -1445,12 +1544,15 @@
         const btn = document.createElement('button');
 
         const isDone = completados.has(niv.key);
+        const isUnlocked = nivelDesbloqueado(temaActual, idx);
 
         btn.className =
-          `level-pill ${idx === nivelActual ? 'active' : ''} ${isDone ? 'completed' : ''}`;
+          `level-pill ${idx === nivelActual ? 'active' : ''} ${isDone ? 'completed' : ''} ${isUnlocked ? '' : 'locked'}`;
 
-        btn.textContent = niv.numero;
-        btn.title = niv.title;
+        btn.textContent = isUnlocked ? niv.numero : '—';
+        btn.title = isUnlocked ? niv.title : 'Completa el reto anterior para desbloquear este nivel';
+        btn.setAttribute('aria-label', isUnlocked ? 'Nivel ' + niv.numero + (isDone ? ', completado' : '') : 'Nivel ' + niv.numero + ', bloqueado');
+        btn.disabled = !isUnlocked;
         btn.onclick = () => cargarNivel(idx);
 
         container.appendChild(btn);
@@ -1476,24 +1578,33 @@
       }
 
       temaActual = tIdx;
+      // Cada entrada a un tema comienza siempre en su Reto 1.
       nivelActual = 0;
 
       nivelSeleccionado = obtenerNivelDeTema(
         Number(TEMAS[temaActual].id)
       );
 
-      cargarNivel(0);
+      cargarNivel(nivelActual);
 
     }
 
 
     function cargarNivel(nIdx) {
 
+      cancelarEjecucionNeurobot();
       if (TEMAS.length === 0) return;
 
       const tema = TEMAS[temaActual];
 
       if (!tema || !tema.niveles[nIdx]) return;
+      if (!nivelDesbloqueado(temaActual, nIdx)) {
+        const statusEl = document.getElementById('statusMsg');
+        statusEl.className = 'status-box';
+        statusEl.textContent = 'Reto bloqueado: completa primero el reto anterior.';
+        renderLevelPills();
+        return;
+      }
 
       nivelActual = nIdx;
 
@@ -1525,7 +1636,7 @@
       statusEl.className = 'status-box';
 
       statusEl.innerHTML =
-        '<span>Construye tu programa con bloques y pulsa ▶ para probarlo.</span>';
+        '<span>Construye tu programa con bloques y pulsa Ejecutar para probarlo.</span>';
 
       workspace.clear();
 
@@ -1537,6 +1648,7 @@
         btn.classList.remove('active');
       });
 
+      renderCategoriasDisponibles();
       renderLevelPills();
       ajustarBlockly();
 
@@ -1545,6 +1657,7 @@
 
     function limpiarWorkspace() {
 
+      cancelarEjecucionNeurobot();
       workspace.clear();
 
       ultimasSalidas = null;
@@ -1571,13 +1684,10 @@
 
       const nivel = obtenerNivelSeleccionado();
 
-      const destino = new URL(
-        'index.html',
-        window.location.href
-      );
-
+      const destino = new URL('index.html', window.location.href);
       destino.searchParams.set('nivel', nivel);
       destino.searchParams.set('mostrarTemas', '1');
+      destino.searchParams.set('tema', String(TEMAS[temaActual]?.id ?? ''));
 
       window.location.href = destino.toString();
 
@@ -1605,49 +1715,41 @@
     const AYUDA_CATEGORIAS = {
 
       'Salida': {
-        icono: '🚀',
         uso: 'Sirve para mostrar mensajes, resultados o acciones de Neurobot.',
         ejemplo: 'Enviar un saludo, mostrar un número o indicar AVANZAR.'
       },
 
       'Texto': {
-        icono: '💬',
         uso: 'Sirve para escribir, unir, contar o cambiar palabras y frases.',
         ejemplo: 'Crear “Hola”, unir dos palabras o contar sus letras.'
       },
 
       'Cálculos': {
-        icono: '🔢',
         uso: 'Sirve para trabajar con números y realizar operaciones.',
         ejemplo: 'Sumar, restar, multiplicar, dividir o hallar un residuo.'
       },
 
       'Memoria': {
-        icono: '💾',
         uso: 'Sirve para guardar un dato y volver a utilizarlo más adelante.',
         ejemplo: 'Guardar un contador, una suma o un resultado.'
       },
 
       'Lógica': {
-        icono: '🔀',
         uso: 'Sirve para comparar datos y tomar decisiones.',
         ejemplo: 'Comprobar si un número es mayor o si un sensor detecta algo.'
       },
 
       'Bucles': {
-        icono: '🔁',
         uso: 'Sirve para repetir instrucciones sin colocar el mismo bloque muchas veces.',
         ejemplo: 'Repetir cinco pasos o contar desde 1 hasta 5.'
       },
 
       'Listas': {
-        icono: '📚',
         uso: 'Sirve para guardar varios datos en un solo grupo y trabajar con ellos.',
         ejemplo: 'Crear una lista, leer un elemento u ordenar sus datos.'
       },
 
       'Notas': {
-        icono: '📝',
         uso: 'Sirve para escribir una explicación dentro del programa. No genera una salida.',
         ejemplo: 'Dejar una nota para recordar qué hace una parte del algoritmo.'
       }
@@ -1880,11 +1982,7 @@
           return `
             <li class="hint-category-item">
 
-              <span class="hint-category-icon">
-                ${info.icono}
-              </span>
-
-              <div>
+<div>
                 <strong>
                   ${index + 1}. ${escaparHtml(categoria)}
                 </strong>
@@ -1907,7 +2005,7 @@
           ? `
             <section class="hint-card">
 
-              <h3>🧱 3. Bloques que vas a utilizar</h3>
+              <h3>3. Bloques que vas a utilizar</h3>
 
               <p class="hint-intro">
                 Busca estos bloques por su nombre. La flecha indica en qué categoría se encuentran.
@@ -1927,7 +2025,7 @@
           : `
             <section class="hint-card">
 
-              <h3>🧱 3. Elige los bloques</h3>
+              <h3>3. Elige los bloques</h3>
 
               <p>
                 Abre las categorías recomendadas y busca los bloques que permitan cumplir la meta. Lee el nombre de cada bloque antes de arrastrarlo.
@@ -1976,11 +2074,11 @@
 
             <div class="hint-welcome">
 
-              <span class="hint-welcome-icon">🧭</span>
+              
 
               <div>
 
-                <strong>¡Vamos paso a paso!</strong>
+                <strong>Vamos paso a paso</strong>
 
                 <p>
                   No tienes que resolverlo todo de memoria. Lee una indicación, realiza ese paso y continúa con el siguiente.
@@ -1993,7 +2091,7 @@
 
             <section class="hint-card hint-goal-card">
 
-              <h3>🎯 1. ¿Qué debes conseguir?</h3>
+              <h3>1. ¿Qué debes conseguir?</h3>
 
               <p class="hint-goal-text">
                 ${escaparHtml(niv.goal || 'Completa el reto siguiendo las indicaciones.')}
@@ -2008,7 +2106,7 @@
 
             <section class="hint-card">
 
-              <h3>🧩 2. Categorías recomendadas</h3>
+              <h3>2. Categorías recomendadas</h3>
 
               <p class="hint-intro">
                 Estas son las secciones que debes revisar. Cada una contiene bloques para una tarea diferente.
@@ -2026,7 +2124,7 @@
 
             <section class="hint-card hint-guide-card">
 
-              <h3>🪜 4. Guía para resolver el reto</h3>
+              <h3>4. Guía para resolver el reto</h3>
 
               <p class="hint-intro">
                 Sigue las indicaciones en orden. Cuando termines una, continúa con la siguiente.
@@ -2041,7 +2139,7 @@
 
             <section class="hint-card hint-tip-card">
 
-              <h3>✨ 5. Consejo de Neurobot</h3>
+              <h3>5. Consejo de Neurobot</h3>
 
               <p>${escaparHtml(consejo)}</p>
 
@@ -2087,7 +2185,7 @@
           <div class="memory-panel">
 
             <div class="memory-title">
-              💾 Estado final de la memoria
+              Estado final de la memoria
             </div>
 
             <div class="memory-grid">
@@ -2148,7 +2246,7 @@
 
             <div class="robot-stage">
 
-              <div class="robot-avatar">🤖</div>
+              <div class="robot-avatar" aria-hidden="true">N</div>
 
               <span class="robot-status-pill">
                 En espera
@@ -2182,7 +2280,7 @@
           listaStr.some(x => x.includes('PULSO'));
 
 
-        let emoji = '🤖';
+        let avatarMark = 'N';
         let estadoTxt = 'Ejecutado';
 
         const clases = ['robot-avatar'];
@@ -2190,13 +2288,13 @@
 
         if (ultimoEstado === 'success') {
 
-          emoji = '🥳';
+          avatarMark = 'N';
           estadoTxt = '¡Reto superado!';
           clases.push('mood-success');
 
         } else if (ultimoEstado === 'error') {
 
-          emoji = '😕';
+          avatarMark = 'N';
           estadoTxt = 'Aún no coincide';
           clases.push('mood-error');
 
@@ -2252,7 +2350,7 @@
           <div class="robot-stage">
 
             <div class="${clases.join(' ')}">
-              ${emoji}
+              ${avatarMark}
             </div>
 
             <span class="robot-status-pill">
@@ -2277,132 +2375,107 @@
     // =========================================================================
 
     function ejecutarCodigo() {
-
       if (TEMAS.length === 0) return;
-
-      const code =
-        javascript.javascriptGenerator.workspaceToCode(workspace);
-
       const statusEl = document.getElementById('statusMsg');
-
-      const salidas = [];
-      const memoria = {};
-
-      const sensores = {
-        bateria: 15,
-        temperatura: 28,
-        distancia: 40
-      };
-
-      const enviar = (valor) => {
-
-        if (salidas.length < 500) {
-          salidas.push(valor);
-        }
-
-      };
-
-
-      try {
-
-        const ejecutar =
-          new Function('enviar', 'memoria', 'sensores', code);
-
-        ejecutar(enviar, memoria, sensores);
-
-        ultimasSalidas = salidas;
-        ultimaMemoria = { ...memoria };
-
-        const tema = TEMAS[temaActual];
-        const niv = tema.niveles[nivelActual];
-
-
-        if (niv.validar(salidas, code, memoria, sensores)) {
-
-          ultimoEstado = 'success';
-
-          completados.add(niv.key);
-
-          renderLevelPills();
-
-          statusEl.className = 'status-box success';
-
-
-          if (nivelActual < tema.niveles.length - 1) {
-
-            statusEl.innerHTML = `
-
-              <span>
-                ✅ ¡Nivel ${niv.numero} completado!
-              </span>
-
-              <button
-                class="next-btn"
-                onclick="cargarNivel(${nivelActual + 1})"
-              >
-                Siguiente nivel →
-              </button>
-
-            `;
-
-          } else if (temaActual < TEMAS.length - 1) {
-
-            statusEl.innerHTML = `
-
-              <span>
-                🏆 ¡Tema ${temaActual + 1} completado!
-              </span>
-
-              <button
-                class="next-btn"
-                onclick="cambiarTema(${temaActual + 1})"
-              >
-                Siguiente tema →
-              </button>
-
-            `;
-
-          } else {
-
-            statusEl.innerHTML = `
-
-              <span>
-                🎉 ¡Completaste los ${TOTAL_NIVELES} niveles disponibles de Neurobot!
-              </span>
-
-            `;
-
-          }
-
-        } else {
-
-          ultimoEstado = 'error';
-
-          statusEl.className = 'status-box error';
-
-          statusEl.innerHTML =
-            '<span>❌ El resultado aún no coincide con el reto. Revisa tus bloques.</span>';
-
-        }
-
-        renderSalidas();
-
-      } catch (err) {
-
-        ultimasSalidas = null;
-        ultimaMemoria = null;
+      const tiposPermitidos = Array.from(tiposPermitidosDelNivelActual());
+      const politicaWorkspace = NeurobotWorkspacePolicy.validateWorkspace(workspace, tiposPermitidos);
+      if (!politicaWorkspace.ok) {
         ultimoEstado = 'error';
-
-        document.getElementById('resultContainer').innerHTML =
-          `<span style="color: var(--error); font-family: monospace;">Error: ${escaparHtml(err.message)}</span>`;
-
         statusEl.className = 'status-box error';
-
-        statusEl.innerHTML =
-          '<span>❌ Hubo un error al ejecutar los bloques.</span>';
-
+        statusEl.textContent = 'Este reto todavía no tiene desbloqueado el bloque "' + politicaWorkspace.forbiddenTypes.join(', ') + '". Explora las categorías disponibles para este nivel.';
+        return;
       }
-
+      const politicaCurricular = NeurobotWorkspacePolicy.validateChallengeWorkspace(
+        workspace,
+        NeurobotChallengeBlockPolicy.get(TEMAS[temaActual].niveles[nivelActual].key)
+      );
+      if (!politicaCurricular.ok) {
+        ultimoEstado = 'error';
+        statusEl.className = 'status-box error';
+        statusEl.textContent = politicaCurricular.reason === 'mandatory_blocks_missing'
+          ? 'Este reto requiere evidencias de bloques curriculares todavía ausentes: ' + politicaCurricular.missingTypes.join(', ')
+          : 'La política curricular de este reto no cuenta con aprobación y evidencias suficientes. No se ejecutará.';
+        return;
+      }
+      const code = javascript.javascriptGenerator.workspaceToCode(workspace);
+      const sensores = { bateria: 15, temperatura: 28, distancia: 40 };
+      cancelarEjecucionNeurobot();
+      const runId = idEjecucionNeurobot;
+      if (code.length > 100000) {
+        ultimoEstado = 'error'; statusEl.className = 'status-box error';
+        statusEl.textContent = 'El programa supera el tamaño permitido.'; return;
+      }
+      let worker;
+      try { worker = new Worker('js/runner.worker.js'); }
+      catch (error) {
+        ultimoEstado = 'error'; statusEl.className = 'status-box error';
+        statusEl.textContent = 'No se pudo iniciar el motor seguro.'; return;
+      }
+      workerNeurobot = worker;
+      statusEl.className = 'status-box'; statusEl.textContent = 'Ejecutando en entorno aislado…';
+      worker.onmessage = (event) => {
+        const result = event.data || {};
+        if (result.runId !== runId || runId !== idEjecucionNeurobot) return;
+        worker.terminate(); if (workerNeurobot === worker) workerNeurobot = null;
+        if (result.type !== 'RESULT' || result.status !== 'completed') {
+          ultimasSalidas = null; ultimaMemoria = null; ultimoEstado = 'error';
+          const messages = {
+            syntax_error: 'El programa contiene una instrucción no compatible.',
+            runtime_error: 'Ocurrió un error durante la ejecución.',
+            step_limit: 'El programa superó el límite de pasos. Revisa tus bucles.',
+            timeout: 'La ejecución tardó demasiado y fue detenida.',
+            memory_limit: 'El programa utilizó demasiada memoria.',
+            output_limit: 'El programa generó demasiadas salidas.',
+            cancelled: 'La ejecución fue cancelada.',
+            invalid_data: 'El programa produjo datos no permitidos.'
+          };
+          statusEl.className = 'status-box error';
+          statusEl.textContent = messages[result.status] || 'No se pudo completar la ejecución.';
+          renderSalidas(); return;
+        }
+        const salidas = Array.isArray(result.salidas) ? result.salidas : [];
+        const memoria = result.memoria && typeof result.memoria === 'object' ? result.memoria : {};
+        ultimasSalidas = salidas; ultimaMemoria = memoria;
+        const tema = TEMAS[temaActual], niv = tema && tema.niveles[nivelActual];
+        if (!niv || typeof niv.validar !== 'function') {
+          ultimoEstado = 'error'; statusEl.className = 'status-box error';
+          statusEl.textContent = 'No se pudo verificar este reto.'; renderSalidas(); return;
+        }
+        let aprobado = false;
+        const tiposWorkspace = workspace.getAllBlocks(false).map((block) => block.type);
+        try { aprobado = niv.validar(salidas, code, memoria, sensores, tiposWorkspace) === true; }
+        catch (error) { aprobado = false; }
+        if (aprobado) {
+          ultimoEstado = 'success';
+          completados.add(niv.key);
+          guardarProgresoPersistido();
+          initTopicSelector();
+          renderLevelPills();
+          statusEl.className = 'status-box success';
+          if (nivelActual < tema.niveles.length - 1) {
+            statusEl.innerHTML = '<span>Nivel ' + niv.numero + ' completado</span>' +
+              '<button class="next-btn" onclick="cargarNivel(' + (nivelActual + 1) + ')">Siguiente nivel →</button>';
+          } else if (temaActual < TEMAS.length - 1) {
+            statusEl.innerHTML = '<span>Tema ' + (temaActual + 1) + ' completado</span>' +
+              '<button class="next-btn" onclick="cambiarTema(' + (temaActual + 1) + ')">Siguiente tema →</button>';
+          } else {
+            statusEl.textContent = 'Completaste los ' + TOTAL_NIVELES + ' niveles disponibles de Neurobot.';
+          }
+        } else {
+          ultimoEstado = 'error'; statusEl.className = 'status-box error';
+          statusEl.textContent = 'El resultado aún no coincide con el reto. Revisa tus bloques.';
+        }
+        renderSalidas();
+      };
+      worker.onerror = () => {
+        if (runId !== idEjecucionNeurobot) return;
+        worker.terminate(); if (workerNeurobot === worker) workerNeurobot = null;
+        ultimasSalidas = null; ultimaMemoria = null; ultimoEstado = 'error';
+        statusEl.className = 'status-box error';
+        statusEl.textContent = 'El motor seguro encontró un error inesperado.';
+        renderSalidas();
+      };
+      worker.postMessage({ type: 'RUN', runId: runId, code: code });
     }
 
 
@@ -2412,6 +2485,7 @@
 
     function iniciarNeurobot() {
 
+      cargarProgresoPersistido();
       initScratchRail();
       initTopicSelector();
 
@@ -2446,6 +2520,7 @@
         Number(TEMAS[temaActual].id)
       );
 
+      // La entrada directa o desde el catálogo siempre inicia en el Reto 1.
       cargarNivel(0);
 
 

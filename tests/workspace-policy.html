@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEUROBOT — Auditoría de workspace Blockly</title>
+<style>
+body{font:16px system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;background:#0f172a;color:#e2e8f0}
+.pass{color:#86efac}.fail{color:#fca5a5}li{padding:.3rem 0}#summary{font-weight:700}
+</style>
+<script src="https://unpkg.com/blockly@13.5.1/blockly_compressed.js"></script>
+<script src="https://unpkg.com/blockly@13.5.1/blocks_compressed.js"></script>
+<script src="https://unpkg.com/blockly@13.5.1/javascript_compressed.js"></script>
+<script src="https://unpkg.com/blockly@13.5.1/msg/es.js"></script>
+<script src="../js/workspace-policy.js"></script>
+<script src="../js/challenge-block-policy.js"></script>
+</head>
+<body>
+<h1>Auditoría de workspace Blockly</h1>
+<p>Comprueba extracción de evidencia del workspace y detección de bloques fuera de una allowlist. No evalúa soluciones de retos.</p>
+<div id="summary">Ejecutando…</div><ol id="results"></ol>
+<script>
+(function(){
+"use strict";
+var TYPES=["lists_repeat","lists_reverse","lists_split","lists_getSublist","math_on_list","text_charAt","text_getSubstring","text_indexOf"];
+var cases=[];
+function add(name,fn){cases.push({name:name,run:fn});}
+function makeWorkspace(){
+ var host=document.createElement("div");
+ host.style.cssText="position:absolute;left:-10000px;top:0;width:800px;height:600px";
+ document.body.appendChild(host);
+ var ws=Blockly.inject(host,{});
+ return {workspace:ws,dispose:function(){ws.dispose();host.remove();}};
+}
+function workspaceWith(type){
+ var x=makeWorkspace();
+ var block=x.workspace.newBlock(type);
+ if(typeof block.initSvg==="function")block.initSvg();
+ if(typeof block.render==="function")block.render();
+ x.block=block;
+ return x;
+}
+TYPES.forEach(function(type){
+ add(type+" — permitido",function(){
+  var x=workspaceWith(type);
+  var result=NeurobotWorkspacePolicy.validateWorkspace(x.workspace,[type,"math_number"]);
+  x.dispose();
+  return {ok:result.ok&&result.usedTypes.indexOf(type)>=0,blockType:x.block.type,inspection:result};
+ });
+ add(type+" — bloque prohibido detectado",function(){
+  var x=workspaceWith(type);
+  var result=NeurobotWorkspacePolicy.validateWorkspace(x.workspace,["math_number"]);
+  x.dispose();
+  return {ok:!result.ok&&result.reason==="forbidden_blocks"&&result.forbiddenTypes.indexOf(type)>=0,blockType:x.block.type,inspection:result};
+ });
+});
+add("Workspace con tipos mezclados — detecta el tipo no permitido",function(){
+ var x=makeWorkspace();
+ var ws=x.workspace;
+ var a=ws.newBlock("text"),b=ws.newBlock("lists_reverse");
+ a.initSvg();a.render();b.initSvg();b.render();
+ var r=NeurobotWorkspacePolicy.validateWorkspace(ws,["text"]);
+ x.dispose();
+ return {ok:!r.ok&&r.forbiddenTypes.length===1&&r.forbiddenTypes[0]==="lists_reverse",inspection:r};
+});
+add("Allowlist ausente — rechazo seguro",function(){
+ var x=workspaceWith("text");
+ var r=NeurobotWorkspacePolicy.validateWorkspace(x.workspace,null);
+ x.dispose();
+ return !r.ok&&r.reason==="invalid_allowlist";
+});
+add("Workspace inválido — rechazo seguro",function(){
+ var r=NeurobotWorkspacePolicy.validateWorkspace(null,["text"]);
+ return !r.ok&&r.reason==="invalid_workspace";
+});
+add("Conteo de bloques repetidos — evidencia exacta",function(){
+ var x=makeWorkspace();
+ var a=x.workspace.newBlock("text"),b=x.workspace.newBlock("text");
+ a.initSvg();a.render();b.initSvg();b.render();
+ var r=NeurobotWorkspacePolicy.inspectWorkspace(x.workspace);
+ x.dispose();
+ return {ok:r.ok&&r.blockCount===2&&r.counts.text===2,inspection:r};
+});
+
+add("XML permitido — importa y valida tipos",function(){
+ var x=makeWorkspace();
+ var xml='<xml xmlns="https://developers.google.com/blockly/xml"><block type="text"><field name="TEXT">hola</field></block></xml>';
+ var r=NeurobotWorkspacePolicy.importAndValidateXml(xml,x.workspace,["text"],Blockly);
+ var ok=r.ok&&r.importedBlockCount===1&&x.workspace.getAllBlocks(false)[0].type==="text";
+ x.dispose();
+ return {ok:ok,result:r};
+});
+add("XML prohibido — rechaza y restaura workspace anterior",function(){
+ var x=workspaceWith("text");
+ var xml='<xml xmlns="https://developers.google.com/blockly/xml"><block type="math_number"><field name="NUM">7</field></block></xml>';
+ var r=NeurobotWorkspacePolicy.importAndValidateXml(xml,x.workspace,["text"],Blockly);
+ var blocks=x.workspace.getAllBlocks(false);
+ var ok=!r.ok&&r.reason==="forbidden_blocks"&&blocks.length===1&&blocks[0].type==="text";
+ x.dispose();
+ return {ok:ok,result:r,restored:blocks.map(function(b){return b.type;})};
+});
+add("XML malformado — rechazo sin alterar workspace",function(){
+ var x=workspaceWith("text");
+ var r=NeurobotWorkspacePolicy.importAndValidateXml("<xml><block>",x.workspace,["text"],Blockly);
+ var blocks=x.workspace.getAllBlocks(false);
+ var ok=!r.ok&&(r.reason==="invalid_xml"||r.reason==="invalid_xml_root"||r.reason==="xml_import_failed")&&blocks.length===1&&blocks[0].type==="text";
+ x.dispose();
+ return {ok:ok,result:r};
+});
+add("XML excesivo — límite de bytes antes de importar",function(){
+ var x=workspaceWith("text");
+ var r=NeurobotWorkspacePolicy.importAndValidateXml("<xml></xml>",x.workspace,["text"],Blockly,{maxBytes:4});
+ var ok=!r.ok&&r.reason==="xml_too_large"&&x.workspace.getAllBlocks(false).length===1;
+ x.dispose();
+ return {ok:ok,result:r};
+});
+add("XML con demasiados bloques — límite de conteo",function(){
+ var x=makeWorkspace();
+ var xml='<xml xmlns="https://developers.google.com/blockly/xml"><block type="text"></block><block type="text"></block></xml>';
+ var r=NeurobotWorkspacePolicy.importAndValidateXml(xml,x.workspace,["text"],Blockly,{maxBlocks:1});
+ var ok=!r.ok&&r.reason==="too_many_blocks"&&x.workspace.getAllBlocks(false).length===0;
+ x.dispose();
+ return {ok:ok,result:r};
+});
+add("Candidato recomendado — no bloquea solución alternativa",function(){
+ var x=workspaceWith("text");
+ var r=NeurobotWorkspacePolicy.validateChallengeWorkspace(x.workspace,{status:"recommended",candidateTypes:["lists_reverse"]});
+ x.dispose();
+ return {ok:r.ok&&r.enforcement==="advisory"};
+});
+add("Candidato alternativo — no bloquea estrategia enseñada",function(){
+ var x=workspaceWith("text");
+ var r=NeurobotWorkspacePolicy.validateChallengeWorkspace(x.workspace,{status:"alternative",candidateTypes:["lists_reverse"]});
+ x.dispose();
+ return {ok:r.ok&&r.enforcement==="advisory"};
+});
+add("Mandatory sin aprobación humana — rechazo seguro",function(){
+ var x=workspaceWith("text");
+ var r=NeurobotWorkspacePolicy.validateChallengeWorkspace(x.workspace,{status:"mandatory",requiredTypes:["lists_reverse"]});
+ x.dispose();
+ return {ok:!r.ok&&r.reason==="mandatory_policy_unapproved"};
+});
+add("Mandatory aprobado — exige evidencia del tipo requerido",function(){
+ var x=workspaceWith("text");
+ var entry={status:"mandatory",approval:"human-approved",requiredTypes:["lists_reverse"],evidence:{positive:["xml-1"],negative:["xml-2"]}};
+ var missing=NeurobotWorkspacePolicy.validateChallengeWorkspace(x.workspace,entry);
+ var b=x.workspace.newBlock("lists_reverse");b.initSvg();b.render();
+ var present=NeurobotWorkspacePolicy.validateChallengeWorkspace(x.workspace,entry);
+ x.dispose();
+ return {ok:!missing.ok&&missing.reason==="mandatory_blocks_missing"&&present.ok&&present.enforcement==="mandatory"};
+});
+add("Registro curricular — conserva 31 recomendaciones y 1 alternativa",function(){
+ var summary=NeurobotChallengeBlockPolicy.summary();
+ return {ok:summary.total===32&&summary.recommended===31&&summary.alternative===1&&summary.mandatory===0};
+});
+async function run(){
+ var passed=0,failures=[],list=document.getElementById("results");
+ for(var i=0;i<cases.length;i++){
+  var item=cases[i],li=document.createElement("li");
+  try{
+   var outcome=item.run();
+   var ok=outcome===true||(outcome&&outcome.ok===true);
+   li.textContent=item.name+" — "+(ok?"APROBADA":"FALLIDA")+(ok?"":"; evidencia="+JSON.stringify(outcome));
+   li.className=ok?"pass":"fail";
+   if(ok)passed++;else failures.push(item.name);
+  }catch(error){
+   li.textContent=item.name+" — ERROR: "+String(error&&error.message||error);
+   li.className="fail";failures.push(item.name);
+  }
+  list.appendChild(li);
+ }
+ window.WORKSPACE_POLICY_RESULT={passed:passed,total:cases.length,failures:failures,details:Array.prototype.map.call(list.children,function(li){return li.textContent;})};
+ document.getElementById("summary").textContent=passed+" / "+cases.length+" pruebas aprobadas.";
+}
+run();
+}());
+</script>
+<div id="workspace-host" style="position:absolute;left:-10000px;top:0;width:800px;height:600px"></div>
+</body></html>

@@ -1,0 +1,46 @@
+name: Seguridad del motor
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [feat/fase-1-motor-seguro]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chromium-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar Chromium y Playwright
+        run: |
+          npm install --no-save playwright axe-core
+          npx playwright install --with-deps chromium firefox webkit
+      - name: Ejecutar smoke test en navegador real
+        run: node tests/browser-smoke.cjs
+      - name: Regresión de programas Blockly reales
+        run: node tests/blockly-workspace-regression.cjs
+      - name: Accesibilidad y responsive en Chromium, Firefox y WebKit
+        run: node tests/accessibility-compat.cjs
+      - name: Capturar evidencia visual de portada y curso
+        run: node tests/visual-capture.cjs
+      - name: Capturar estados reales de Blockly
+        run: node tests/visual-states.cjs
+      - name: Publicar capturas de auditoría visual
+        uses: actions/upload-artifact@v4
+        with:
+          name: neurobot-visual-audit
+          path: |
+            artifacts/visual-audit/*.png
+            artifacts/visual-states/*.png
+          if-no-files-found: error
+          retention-days: 7

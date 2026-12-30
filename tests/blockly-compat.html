@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEUROBOT — Verificación de Blockly 13.5.1</title>
+<style>
+body{font:16px system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;background:#0f172a;color:#e2e8f0}
+#summary{font-weight:700;margin:1rem 0}li{padding:.4rem 0}.pass{color:#86efac}.warn{color:#fbbf24}.fail{color:#fca5a5}
+small{color:#94a3b8}
+</style>
+<script src="https://unpkg.com/blockly@13.5.1/blockly_compressed.js"></script>
+<script src="https://unpkg.com/blockly@13.5.1/blocks_compressed.js"></script>
+<script src="https://unpkg.com/blockly@13.5.1/javascript_compressed.js"></script>
+<script src="https://unpkg.com/blockly@13.5.1/msg/es.js"></script>
+</head>
+<body>
+<h1>Verificación de bloques estándar</h1>
+<p>Comprueba registro, inicialización y generador JavaScript de los ocho tipos candidatos en Blockly 13.5.1.</p>
+<p><small>Un tipo ausente se registra como no disponible; no se habilita automáticamente en la toolbox.</small></p>
+<div id="summary">Ejecutando…</div>
+<ol id="results"></ol>
+<script>
+(function(){
+"use strict";
+var types=[
+"lists_repeat",
+"lists_reverse",
+"lists_split",
+"lists_getSublist",
+"math_on_list",
+"text_charAt",
+"text_getSubstring",
+"text_indexOf"
+];
+var summary=document.getElementById("summary"),list=document.getElementById("results");
+var available=[],unavailable=[],failures=[];
+var host=document.createElement("div");
+host.style.cssText="position:absolute;left:-10000px;top:0;width:800px;height:600px";
+document.body.appendChild(host);
+var workspace=Blockly.inject(host,{});
+var generator=javascript.javascriptGenerator;
+generator.init(workspace);
+types.forEach(function(type){
+ var li=document.createElement("li");
+ try{
+  var definition=Blockly.Blocks[type];
+  var handler=generator&&generator.forBlock&&generator.forBlock[type];
+  if(!definition||typeof handler!=="function"){
+   unavailable.push(type);
+   li.className="warn";
+   li.textContent=type+" — NO DISPONIBLE (definición: "+!!definition+", generador: "+(typeof handler==="function")+")";
+   list.appendChild(li);
+   return;
+  }
+  var block=workspace.newBlock(type);
+  if(typeof block.initSvg==="function")block.initSvg();
+  if(typeof block.render==="function")block.render();
+  var generated=generator.blockToCode(block);
+  if(generated===undefined||generated===null)throw new Error("el generador no devolvió código");
+  available.push(type);
+  li.className="pass";
+  li.textContent=type+" — definición, inicialización y generador OK";
+ }catch(error){
+  failures.push({type:type,error:String(error&&error.message||error)});
+  li.className="fail";
+  li.textContent=type+" — ERROR: "+String(error&&error.message||error);
+ }
+ list.appendChild(li);
+});
+workspace.dispose();
+host.remove();
+window.BLOCKLY_COMPAT_RESULT={version:"13.5.1",total:types.length,available:available,unavailable:unavailable,failures:failures};
+summary.textContent="Blockly 13.5.1 — "+available.length+" disponibles; "+unavailable.length+" no disponibles; "+failures.length+" errores.";
+if(failures.length)summary.className="fail";
+else if(unavailable.length)summary.className="warn";
+else summary.className="pass";
+}());
+</script>
+</body>
+</html>

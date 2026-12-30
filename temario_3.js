@@ -12,7 +12,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Primera caja de memoria",
         desc: "Una variable es como una caja con una etiqueta. Neurobot puede guardar en ella un número o un texto y utilizarlo después.",
-        goal: "🎯 Reto: Guarda el número 100 en la memoria 'energia'. Después, lee esa variable y envía su valor a salida.",
+        goal: "Reto: Guarda el número 100 en la memoria 'energia'. Después, lee esa variable y envía su valor a salida.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Salida"],
           bloques: [
@@ -35,7 +35,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Guardar y mostrar suma",
         desc: "Puedes guardar números en diferentes variables. Después puedes leer sus valores y utilizarlos en una operación matemática.",
-        goal: "🎯 Reto: Guarda 12 en 'a' y 8 en 'b'. Después suma ambos valores y envía el resultado a salida (20).",
+        goal: "Reto: Guarda 12 en 'a' y 8 en 'b'. Después suma ambos valores y envía el resultado a salida (20).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Salida"],
           bloques: [
@@ -60,7 +60,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Actualizar el contador",
         desc: "Una variable puede cambiar de valor. Con el bloque 'sumar a memoria' puedes agregar una cantidad al número que ya está guardado.",
-        goal: "🎯 Reto: Guarda 10 en 'contador', súmale 5 utilizando 'sumar a memoria' y envía el nuevo valor a salida (15).",
+        goal: "Reto: Guarda 10 en 'contador', súmale 5 utilizando 'sumar a memoria' y envía el nuevo valor a salida (15).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Salida"],
           bloques: [
@@ -84,7 +84,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Reemplazar un valor",
         desc: "Cuando guardas un nuevo número en una variable que ya tiene un valor, el número anterior es reemplazado.",
-        goal: "🎯 Reto: Guarda 50 en 'energia'. Después reemplaza ese valor por 25 y envía el valor final a salida.",
+        goal: "Reto: Guarda 50 en 'energia'. Después reemplaza ese valor por 25 y envía el valor final a salida.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Salida"],
           bloques: [
@@ -108,7 +108,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Usar 'resultado'",
         desc: "Puedes guardar la respuesta de una operación en una variable llamada 'resultado' y utilizarla después.",
-        goal: "🎯 Reto: Multiplica 7 por 6, guarda el resultado en la variable 'resultado' y envía su valor a salida (42).",
+        goal: "Reto: Multiplica 7 por 6, guarda el resultado en la variable 'resultado' y envía su valor a salida (42).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Salida"],
           bloques: [
@@ -132,7 +132,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Acumular tres valores",
         desc: "Puedes iniciar una variable en cero y agregarle varios números. Cada vez que sumas, el valor acumulado aumenta.",
-        goal: "🎯 Reto: Inicia 'suma' en 0. Después agrégale 10, 20 y 30, en ese orden. Finalmente envía su valor a salida (60).",
+        goal: "Reto: Inicia 'suma' en 0. Después agrégale 10, 20 y 30, en ese orden. Finalmente envía su valor a salida (60).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Salida"],
           bloques: [
@@ -157,7 +157,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Restar energía",
         desc: "También puedes actualizar una variable utilizando una resta. Para hacerlo, lees su valor actual y le quitas una cantidad.",
-        goal: "🎯 Reto: Guarda 100 en 'energia'. Después réstale 35 y guarda el nuevo valor en la misma variable. Finalmente envíalo a salida (65).",
+        goal: "Reto: Guarda 100 en 'energia'. Después réstale 35 y guarda el nuevo valor en la misma variable. Finalmente envíalo a salida (65).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Salida"],
           bloques: [
@@ -181,7 +181,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Duplicar una variable",
         desc: "Puedes leer el valor de una variable, multiplicarlo por 2 y guardar el resultado en otra variable.",
-        goal: "🎯 Reto: Guarda 15 en 'a'. Después guarda el doble de 'a' en 'resultado' y envía ese valor a salida (30).",
+        goal: "Reto: Guarda 15 en 'a'. Después guarda el doble de 'a' en 'resultado' y envía ese valor a salida (30).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Salida"],
           bloques: [
@@ -206,7 +206,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Texto en memoria",
         desc: "Las variables también pueden guardar palabras y mensajes. No es necesario que siempre almacenen números.",
-        goal: "🎯 Reto: Guarda el texto 'LISTO' en la variable 'resultado'. Después lee esa variable y envíala a salida.",
+        goal: "Reto: Guarda el texto 'LISTO' en la variable 'resultado'. Después lee esa variable y envíala a salida.",
         pista: {
           categorias: ["Memoria", "Texto", "Salida"],
           bloques: [
@@ -230,7 +230,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Intercambio de valores",
         desc: "Imagina que tienes dos vasos: uno contiene agua y otro contiene jugo. Para intercambiar sus contenidos sin perderlos necesitas un tercer vaso auxiliar. En programación utilizaremos la variable 'resultado'.",
-        goal: "🎯 Reto: Guarda 5 en 'a' y 9 en 'b'. Intercambia sus valores para que al final 'a' tenga 9 y 'b' tenga 5. Envía ambos valores a salida, primero 'a' y después 'b'.",
+        goal: "Reto: Guarda 5 en 'a' y 9 en 'b'. Intercambia sus valores para que al final 'a' tenga 9 y 'b' tenga 5. Envía ambos valores a salida, primero 'a' y después 'b'.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Salida"],
           bloques: [
@@ -265,7 +265,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "¿Es mayor?",
         desc: "Los bloques de comparación permiten saber si una condición es verdadera o falsa. Sus respuestas son 'true' (verdadero) o 'false' (falso).",
-        goal: "🎯 Reto: Comprueba si 10 es mayor que 5 y envía el resultado a salida (true).",
+        goal: "Reto: Comprueba si 10 es mayor que 5 y envía el resultado a salida (true).",
         pista: {
           categorias: ["Salida", "Lógica", "Cálculos"],
           bloques: [
@@ -287,7 +287,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "¿Es menor?",
         desc: "El signo '<' significa 'menor que'. Permite comprobar si el primer número es más pequeño que el segundo.",
-        goal: "🎯 Reto: Comprueba si 8 es menor que 3 y envía el resultado a salida (false).",
+        goal: "Reto: Comprueba si 8 es menor que 3 y envía el resultado a salida (false).",
         pista: {
           categorias: ["Salida", "Lógica", "Cálculos"],
           bloques: [
@@ -309,7 +309,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "¿Son iguales?",
         desc: "El signo '=' permite comprobar si dos números o resultados matemáticos tienen exactamente el mismo valor.",
-        goal: "🎯 Reto: Comprueba si 5 + 5 es igual a 10 y envía el resultado a salida (true).",
+        goal: "Reto: Comprueba si 5 + 5 es igual a 10 y envía el resultado a salida (true).",
         pista: {
           categorias: ["Salida", "Lógica", "Cálculos"],
           bloques: [
@@ -331,7 +331,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "¿Son distintos?",
         desc: "El signo '≠' permite comprobar si dos números tienen valores diferentes.",
-        goal: "🎯 Reto: Comprueba si 7 es diferente de 9 y envía el resultado a salida (true).",
+        goal: "Reto: Comprueba si 7 es diferente de 9 y envía el resultado a salida (true).",
         pista: {
           categorias: ["Salida", "Lógica", "Cálculos"],
           bloques: [
@@ -353,7 +353,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Mayor o igual",
         desc: "El signo '≥' significa 'mayor o igual que'. La comparación es verdadera cuando el primer número es mayor o cuando ambos son iguales.",
-        goal: "🎯 Reto: Comprueba si 15 es mayor o igual que 15 y envía el resultado a salida (true).",
+        goal: "Reto: Comprueba si 15 es mayor o igual que 15 y envía el resultado a salida (true).",
         pista: {
           categorias: ["Salida", "Lógica", "Cálculos"],
           bloques: [
@@ -375,7 +375,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Operador Y (AND)",
         desc: "El bloque lógico 'y' necesita que las dos condiciones sean verdaderas al mismo tiempo. Si una de ellas es falsa, el resultado será falso.",
-        goal: "🎯 Reto: Evalúa la operación (verdadero Y falso) y envía el resultado a salida (false).",
+        goal: "Reto: Evalúa la operación (verdadero Y falso) y envía el resultado a salida (false).",
         pista: {
           categorias: ["Salida", "Lógica"],
           bloques: [
@@ -397,7 +397,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Operador O (OR)",
         desc: "El bloque lógico 'o' devuelve verdadero cuando al menos una de las dos condiciones es verdadera.",
-        goal: "🎯 Reto: Evalúa la operación (falso O verdadero) y envía el resultado a salida (true).",
+        goal: "Reto: Evalúa la operación (falso O verdadero) y envía el resultado a salida (true).",
         pista: {
           categorias: ["Salida", "Lógica"],
           bloques: [
@@ -419,7 +419,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Negación (NO)",
         desc: "El bloque 'no' cambia el resultado de una condición por su contrario: verdadero se convierte en falso y falso se convierte en verdadero.",
-        goal: "🎯 Reto: Evalúa la operación (NO falso) y envía el resultado a salida (true).",
+        goal: "Reto: Evalúa la operación (NO falso) y envía el resultado a salida (true).",
         pista: {
           categorias: ["Salida", "Lógica"],
           bloques: [
@@ -440,7 +440,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Leer un sensor",
         desc: "Neurobot puede consultar sus sensores para conocer lo que sucede. En este reto comprobarás si el nivel de batería está por debajo del 20%.",
-        goal: "🎯 Reto: Comprueba si el sensor de batería (%) indica menos de 20 y envía el resultado a salida (true).",
+        goal: "Reto: Comprueba si el sensor de batería (%) indica menos de 20 y envía el resultado a salida (true).",
         pista: {
           categorias: ["Salida", "Lógica", "Cálculos"],
           bloques: [
@@ -463,7 +463,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Doble chequeo de sensores",
         desc: "Neurobot puede revisar dos sensores al mismo tiempo. Utilizaremos el operador 'y' para comprobar que la batería esté baja y que la temperatura sea alta.",
-        goal: "🎯 Reto: Comprueba si la batería es menor que 20 Y la temperatura es mayor que 25. Envía el resultado a salida (true).",
+        goal: "Reto: Comprueba si la batería es menor que 20 Y la temperatura es mayor que 25. Envía el resultado a salida (true).",
         pista: {
           categorias: ["Salida", "Lógica", "Cálculos"],
           bloques: [
@@ -497,7 +497,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Tu primera decisión",
         desc: "El bloque 'si ... hacer' permite que Neurobot tome decisiones. Las instrucciones que están dentro de 'hacer' solo se ejecutan cuando la condición es verdadera.",
-        goal: "🎯 Reto: Si el nivel del sensor de batería es menor que 20, ejecuta la acción 'ALERTA'.",
+        goal: "Reto: Si el nivel del sensor de batería es menor que 20, ejecuta la acción 'ALERTA'.",
         pista: {
           categorias: ["Lógica", "Cálculos", "Salida"],
           bloques: [
@@ -521,7 +521,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Decisión falsa (no ejecuta)",
         desc: "Cuando la condición de un bloque 'si' es falsa, Neurobot no ejecuta las instrucciones que están dentro. Después continúa con las instrucciones que están debajo.",
-        goal: "🎯 Reto: Si la batería es mayor que 50, envía el texto 'LLENA'. Después, fuera del bloque 'si', envía el texto 'FIN'.",
+        goal: "Reto: Si la batería es mayor que 50, envía el texto 'LLENA'. Después, fuera del bloque 'si', envía el texto 'FIN'.",
         pista: {
           categorias: ["Lógica", "Cálculos", "Salida", "Texto"],
           bloques: [
@@ -546,7 +546,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Dos caminos: si / si no",
         desc: "El bloque 'si ... hacer ... si no' permite elegir entre dos caminos. Si la condición es verdadera, ejecuta 'hacer'; si es falsa, ejecuta 'si no'.",
-        goal: "🎯 Reto: Si la temperatura es mayor que 30, envía 'CALOR'. Si no, envía 'NORMAL'.",
+        goal: "Reto: Si la temperatura es mayor que 30, envía 'CALOR'. Si no, envía 'NORMAL'.",
         pista: {
           categorias: ["Lógica", "Cálculos", "Salida", "Texto"],
           bloques: [
@@ -571,7 +571,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Control de obstáculo",
         desc: "Los robots utilizan sensores de distancia para detectar obstáculos. Si encuentran algo demasiado cerca, pueden girar; si el camino está libre, pueden avanzar.",
-        goal: "🎯 Reto: Si la distancia es menor que 50 cm, ejecuta 'GIRAR'. Si no, ejecuta 'AVANZAR'.",
+        goal: "Reto: Si la distancia es menor que 50 cm, ejecuta 'GIRAR'. Si no, ejecuta 'AVANZAR'.",
         pista: {
           categorias: ["Lógica", "Cálculos", "Salida"],
           bloques: [
@@ -595,7 +595,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Ahorro de batería",
         desc: "También puedes utilizar variables guardadas en memoria para tomar decisiones. En este reto, Neurobot revisará el valor de la variable 'energia'.",
-        goal: "🎯 Reto: Guarda 10 en 'energia'. Si su valor es menor o igual que 20, ejecuta 'AHORRO'. Si no, ejecuta 'NORMAL'.",
+        goal: "Reto: Guarda 10 en 'energia'. Si su valor es menor o igual que 20, ejecuta 'AHORRO'. Si no, ejecuta 'NORMAL'.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Lógica", "Salida"],
           bloques: [
@@ -621,7 +621,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "¿Par o impar con if?",
         desc: "Un número es par cuando al dividirlo entre 2 el residuo es 0. Utilizaremos esta regla para que Neurobot identifique si un número es par o impar.",
-        goal: "🎯 Reto: Guarda 8 en 'a'. Si el residuo de dividir 'a' entre 2 es igual a 0, envía 'PAR'. Si no, envía 'IMPAR'.",
+        goal: "Reto: Guarda 8 en 'a'. Si el residuo de dividir 'a' entre 2 es igual a 0, envía 'PAR'. Si no, envía 'IMPAR'.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Lógica", "Salida", "Texto"],
           bloques: [
@@ -649,7 +649,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Aprobado o no",
         desc: "Podemos utilizar una condición para evaluar una nota. Si alcanza el mínimo establecido, el estudiante aprueba; si no, debe seguir practicando.",
-        goal: "🎯 Reto: Guarda 16 en 'resultado'. Si 'resultado' es mayor o igual que 11, envía 'APROBADO'. Si no, envía 'INTENTA'.",
+        goal: "Reto: Guarda 16 en 'resultado'. Si 'resultado' es mayor o igual que 11, envía 'APROBADO'. Si no, envía 'INTENTA'.",
         pista: {
           categorias: ["Memoria", "Cálculos", "Lógica", "Salida", "Texto"],
           bloques: [
@@ -674,7 +674,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Condición con Y",
         desc: "El operador 'y' permite combinar dos condiciones. Para ejecutar una acción, las dos deben ser verdaderas al mismo tiempo.",
-        goal: "🎯 Reto: Si la batería es menor que 20 Y la distancia es menor que 50, ejecuta la acción 'ALERTA'.",
+        goal: "Reto: Si la batería es menor que 20 Y la distancia es menor que 50, ejecuta la acción 'ALERTA'.",
         pista: {
           categorias: ["Lógica", "Cálculos", "Salida"],
           bloques: [
@@ -699,7 +699,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Operador ternario (prueba)",
         desc: "El bloque 'prueba ... si verdadero ... si falso' permite elegir entre dos resultados según una condición. Es una forma corta de tomar una decisión.",
-        goal: "🎯 Reto: Utiliza el bloque 'prueba ... si verdadero ... si falso' para comprobar si la temperatura es mayor que 25. Si es verdadero, devuelve 'CALOR'; si es falso, devuelve 'FRIO'. Envía el resultado a salida.",
+        goal: "Reto: Utiliza el bloque 'prueba ... si verdadero ... si falso' para comprobar si la temperatura es mayor que 25. Si es verdadero, devuelve 'CALOR'; si es falso, devuelve 'FRIO'. Envía el resultado a salida.",
         pista: {
           categorias: ["Salida", "Lógica", "Cálculos", "Texto"],
           bloques: [
@@ -723,7 +723,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Guardar el mayor",
         desc: "Un programa puede comparar dos números y guardar el mayor en una variable. Para lograrlo, utilizaremos un bloque 'si ... hacer ... si no'.",
-        goal: "🎯 Reto: Guarda 14 en 'a' y 29 en 'b'. Compara ambos valores y guarda el mayor en 'resultado'. Finalmente, envía 'resultado' a salida (29).",
+        goal: "Reto: Guarda 14 en 'a' y 29 en 'b'. Compara ambos valores y guarda el mayor en 'resultado'. Finalmente, envía 'resultado' a salida (29).",
         pista: {
           categorias: ["Memoria", "Cálculos", "Lógica", "Salida"],
           bloques: [

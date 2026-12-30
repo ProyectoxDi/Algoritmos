@@ -12,7 +12,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Filtrar mayores que 10",
         desc: "Cuando recorres una lista y agregas un bloque 'si', solo dejas pasar los elementos que cumplen la condición. ¡A eso le llamamos filtrar!",
-        goal: "🎯 Reto: Guarda [5, 15, 25] en 'a'. Recórrela y envía solo los mayores que 10 (15, 25).",
+        goal: "Reto: Guarda [5, 15, 25] en 'a'. Recórrela y envía solo los mayores que 10 (15, 25).",
         pista: {
           categorias: ["Memoria", "Listas", "Bucles", "Lógica", "Cálculos", "Salida"],
           bloques: [
@@ -37,7 +37,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Filtrar solo números pares",
         desc: "Combina el recorrido de listas con el residuo entre 2 para dejar pasar únicamente los números pares.",
-        goal: "🎯 Reto: Guarda [1, 4, 7, 8] en 'a'. Envía solo los pares: 4, 8.",
+        goal: "Reto: Guarda [1, 4, 7, 8] en 'a'. Envía solo los pares: 4, 8.",
         pista: {
           categorias: ["Memoria", "Listas", "Bucles", "Lógica", "Cálculos", "Salida"],
           bloques: [
@@ -63,7 +63,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Contar cuántos cumplen",
         desc: "En vez de imprimir los que cumplen la condición, podemos contar cuántos son usando una variable 'resultado'.",
-        goal: "🎯 Reto: Guarda [10, 25, 30] en 'a'. Cuenta cuántos son ≥ 20 en 'resultado' y envíalo (2).",
+        goal: "Reto: Guarda [10, 25, 30] en 'a'. Cuenta cuántos son ≥ 20 en 'resultado' y envíalo (2).",
         pista: {
           categorias: ["Memoria", "Listas", "Bucles", "Lógica", "Cálculos", "Salida"],
           bloques: [
@@ -89,7 +89,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Buscar un número exacto",
         desc: "Cuando el elemento actual coincide con el que buscas, envías un mensaje avisando que lo encontraste.",
-        goal: "🎯 Reto: Guarda [3, 7, 9] en 'a'. Recórrela; si encuentras el 7 envía 'ENCONTRADO'.",
+        goal: "Reto: Guarda [3, 7, 9] en 'a'. Recórrela; si encuentras el 7 envía 'ENCONTRADO'.",
         pista: {
           categorias: ["Memoria", "Listas", "Bucles", "Lógica", "Texto", "Salida"],
           bloques: [
@@ -114,7 +114,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Posición con bloque de búsqueda",
         desc: "El bloque 'encontrar la primera aparición de' te dice directamente en qué posición aparece un dato dentro de la lista.",
-        goal: "🎯 Reto: Guarda [5, 10, 15] en 'a'. Envía la posición de 15 (esperado: 3).",
+        goal: "Reto: Guarda [5, 10, 15] en 'a'. Envía la posición de 15 (esperado: 3).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -136,7 +136,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Buscar un valor que no existe",
         desc: "Cuando buscas algo que no está en la lista, Blockly devuelve 0 para avisarte que no lo encontró.",
-        goal: "🎯 Reto: Guarda [5, 10, 15] en 'a'. Busca la posición de 99 y envíala (0).",
+        goal: "Reto: Guarda [5, 10, 15] en 'a'. Busca la posición de 99 y envíala (0).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -158,7 +158,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Filtrar negativos",
         desc: "Para quedarte solo con los números negativos, filtra aquellos que sean menores que 0.",
-        goal: "🎯 Reto: Guarda [-4, 5, -9] en 'a'. Envía solo los menores que 0: -4, -9.",
+        goal: "Reto: Guarda [-4, 5, -9] en 'a'. Envía solo los menores que 0: -4, -9.",
         pista: {
           categorias: ["Memoria", "Listas", "Bucles", "Lógica", "Cálculos", "Salida"],
           bloques: [
@@ -183,7 +183,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Sumar solo los positivos",
         desc: "Aquí combinamos un filtro ('si > 0') con un acumulador ('suma += elemento').",
-        goal: "🎯 Reto: Guarda [-5, 10, 20] en 'a'. Suma solo los mayores que 0 en 'suma' y envíala (30).",
+        goal: "Reto: Guarda [-5, 10, 20] en 'a'. Suma solo los mayores que 0 en 'suma' y envíala (30).",
         pista: {
           categorias: ["Memoria", "Listas", "Bucles", "Lógica", "Cálculos", "Salida"],
           bloques: [
@@ -209,7 +209,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Encontrar el máximo manualmente",
         desc: "Puedes encontrar el número más grande recorriendo una lista y comparando cada elemento con una variable llamada 'resultado'.",
-        goal: "🎯 Reto: Guarda [4, 18, 9] en 'a'. Inicia 'resultado' = 0. Recorre 'a': si elemento > resultado, guarda elemento en 'resultado'. Envía 'resultado' (18).",
+        goal: "Reto: Guarda [4, 18, 9] en 'a'. Inicia 'resultado' = 0. Recorre 'a': si elemento > resultado, guarda elemento en 'resultado'. Envía 'resultado' (18).",
         pista: {
           categorias: ["Memoria", "Listas", "Bucles", "Lógica", "Cálculos", "Salida"],
           bloques: [
@@ -235,7 +235,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Etiqueta de búsqueda",
         desc: "Combina una búsqueda con 'si / si no' para decirle al usuario si el dato existe o no.",
-        goal: "🎯 Reto: Guarda [2, 4, 6] en 'a'. Si (primera aparición de 4 > 0) envía 'SI', si no 'NO'.",
+        goal: "Reto: Guarda [2, 4, 6] en 'a'. Si (primera aparición de 4 > 0) envía 'SI', si no 'NO'.",
         pista: {
           categorias: ["Memoria", "Listas", "Lógica", "Texto", "Salida"],
           bloques: [
@@ -268,7 +268,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Ordenar de menor a mayor",
         desc: "El bloque 'ordenar numérico ascendente' acomoda todos los números de una lista desde el más pequeño hasta el más grande.",
-        goal: "🎯 Reto: Guarda [30, 10, 20] en 'a' y envía la lista ordenada ascendente ([10, 20, 30]).",
+        goal: "Reto: Guarda [30, 10, 20] en 'a' y envía la lista ordenada ascendente ([10, 20, 30]).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -290,7 +290,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Ordenar de mayor a menor",
         desc: "Si cambias 'ascendente' por 'descendente', los números se ordenarán del más grande al más pequeño.",
-        goal: "🎯 Reto: Guarda [10, 30, 20] en 'a' y envía la lista ordenada descendente ([30, 20, 10]).",
+        goal: "Reto: Guarda [10, 30, 20] en 'a' y envía la lista ordenada descendente ([30, 20, 10]).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -311,7 +311,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Ordenar alfabéticamente",
         desc: "Con el desplegable en 'alfabético', Neurobot acomoda palabras de la A a la Z como en un diccionario.",
-        goal: "🎯 Reto: Guarda ['C', 'A', 'B'] en 'a' y envíala ordenada alfabéticamente ascendente (['A', 'B', 'C']).",
+        goal: "Reto: Guarda ['C', 'A', 'B'] en 'a' y envíala ordenada alfabéticamente ascendente (['A', 'B', 'C']).",
         pista: {
           categorias: ["Memoria", "Listas", "Texto", "Salida"],
           bloques: [
@@ -333,7 +333,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Orden alfabético inverso",
         desc: "También puedes ordenar palabras de la Z a la A eligiendo 'alfabético' y 'descendente'.",
-        goal: "🎯 Reto: Guarda ['A', 'C', 'B'] en 'a' y ordénala alfabético descendente (['C', 'B', 'A']).",
+        goal: "Reto: Guarda ['A', 'C', 'B'] en 'a' y ordénala alfabético descendente (['C', 'B', 'A']).",
         pista: {
           categorias: ["Memoria", "Listas", "Texto", "Salida"],
           bloques: [
@@ -354,7 +354,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Guardar lista ordenada y ver el mínimo",
         desc: "Si guardas una lista ya ordenada de menor a mayor, el primer elemento siempre será el más pequeño.",
-        goal: "🎯 Reto: Guarda [50, 10, 40] en 'a'. Guarda la lista ordenada ascendente en 'b' y envía el primero de 'b' (10).",
+        goal: "Reto: Guarda [50, 10, 40] en 'a'. Guarda la lista ordenada ascendente en 'b' y envía el primero de 'b' (10).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -376,7 +376,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Guardar lista ordenada y ver el máximo",
         desc: "En una lista ordenada ascendente, el número más grande siempre queda al final ('último').",
-        goal: "🎯 Reto: Guarda [50, 10, 40] en 'a'. Ordénala ascendente en 'b' y envía el último de 'b' (50).",
+        goal: "Reto: Guarda [50, 10, 40] en 'a'. Ordénala ascendente en 'b' y envía el último de 'b' (50).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -398,7 +398,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "La mediana (elemento del medio)",
         desc: "La mediana es el valor que queda justo en el centro cuando ordenas una lista de números.",
-        goal: "🎯 Reto: Guarda [90, 20, 50] en 'a'. Ordénala ascendente en 'b' y envía el #2 (50).",
+        goal: "Reto: Guarda [90, 20, 50] en 'a'. Ordénala ascendente en 'b' y envía el #2 (50).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -420,7 +420,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Ordenar negativos",
         desc: "Recuerda que entre números negativos, el -10 es más pequeño que el -1.",
-        goal: "🎯 Reto: Guarda [-1, -10, -5] en 'a' y envíala ordenada ascendente ([-10, -5, -1]).",
+        goal: "Reto: Guarda [-1, -10, -5] en 'a' y envíala ordenada ascendente ([-10, -5, -1]).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -440,7 +440,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Invertir una lista ya ordenada",
         desc: "Si ordenas ascendente y luego aplicas 'invertir', obtienes el mismo resultado que ordenar descendente.",
-        goal: "🎯 Reto: Guarda [3, 1, 2] en 'a'. Ordénala ascendente en 'b' y envía 'invertir leer [b]' ([3, 2, 1]).",
+        goal: "Reto: Guarda [3, 1, 2] en 'a'. Ordénala ascendente en 'b' y envía 'invertir leer [b]' ([3, 2, 1]).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -462,7 +462,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Podio de ganadores",
         desc: "Ordena los puntajes de mayor a menor y muestra únicamente al ganador (el primer lugar).",
-        goal: "🎯 Reto: Guarda [120, 350, 210] en 'a'. Ordénala descendente en 'b' y envía el primero de 'b' (350).",
+        goal: "Reto: Guarda [120, 350, 210] en 'a'. Ordénala descendente en 'b' y envía el primero de 'b' (350).",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Salida"],
           bloques: [
@@ -494,7 +494,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 1,
         title: "Separar texto en lista",
         desc: "Con el bloque 'crear lista a partir del texto ... con el delimitador' puedes partir una frase en pedazos separados por comas o espacios.",
-        goal: "🎯 Reto: Convierte 'A,B,C' en lista usando ',' como separador, guárdala en 'a' y envíala.",
+        goal: "Reto: Convierte 'A,B,C' en lista usando ',' como separador, guárdala en 'a' y envíala.",
         pista: {
           categorias: ["Memoria", "Listas", "Texto", "Salida"],
           bloques: [
@@ -516,7 +516,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 2,
         title: "Unir lista en texto",
         desc: "Hacer lo contrario es muy fácil: cambias el desplegable a 'crear texto a partir de la lista' para juntar las piezas en una sola frase.",
-        goal: "🎯 Reto: Guarda ['Hola', 'Neurobot'] en 'a' y únela con ' ' (un espacio): Hola Neurobot",
+        goal: "Reto: Guarda ['Hola', 'Neurobot'] en 'a' y únela con ' ' (un espacio): Hola Neurobot",
         pista: {
           categorias: ["Memoria", "Listas", "Texto", "Salida"],
           bloques: [
@@ -538,7 +538,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 3,
         title: "Unir con guiones",
         desc: "Puedes elegir cualquier símbolo como pegamento entre las palabras, por ejemplo un guion '-'.",
-        goal: "🎯 Reto: Guarda ['10', '20', '30'] en 'a' y únela con '-' → 10-20-30",
+        goal: "Reto: Guarda ['10', '20', '30'] en 'a' y únela con '-' → 10-20-30",
         pista: {
           categorias: ["Memoria", "Listas", "Texto", "Salida"],
           bloques: [
@@ -560,7 +560,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 4,
         title: "Contar palabras en una frase",
         desc: "Si partes una frase usando el espacio ' ' como delimitador, la longitud de esa lista será el número de palabras.",
-        goal: "🎯 Reto: Parte 'uno dos tres' por espacio en 'a' y envía su longitud (3).",
+        goal: "Reto: Parte 'uno dos tres' por espacio en 'a' y envía su longitud (3).",
         pista: {
           categorias: ["Memoria", "Listas", "Texto", "Salida"],
           bloques: [
@@ -580,7 +580,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 5,
         title: "Obtener la primera palabra",
         desc: "Una vez convertida una frase en lista, puedes sacar cualquier palabra con 'obtener'.",
-        goal: "🎯 Reto: Parte 'Sol Luna Mar' por espacio en 'a' y envía la primera palabra (Sol).",
+        goal: "Reto: Parte 'Sol Luna Mar' por espacio en 'a' y envía la primera palabra (Sol).",
         pista: {
           categorias: ["Memoria", "Listas", "Texto", "Salida"],
           bloques: [
@@ -601,7 +601,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 6,
         title: "Obtener la última palabra",
         desc: "Usa la misma técnica, pero ahora pide el último elemento.",
-        goal: "🎯 Reto: Parte 'Sol Luna Mar' por espacio en 'a' y envía la última palabra (Mar).",
+        goal: "Reto: Parte 'Sol Luna Mar' por espacio en 'a' y envía la última palabra (Mar).",
         pista: {
           categorias: ["Memoria", "Listas", "Texto", "Salida"],
           bloques: [
@@ -622,7 +622,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 7,
         title: "Cambiar comas por guiones",
         desc: "Truco pro: separa un texto por ',' y luego únelo con '-'. ¡Así cambias el separador en dos pasos!",
-        goal: "🎯 Reto: Convierte 'a,b,c' en lista en 'a' (delimitador ',') y únela con '-' → a-b-c",
+        goal: "Reto: Convierte 'a,b,c' en lista en 'a' (delimitador ',') y únela con '-' → a-b-c",
         pista: {
           categorias: ["Memoria", "Listas", "Texto", "Salida"],
           bloques: [
@@ -643,7 +643,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 8,
         title: "Invertir el orden de las palabras",
         desc: "Separa una frase en palabras, dale la vuelta con 'invertir' y vuélvela a unir con espacios.",
-        goal: "🎯 Reto: Guarda ['Uno', 'Dos'] en 'a', inviértela en 'b' y únela con ' ' → Dos Uno",
+        goal: "Reto: Guarda ['Uno', 'Dos'] en 'a', inviértela en 'b' y únela con ' ' → Dos Uno",
         pista: {
           categorias: ["Memoria", "Listas", "Texto", "Salida"],
           bloques: [
@@ -666,7 +666,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 9,
         title: "Unir números de una lista",
         desc: "También puedes unir una lista de números para mostrarlos todos en una sola línea separados por comas.",
-        goal: "🎯 Reto: Guarda [1, 2, 3] en 'a' y únela con ',' → 1,2,3",
+        goal: "Reto: Guarda [1, 2, 3] en 'a' y únela con ',' → 1,2,3",
         pista: {
           categorias: ["Memoria", "Listas", "Cálculos", "Texto", "Salida"],
           bloques: [
@@ -687,7 +687,7 @@ window.TEMARIO_COMPLETO.push(
         numero: 10,
         title: "Desafío: Lista ordenada y unida",
         desc: "Junta lo que aprendiste en los Temas 20 y 21: ordena las letras y luego únelas en una sola palabra separada por guiones.",
-        goal: "🎯 Reto: Guarda ['C', 'A', 'B'] en 'a', ordénala alfabético ascendente en 'b' y únela con '-' → A-B-C",
+        goal: "Reto: Guarda ['C', 'A', 'B'] en 'a', ordénala alfabético ascendente en 'b' y únela con '-' → A-B-C",
         pista: {
           categorias: ["Memoria", "Listas", "Texto", "Salida"],
           bloques: [
