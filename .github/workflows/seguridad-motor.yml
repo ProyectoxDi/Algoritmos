@@ -23,6 +23,8 @@ jobs:
           node-version: 20
       - name: Verificar validadores curriculares y alternativas
         run: node tests/curricular-validator-evidence.cjs
+      - name: Verificar herramientas de evidencia de Fase 2
+        run: node tests/phase2-evidence-tools.cjs
       - name: Instalar Chromium y Playwright
         run: |
           npm install --no-save playwright axe-core
