@@ -147,3 +147,16 @@ El workflow publica estas capturas junto con las de portada/editor en el artefac
 **Límites:** la ejecución correcta usa el Reto 1 del Tema 1 y un programa mínimo. No representa todavía la diversidad de retos, listas, bucles, condicionales ni programas extensos. La comprobación automática confirma contenido y estados del DOM; la revisión visual humana de las nuevas capturas sigue siendo necesaria.
 
 **Estado:** test y workflow incorporados en la rama. Pendiente CI sobre el commit actualizado y revisión de las 30 capturas antes de aceptar este bloque.
+
+
+## Novena pasada — revisión de la matriz visual poblada
+
+**Evidencia CI:** commit `44caf6bc4bcc9b023b4be557e14523d9c1210267`; ejecución push `52648791270` y pull request `52648797023`, ambas completadas con `success`. El artefacto `neurobot-visual-audit` (ID `18197964573`) contiene 42 capturas: 12 de portada/editor y 30 de los cinco estados Blockly.
+
+La matriz de estados contiene exactamente 30 archivos (programa, éxito, error, pistas y código; tema claro/oscuro; móvil/tableta/escritorio). La revisión de la hoja de contacto y de capturas representativas confirma la persistencia de la cuadrícula de puntos y los colores semánticos de los bloques, además de la reorganización vertical de controles en móvil. No se detectaron errores de página en el recorrido automatizado.
+
+**Observación para UX:** el test navega a Pistas después de provocar deliberadamente un error; por eso la captura de Pistas conserva el mensaje rojo del intento anterior. La evidencia no permite concluir todavía si el producto debe conservar o limpiar ese estado al cambiar de pestaña. Se registra como comportamiento a decidir, no como fallo confirmado.
+
+**Alcance:** la revisión manual fue de la matriz de contacto y capturas representativas; la automatización valida los cinco estados y sus aserciones. No se revisaron individualmente todos los retos ni se hizo prueba con estudiantes/dispositivos físicos. La matriz corresponde al Reto 1 y a un programa mínimo.
+
+**Estado:** auditoría visual automatizada aprobada para este alcance. La fase visual no se declara globalmente cerrada hasta completar la cobertura de programas complejos y revisar los puntos UX pendientes. PR #1 continúa en borrador; `main` permanece intacta.
