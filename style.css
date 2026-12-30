@@ -2045,10 +2045,10 @@ select.nav-select {
 .learning-feedback {
   margin-top: 12px;
   padding: 14px 16px;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border);
   border-radius: 12px;
-  background: var(--surface-soft, var(--surface));
-  color: var(--text-primary);
+  background: var(--surface-raised);
+  color: var(--text);
 }
 .learning-feedback[hidden] { display: none; }
 .learning-feedback h3 { margin: 0 0 6px; font-size: 0.98rem; }
