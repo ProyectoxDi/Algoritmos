@@ -1,7 +1,7 @@
 (function (root, factory) {
   const api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
-  if (root) root.NeuRobotLearningProgress = api;
+  if (root) root.NeurobotLearningProgress = api;
 })(typeof window !== "undefined" ? window : globalThis, function () {
   "use strict";
 
