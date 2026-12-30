@@ -131,6 +131,75 @@ const path = require("node:path");
         connectStatement(conditional, "DO0", send);
       }, ["BAJA"]));
 
+      const topic16 = window.TEMARIO_COMPLETO.find(topic => topic.id === 16);
+      const challenge4 = topic16 && topic16.niveles.find(level => level.numero === 4);
+      const challenge8 = topic16 && topic16.niveles.find(level => level.numero === 8);
+      if (!challenge4 || !challenge8) throw new Error("No se encontraron los validadores curriculares T16-N4/T16-N8.");
+
+      const runAlternative = async (name, build, challenge, expectedOutput, expectedMemory) => {
+        workspace.clear();
+        build();
+        workspace.render();
+        const code = generator.workspaceToCode(workspace);
+        const result = await execute(code);
+        const validatorPassed = result.status === "completed" &&
+          challenge.validar(result.salidas, code, result.memoria);
+        return {
+          name,
+          passed: !!validatorPassed,
+          status: result.status,
+          outputs: result.salidas || null,
+          memory: result.memoria || null,
+          expectedOutput,
+          expectedMemory,
+          blockTypes: workspace.getAllBlocks(false).map(block => block.type),
+          code
+        };
+      };
+
+      // Alternativa T16-N4: construir explícitamente los cuatro elementos,
+      // sin usar lists_repeat. El objetivo es el resultado, no un bloque concreto.
+      cases.push(await runAlternative("T16-N4 alternativa sin lists_repeat", () => {
+        const save = make("nb_guardar_var", "VAR", "a");
+        const list = make("lists_create_with");
+        const mutation = document.createElement("mutation");
+        mutation.setAttribute("items", "4");
+        list.domToMutation(mutation);
+        connectValue(list, "ADD0", number(5));
+        connectValue(list, "ADD1", number(5));
+        connectValue(list, "ADD2", number(5));
+        connectValue(list, "ADD3", number(5));
+        connectValue(save, "VAL", list);
+        const read = make("nb_leer_var", "VAR", "a");
+        const send = make("nb_enviar");
+        connectValue(send, "VAL", read);
+        save.nextConnection.connect(send.previousConnection);
+      }, challenge4, [[5, 5, 5, 5]], { a: [5, 5, 5, 5] }));
+
+      // Alternativa T16-N8: conservar a=[1,2,3] y emitir una lista nueva
+      // invertida, sin usar lists_reverse.
+      cases.push(await runAlternative("T16-N8 alternativa sin lists_reverse", () => {
+        const save = make("nb_guardar_var", "VAR", "a");
+        const source = make("lists_create_with");
+        const sourceMutation = document.createElement("mutation");
+        sourceMutation.setAttribute("items", "3");
+        source.domToMutation(sourceMutation);
+        connectValue(source, "ADD0", number(1));
+        connectValue(source, "ADD1", number(2));
+        connectValue(source, "ADD2", number(3));
+        connectValue(save, "VAL", source);
+        const reversed = make("lists_create_with");
+        const reversedMutation = document.createElement("mutation");
+        reversedMutation.setAttribute("items", "3");
+        reversed.domToMutation(reversedMutation);
+        connectValue(reversed, "ADD0", number(3));
+        connectValue(reversed, "ADD1", number(2));
+        connectValue(reversed, "ADD2", number(1));
+        const send = make("nb_enviar");
+        connectValue(send, "VAL", reversed);
+        save.nextConnection.connect(send.previousConnection);
+      }, challenge8, [[3, 2, 1]], { a: [1, 2, 3] }));
+
       workspace.clear();
       return cases;
     });
