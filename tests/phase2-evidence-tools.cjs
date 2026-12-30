@@ -10,9 +10,10 @@ const xmlProtocol = read("docs/PROTOCOLO-INGRESO-XML-AUTENTICOS.md");
 const pedagogicalTemplate = read("docs/PLANTILLA-DECISION-PEDAGOGICA.md");
 const curricularRegister = read("docs/REGISTRO-EVIDENCIA-CURRICULAR.md");
 
-const inlineScript = performancePage.match(/<script>([\\s\\S]*?)<\\/script>/);
-assert.ok(inlineScript, "El banco debe contener su script de medición");
-new vm.Script(inlineScript[1], { filename: "worker-performance.inline.js" });
+const scriptStart = performancePage.indexOf("<script>");
+const scriptEnd = performancePage.indexOf("</script>", scriptStart + 8);
+assert.ok(scriptStart >= 0 && scriptEnd > scriptStart, "El banco debe contener su script de medición");
+new vm.Script(performancePage.slice(scriptStart + 8, scriptEnd), { filename: "worker-performance.inline.js" });
 assert.match(performancePage, /id="download"[^>]*disabled/, "La descarga JSON debe iniciar deshabilitada");
 assert.match(performancePage, /WORKER_PERFORMANCE_RESULT/, "El banco debe conservar el resultado exportable");
 assert.match(performancePage, /new Blob\(\[JSON\.stringify\(report/, "La descarga debe serializar el reporte JSON");
