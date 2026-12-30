@@ -15,11 +15,21 @@ La normalización del progreso limita contadores, filtra claves desconocidas y p
 - La lectura de almacenamiento bloqueada no impide iniciar el curso.
 - Un JSON corrupto se descarta de forma segura y se informa al usuario; el siguiente guardado válido lo reemplaza.
 - Si el navegador rechaza el guardado (por permisos o cuota), el reto sigue ejecutándose y el indicador informa que el progreso solo dura la sesión actual.
-- Los escenarios de almacenamiento bloqueado, cuota excedida y JSON corrupto pasaron en el smoke test de navegador real.
+- Los escenarios de almacenamiento bloqueado, cuota excedida y JSON corrupto pasaron en el smoke test de navegador real del commit previamente validado.
 
 ### Bloque 3 — Restauración sin duplicar intentos
 
-La prueba de progresión recarga el curso después de dos intentos con resultados distintos y verifica que los contadores y el último resultado se restauran sin incrementar ni duplicar intentos. El smoke test del commit candidato pasó en los eventos push y pull_request.
+La prueba de progresión recarga el curso después de dos intentos con resultados distintos y verifica que los contadores y el último resultado se restauran sin incrementar ni duplicar intentos. La validación automatizada de este bloque pasó en los eventos push y pull_request del commit candidato correspondiente.
+
+### Bloque 4 — Contingencia de carga de Blockly
+
+Se añadió una ruta de contingencia para los cuatro recursos de Blockly 13.5.1: núcleo, bloques, generador JavaScript y mensajes en español. Si falla la solicitud a unpkg, las etiquetas intentan cargar el recurso equivalente desde jsDelivr.
+
+Se incorporó una prueba de navegador que bloquea intencionalmente unpkg y comprueba que se solicitan los cuatro recursos alternativos, que Blockly y el generador quedan disponibles y que el workspace se inicializa. La corrección más reciente del test ajustó la firma de `waitForFunction` para que el timeout se aplique como opción y no como argumento de evaluación.
+
+**Estado de verificación de esta contingencia:** pendiente. Los workflows push #442 y pull_request #443 del commit `b54cbd9e6e893a1e35f90fa7f00499d62f37cd7a` seguían en estado `queued` en la última consulta. No se declara aprobado hasta que ambos finalicen correctamente.
+
+Esta contingencia mejora la disponibilidad, pero **no equivale a alojamiento local**: ambos proveedores siguen siendo externos, y no se han incorporado hashes SRI. La prueba automatizada debe completar antes de actualizar su estado.
 
 ## Alcance técnico verificado
 
@@ -38,13 +48,13 @@ La prueba de progresión recarga el curso después de dos intentos con resultado
 3. **CI de la fase**
    - La suite de resiliencia/minimización, smoke test, regresión Blockly, accesibilidad/responsive y capturas visuales están integradas en el workflow.
    - El commit candidato `4614f32b8d7cb05067f1133f17579b498863f45f` pasó en ambos eventos: [push #426](https://github.com/ProyectoxDi/Algoritmos/actions/runs/52773690837) y [pull_request #427](https://github.com/ProyectoxDi/Algoritmos/actions/runs/52773697675).
-   - En ambos eventos finalizaron correctamente los pasos de privacidad/resiliencia, navegador real, regresión Blockly, accesibilidad/responsive en Chromium/Firefox/WebKit y capturas de auditoría visual.
+   - Para el commit más reciente `b54cbd9e6e893a1e35f90fa7f00499d62f37cd7a`, los runs [push #442](https://github.com/ProyectoxDi/Algoritmos/actions/runs/52832367979) y [pull_request #443](https://github.com/ProyectoxDi/Algoritmos/actions/runs/52832378514) estaban en cola al actualizar este documento. No se extrapola el resultado de un commit anterior al actual.
 
 ## Inventario preliminar de seguridad y privacidad
 
-Se añadió [INVENTARIO-SEGURIDAD-PRIVACIDAD-FASE4.md](./INVENTARIO-SEGURIDAD-PRIVACIDAD-FASE4.md), con el alcance de la inspección estática, superficies de almacenamiento local, ausencia de telemetría propia observada y dependencia externa de Blockly servida desde unpkg. Es un inventario preliminar, no una auditoría de penetración ni una certificación.
+Se añadió [INVENTARIO-SEGURIDAD-PRIVACIDAD-FASE4.md](./INVENTARIO-SEGURIDAD-PRIVACIDAD-FASE4.md), con el alcance de la inspección estática, superficies de almacenamiento local, ausencia de telemetría propia observada y dependencia externa de Blockly. Es un inventario preliminar, no una auditoría de penetración ni una certificación.
 
-El hallazgo prioritario es la dependencia externa de Blockly. Antes de un piloto se debe decidir entre alojar la biblioteca localmente o mantener el CDN con hashes SRI y una contingencia probada.
+El fallback unpkg → jsDelivr reduce el riesgo de indisponibilidad de un único CDN, pero mantiene dependencia y exposición de metadatos de solicitud a proveedores externos. La opción preferente para reducir esa dependencia es alojar localmente la distribución oficial exacta de Blockly 13.5.1, con licencia y procedencia verificables, seguida de regresión completa. No se ha copiado ni reconstruido ningún bundle de terceros en el repositorio.
 
 ## Condiciones para un piloto con estudiantes
 
@@ -81,8 +91,9 @@ El CI acredita los escenarios automatizados en el entorno hospedado y las versio
 
 ## Estado
 
-- **Técnico automatizado:** aprobado para el commit candidato `4614f32` en push y pull_request.
-- **Actualización documental e inventario:** commit `3041223`, CI de push y pull_request en curso.
+- **Resiliencia, persistencia y regresión:** verificados en commits anteriores de la rama mediante CI; no se atribuyen automáticamente al commit actual.
+- **Fallback de Blockly:** implementado; validación de `b54cbd9` pendiente porque push #442 y pull_request #443 estaban queued.
+- **Alojamiento local de Blockly:** pendiente; jsDelivr sigue siendo un CDN externo y no se ha integrado un paquete local.
 - **Revisión de accesibilidad en el contexto real de uso:** pendiente.
 - **Revisión institucional, ética y de privacidad del piloto:** pendiente.
 - **Aprobación pedagógica de retos, criterios y conclusiones:** pendiente.
@@ -92,6 +103,7 @@ La Fase 4 no se declara cerrada ni autoriza el piloto hasta completar las revisi
 
 ## Próximos bloques propuestos
 
-1. Resolver la dependencia externa de Blockly mediante decisión técnica y pruebas de regresión.
-2. Completar revisión manual de red, almacenamiento y limpieza de datos en dispositivo de prueba.
-3. Validar accesibilidad con personas y dispositivos del contexto objetivo, con autorización y sin recopilar datos personales innecesarios.
+1. Obtener la distribución oficial de Blockly 13.5.1 desde el paquete npm o release oficial y evaluar su integración local, conservando licencia y hashes de procedencia.
+2. Si el alojamiento local no resulta viable, evaluar formalmente CDN + SRI + contingencia y documentar el riesgo residual.
+3. Completar revisión manual de red, almacenamiento y limpieza de datos en dispositivo de prueba.
+4. Validar accesibilidad con personas y dispositivos del contexto objetivo, con autorización y sin recopilar datos personales innecesarios.
