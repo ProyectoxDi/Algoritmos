@@ -21,6 +21,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Verificar validadores curriculares y alternativas
+        run: node tests/curricular-validator-evidence.cjs
       - name: Instalar Chromium y Playwright
         run: |
           npm install --no-save playwright axe-core
