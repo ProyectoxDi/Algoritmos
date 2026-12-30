@@ -40,6 +40,12 @@ La prueba de progresión recarga el curso después de dos intentos con resultado
    - El commit candidato `4614f32b8d7cb05067f1133f17579b498863f45f` pasó en ambos eventos: [push #426](https://github.com/ProyectoxDi/Algoritmos/actions/runs/52773690837) y [pull_request #427](https://github.com/ProyectoxDi/Algoritmos/actions/runs/52773697675).
    - En ambos eventos finalizaron correctamente los pasos de privacidad/resiliencia, navegador real, regresión Blockly, accesibilidad/responsive en Chromium/Firefox/WebKit y capturas de auditoría visual.
 
+## Inventario preliminar de seguridad y privacidad
+
+Se añadió [INVENTARIO-SEGURIDAD-PRIVACIDAD-FASE4.md](./INVENTARIO-SEGURIDAD-PRIVACIDAD-FASE4.md), con el alcance de la inspección estática, superficies de almacenamiento local, ausencia de telemetría propia observada y dependencia externa de Blockly servida desde unpkg. Es un inventario preliminar, no una auditoría de penetración ni una certificación.
+
+El hallazgo prioritario es la dependencia externa de Blockly. Antes de un piloto se debe decidir entre alojar la biblioteca localmente o mantener el CDN con hashes SRI y una contingencia probada.
+
 ## Condiciones para un piloto con estudiantes
 
 Antes de cualquier prueba con participantes se requiere:
@@ -76,6 +82,7 @@ El CI acredita los escenarios automatizados en el entorno hospedado y las versio
 ## Estado
 
 - **Técnico automatizado:** aprobado para el commit candidato `4614f32` en push y pull_request.
+- **Actualización documental e inventario:** commit `3041223`, CI de push y pull_request en curso.
 - **Revisión de accesibilidad en el contexto real de uso:** pendiente.
 - **Revisión institucional, ética y de privacidad del piloto:** pendiente.
 - **Aprobación pedagógica de retos, criterios y conclusiones:** pendiente.
@@ -85,6 +92,6 @@ La Fase 4 no se declara cerrada ni autoriza el piloto hasta completar las revisi
 
 ## Próximos bloques propuestos
 
-1. Completar la revisión manual de seguridad/privacidad y documentar el inventario de datos y superficies de almacenamiento.
-2. Validar accesibilidad con personas y dispositivos del contexto objetivo, con autorización y sin recopilar datos personales innecesarios.
-3. Mantener pendientes las decisiones pedagógicas y de gobernanza hasta disponer de evidencia y responsables humanos.
+1. Resolver la dependencia externa de Blockly mediante decisión técnica y pruebas de regresión.
+2. Completar revisión manual de red, almacenamiento y limpieza de datos en dispositivo de prueba.
+3. Validar accesibilidad con personas y dispositivos del contexto objetivo, con autorización y sin recopilar datos personales innecesarios.
