@@ -343,6 +343,15 @@ const path = require("node:path");
     await progressionPage.evaluate(xml => Blockly.Xml.domToWorkspace(Blockly.utils.xml.textToDom(xml), workspace), incorrectXml);
     await progressionPage.getByRole("button", { name: "Ejecutar algoritmo" }).click();
     await progressionPage.waitForFunction(() => document.querySelector("#statusMsg").textContent.includes("no coincide con el reto"), { timeout: 15000 });
+    const feedback = await progressionPage.locator("#learningFeedback").evaluate(el => ({
+      visible: !el.hidden,
+      title: document.querySelector("#learningFeedbackTitle").textContent,
+      message: document.querySelector("#learningFeedbackMessage").textContent,
+      steps: Array.from(document.querySelectorAll("#learningFeedbackSteps li")).map(item => item.textContent)
+    }));
+    if (!feedback.visible || !feedback.title.includes("revisar") || !feedback.message.includes("no coincide") || feedback.steps.length === 0) {
+      throw new Error("La retroalimentación pedagógica no se mostró correctamente: " + JSON.stringify(feedback));
+    }
     savedProgress = await progressionPage.evaluate(() => JSON.parse(localStorage.getItem("neurobot-progress-v1")));
     if (savedProgress.challenges?.["T1-N1"]?.attempts !== 2 ||
         savedProgress.challenges?.["T1-N1"]?.passedAttempts !== 1 ||
