@@ -176,3 +176,8 @@ El workflow incorpora esta regresión inmediatamente después del smoke test. La
 ### Resultado de la décima pasada
 
 La nueva regresión quedó aprobada en CI sobre `da5814a557816624517317ae61c74a7fd228c058`: push `52650981807` y pull request `52650987798`, ambos `completed/success`. Los tres workspaces reales generaron código y ejecutaron en el Worker aislado con las salidas esperadas: lista invertida `[3,2,1]`, acumulador de bucle `8` y condición de sensor `BAJA`. La ejecución también comprobó que los tipos de bloque usados pertenecen al workspace real. Esta cobertura técnica no convierte esos patrones en fixtures curriculares aprobados.
+
+
+## Estado de integración de la auditoría
+
+La matriz visual con estados Blockly y la regresión de programas compuestos quedaron integradas en `main` mediante PR #1, commit `e73e4983ed8dc9358dcf36aed61353af2a4d3322`. CI de push y pull request en la cabeza previa a la fusión aprobaron. El alcance de la auditoría visual es de 42 capturas y cinco estados Blockly; no equivale a revisión individual de todos los retos, validación con estudiantes ni auditoría especializada del SVG interno de Blockly.
