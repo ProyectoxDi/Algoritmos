@@ -717,17 +717,36 @@
     }
 
     let evidenciaAprendizaje = { version: 2, completed: [], challenges: Object.create(null) };
+    let estadoPersistenciaProgreso = 'disponible';
 
     function clavesDeRetos() {
       return TEMAS.flatMap(tema => tema.niveles.map(niv => niv.key));
     }
 
+    function actualizarIndicadorPersistencia() {
+      const label = document.getElementById('learningEvidenceLabel');
+      if (!label) return;
+      const mensajes = {
+        disponible: '',
+        corrupto: ' · datos locales inválidos; se inició un progreso nuevo',
+        'no-disponible': ' · guardado local no disponible; el progreso solo dura esta sesión'
+      };
+      label.textContent = totalIntentosAprendizaje() + ' intentos registrados' + (mensajes[estadoPersistenciaProgreso] || '');
+    }
+
     function cargarProgresoPersistido() {
       let raw = null;
       try {
-        raw = JSON.parse(localStorage.getItem(PROGRESS_STORAGE_KEY) || 'null');
+        const almacenado = localStorage.getItem(PROGRESS_STORAGE_KEY);
+        if (almacenado) {
+          try {
+            raw = JSON.parse(almacenado);
+          } catch (error) {
+            estadoPersistenciaProgreso = 'corrupto';
+          }
+        }
       } catch (error) {
-        raw = null;
+        estadoPersistenciaProgreso = 'no-disponible';
       }
       evidenciaAprendizaje = NeurobotLearningProgress.normalize(raw, clavesDeRetos());
       const guardados = new Set(evidenciaAprendizaje.completed);
@@ -747,9 +766,12 @@
       try {
         evidenciaAprendizaje.completed = Array.from(completados);
         localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(evidenciaAprendizaje));
+        estadoPersistenciaProgreso = 'disponible';
       } catch (error) {
-        // El curso sigue funcionando aunque el navegador bloquee el almacenamiento.
+        // El curso sigue funcionando, pero informa que el progreso no sobrevivirá a la sesión.
+        estadoPersistenciaProgreso = 'no-disponible';
       }
+      actualizarIndicadorPersistencia();
     }
 
     function registrarIntentoAprendizaje(key, outcome) {
@@ -764,8 +786,9 @@
         guardarProgresoPersistido();
         renderLevelPills();
       } catch (error) {
-        // La evaluación del reto no debe fallar si el almacenamiento local no está disponible.
+        // La evaluación del reto no debe fallar si el registro local no está disponible.
       }
+      actualizarIndicadorPersistencia();
     }
 
     function totalIntentosAprendizaje() {
@@ -1593,8 +1616,7 @@
 
       document.getElementById('progressLabel').textContent =
         `${completados.size} / ${TOTAL_NIVELES} completados`;
-      const evidenceLabel = document.getElementById('learningEvidenceLabel');
-      if (evidenceLabel) evidenceLabel.textContent = totalIntentosAprendizaje() + ' intentos registrados';
+      actualizarIndicadorPersistencia();
 
     }
 
