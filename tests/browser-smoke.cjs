@@ -279,6 +279,11 @@ const path = require("node:path");
     const progressionPage = await browser.newPage();
     const progressionErrors = [];
     progressionPage.on("pageerror", error => progressionErrors.push(error.message));
+    progressionPage.on("requestfailed", request => {
+      if (request.url().includes("blockly")) {
+        progressionErrors.push("Solicitud Blockly fallida: " + request.url() + " — " + (request.failure()?.errorText || "sin detalle"));
+      }
+    });
     await progressionPage.addInitScript(() => {
       if (!sessionStorage.getItem("neurobot-progress-test-started")) {
         localStorage.removeItem("neurobot-progress-v1");
@@ -286,7 +291,19 @@ const path = require("node:path");
       }
     });
     await progressionPage.goto("http://127.0.0.1:4173/curso.html", { waitUntil: "networkidle" });
-    await progressionPage.waitForFunction(() => !!document.querySelector(".blocklyMainBackground"));
+    try {
+      await progressionPage.waitForFunction(() => !!document.querySelector(".blocklyMainBackground"), { timeout: 90000 });
+    } catch (error) {
+      const diagnostic = await progressionPage.evaluate(() => ({
+        readyState: document.readyState,
+        blocklyGlobal: typeof window.Blockly,
+        workspaceGlobal: typeof window.workspace,
+        blocklyDiv: !!document.querySelector("#blocklyDiv"),
+        blocklySvg: !!document.querySelector("#blocklyDiv .blocklySvg"),
+        bodyText: document.body.innerText.slice(0, 1200)
+      }));
+      throw new Error("Blockly no se inicializó en la prueba de progresión: " + JSON.stringify({ diagnostic, progressionErrors, cause: error.message }));
+    }
     const initialProgression = await progressionPage.evaluate(() => ({
       title: document.querySelector("#levelTitle").textContent,
       levels: Array.from(document.querySelectorAll("#levelPills button")).map(button => ({
