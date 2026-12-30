@@ -160,3 +160,14 @@ La matriz de estados contiene exactamente 30 archivos (programa, éxito, error, 
 **Alcance:** la revisión manual fue de la matriz de contacto y capturas representativas; la automatización valida los cinco estados y sus aserciones. No se revisaron individualmente todos los retos ni se hizo prueba con estudiantes/dispositivos físicos. La matriz corresponde al Reto 1 y a un programa mínimo.
 
 **Estado:** auditoría visual automatizada aprobada para este alcance. La fase visual no se declara globalmente cerrada hasta completar la cobertura de programas complejos y revisar los puntos UX pendientes. PR #1 continúa en borrador; `main` permanece intacta.
+
+
+## Décima pasada — regresión de programas Blockly compuestos
+
+Se añade `tests/blockly-workspace-regression.cjs`, que construye workspaces con bloques reales del curso, genera JavaScript mediante el generador Blockly y ejecuta el código en `runner.worker.js`. Los tres escenarios cubren:
+
+1. Crear una lista de tres elementos y transformarla con `lists_reverse`; salida esperada `[3,2,1]`.
+2. Inicializar memoria, ejecutar `controls_repeat_ext` y acumular mediante `nb_sumar_var`; salida esperada `8`.
+3. Comparar un sensor con `logic_compare` dentro de `controls_if` y emitir el resultado; salida esperada `BAJA`.
+
+El workflow incorpora esta regresión inmediatamente después del smoke test. La prueba exige estado Worker `completed`, salidas exactas, ausencia de errores de página y tipos Blockly presentes en el workspace. **Estado:** código y CI incorporados; pendiente que Actions ejecute y apruebe la nueva cabeza. No se considera cobertura cerrada hasta revisar ese resultado.
