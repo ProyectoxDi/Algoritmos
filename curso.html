@@ -9,6 +9,7 @@
   <script src="js/workspace-policy.js"></script>
   <script src="js/challenge-block-policy.js"></script>
   <script src="js/learning-progress.js"></script>
+  <script src="js/learning-feedback.js"></script>
   <script>NeurobotTheme.applyInitialTheme();</script>
   <link rel="stylesheet" href="style.css" />
 
@@ -125,6 +126,12 @@
         <div id="blocklyDiv" role="region" aria-label="Espacio de trabajo Blockly"></div>
 
       </div>
+
+      <section id="learningFeedback" class="learning-feedback" aria-live="polite" aria-atomic="true" hidden>
+        <h3 id="learningFeedbackTitle"></h3>
+        <p id="learningFeedbackMessage"></p>
+        <ol id="learningFeedbackSteps"></ol>
+      </section>
 
     </section>
 
@@ -2401,8 +2408,30 @@
     // 7. EJECUCIÓN Y VALIDACIÓN
     // =========================================================================
 
+    function mostrarRetroalimentacionAprendizaje(outcome, detail) {
+      const nivel = TEMAS[temaActual]?.niveles[nivelActual];
+      const feedback = NeurobotLearningFeedback.build(nivel, outcome, detail);
+      const panel = document.getElementById('learningFeedback');
+      document.getElementById('learningFeedbackTitle').textContent = feedback.title;
+      document.getElementById('learningFeedbackMessage').textContent = feedback.message;
+      const steps = document.getElementById('learningFeedbackSteps');
+      steps.replaceChildren();
+      feedback.steps.forEach((step) => {
+        const item = document.createElement('li');
+        item.textContent = step;
+        steps.appendChild(item);
+      });
+      panel.hidden = false;
+    }
+
+    function limpiarRetroalimentacionAprendizaje() {
+      const panel = document.getElementById('learningFeedback');
+      if (panel) panel.hidden = true;
+    }
+
     function ejecutarCodigo() {
       if (TEMAS.length === 0) return;
+      limpiarRetroalimentacionAprendizaje();
       const statusEl = document.getElementById('statusMsg');
       const tiposPermitidos = Array.from(tiposPermitidosDelNivelActual());
       const politicaWorkspace = NeurobotWorkspacePolicy.validateWorkspace(workspace, tiposPermitidos);
@@ -2459,6 +2488,7 @@
           };
           statusEl.className = 'status-box error';
           statusEl.textContent = messages[result.status] || 'No se pudo completar la ejecución.';
+          mostrarRetroalimentacionAprendizaje('execution-error', result.status);
           renderSalidas(); return;
         }
         const salidas = Array.isArray(result.salidas) ? result.salidas : [];
@@ -2477,6 +2507,7 @@
         if (aprobado) {
           ultimoEstado = 'success';
           registrarIntentoAprendizaje(niv.key, 'passed');
+          limpiarRetroalimentacionAprendizaje();
           initTopicSelector();
           renderLevelPills();
           statusEl.className = 'status-box success';
@@ -2493,6 +2524,7 @@
           registrarIntentoAprendizaje(niv.key, 'needs-review');
           ultimoEstado = 'error'; statusEl.className = 'status-box error';
           statusEl.textContent = 'El resultado aún no coincide con el reto. Revisa tus bloques y vuelve a intentarlo.';
+          mostrarRetroalimentacionAprendizaje('needs-review');
         }
         renderSalidas();
       };
@@ -2503,6 +2535,7 @@
         ultimasSalidas = null; ultimaMemoria = null; ultimoEstado = 'error';
         statusEl.className = 'status-box error';
         statusEl.textContent = 'El motor seguro encontró un error inesperado.';
+        mostrarRetroalimentacionAprendizaje('execution-error', 'worker-error');
         renderSalidas();
       };
       worker.postMessage({ type: 'RUN', runId: runId, code: code });
