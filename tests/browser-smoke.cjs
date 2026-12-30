@@ -43,6 +43,7 @@ const path = require("node:path");
       !!document.querySelector(".blocklyMainBackground") &&
       !!window.Blockly &&
       !!window.javascript?.javascriptGenerator,
+      undefined,
       { timeout: 90000 }
     );
     const fallbackLoaded = await fallbackPage.evaluate(() => ({
