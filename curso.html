@@ -693,8 +693,8 @@
     };
 
     
-    // Progresión del estudiante: el almacenamiento local conserva únicamente
-    // evidencias de retos superados. Nunca se utiliza como control de seguridad.
+    // Progreso de aprendizaje local: nunca se utiliza como control de seguridad
+    // y el indicador distingue entre sesión actual y persistencia confirmada.
     const PROGRESS_STORAGE_KEY = 'neurobot-progress-v1';
 
     // Los temas son independientes: el avance en uno no bloquea los demás.
@@ -727,7 +727,7 @@
       const label = document.getElementById('learningEvidenceLabel');
       if (!label) return;
       const mensajes = {
-        disponible: '',
+        disponible: ' · guardado local disponible',
         corrupto: ' · datos locales inválidos; se inició un progreso nuevo',
         'no-disponible': ' · guardado local no disponible; el progreso solo dura esta sesión'
       };
