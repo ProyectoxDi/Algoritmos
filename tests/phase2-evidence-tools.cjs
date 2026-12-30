@@ -1,6 +1,7 @@
 "use strict";
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const vm = require("node:vm");
 
 const read = path => fs.readFileSync(path, "utf8");
 const performancePage = read("tests/worker-performance.html");
@@ -9,6 +10,9 @@ const xmlProtocol = read("docs/PROTOCOLO-INGRESO-XML-AUTENTICOS.md");
 const pedagogicalTemplate = read("docs/PLANTILLA-DECISION-PEDAGOGICA.md");
 const curricularRegister = read("docs/REGISTRO-EVIDENCIA-CURRICULAR.md");
 
+const inlineScript = performancePage.match(/<script>([\\s\\S]*?)<\\/script>/);
+assert.ok(inlineScript, "El banco debe contener su script de medición");
+new vm.Script(inlineScript[1], { filename: "worker-performance.inline.js" });
 assert.match(performancePage, /id="download"[^>]*disabled/, "La descarga JSON debe iniciar deshabilitada");
 assert.match(performancePage, /WORKER_PERFORMANCE_RESULT/, "El banco debe conservar el resultado exportable");
 assert.match(performancePage, /new Blob\(\[JSON\.stringify\(report/, "La descarga debe serializar el reporte JSON");
@@ -20,5 +24,5 @@ assert.match(pedagogicalTemplate, /CI, validadores y resultados del Worker no pu
 assert.match(pedagogicalTemplate, /evidencia positiva, negativa y justificación curricular/, "La obligatoriedad debe requerir evidencia y justificación");
 assert.match(curricularRegister, /pending-human-review/, "El registro debe conservar el estado pendiente de revisión");
 
-console.log("phase2-evidence-tools: 10/10 comprobaciones aprobadas");
+console.log("phase2-evidence-tools: 11/11 comprobaciones aprobadas");
 console.log("Alcance: integridad estática de herramientas y protocolos; no simula descarga de navegador, hardware real ni aprobación pedagógica.");
