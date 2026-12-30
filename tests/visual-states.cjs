@@ -59,8 +59,14 @@ const path = require("node:path");
           return {
             blockTypes: ws.getAllBlocks(false).map(b => b.type),
             connected: send.getInputTargetBlock("VAL") === text,
-            gridPattern: !!document.querySelector("#blocklyDiv .blocklyMainBackground") &&
-              document.querySelector("#blocklyDiv .blocklyMainBackground").getAttribute("fill").includes("url(")
+            gridPattern: (() => {
+              const background = document.querySelector("#blocklyDiv .blocklyMainBackground");
+              const fill = background && (
+                background.getAttribute("fill") ||
+                getComputedStyle(background).fill
+              );
+              return typeof fill === "string" && fill.includes("url(");
+            })()
           };
         });
         if (!built.connected || built.blockTypes.length !== 2 || !built.gridPattern) {
