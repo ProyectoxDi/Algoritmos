@@ -475,7 +475,7 @@ const path = require("node:path");
       const storageState = await storagePage.evaluate(() => ({
         label: document.querySelector("#learningEvidenceLabel").textContent,
         status: document.querySelector("#statusMsg").textContent,
-        stored: localStorage.getItem("neurobot-progress-v1")
+        stored: (() => { try { return localStorage.getItem("neurobot-progress-v1"); } catch (error) { return null; } })()
       }));
       if (storageErrors.length || !storageState.label.includes("1 intentos registrados")) {
         throw new Error("El curso falló al registrar un intento con storage " + storageMode + ": " + JSON.stringify({ storageState, storageErrors }));
