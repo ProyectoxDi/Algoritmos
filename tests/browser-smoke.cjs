@@ -46,7 +46,7 @@ const path = require("node:path");
       { timeout: 90000 }
     );
     const fallbackLoaded = await fallbackPage.evaluate(() => ({
-      workspace: !!window.workspace,
+      workspace: typeof workspace !== "undefined",
       blockly: !!window.Blockly,
       generator: !!window.javascript?.javascriptGenerator
     }));
