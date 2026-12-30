@@ -27,6 +27,8 @@ jobs:
         run: node tests/phase2-evidence-tools.cjs
       - name: Verificar registro de aprendizaje de Fase 3
         run: node tests/learning-progress.cjs
+      - name: Verificar retroalimentación pedagógica de Fase 3
+        run: node tests/learning-feedback.cjs
       - name: Instalar Chromium y Playwright
         run: |
           npm install --no-save playwright axe-core
