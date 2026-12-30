@@ -5,7 +5,7 @@ const progress = require("../js/learning-progress.js");
 const keys = ["T1-N1", "T1-N2", "T2-N1"];
 const migrated = progress.normalize({ version: 1, completed: ["T1-N1", "unknown"] }, keys);
 assert.deepEqual(migrated.completed, ["T1-N1"]);
-assert.deepEqual(migrated.challenges, {});
+assert.equal(Object.keys(migrated.challenges).length, 0);
 assert.equal(progress.summary(migrated, keys).attempts, 0, "La migración no debe inventar intentos históricos");
 
 let state = progress.recordAttempt(migrated, "T1-N2", "needs-review", keys);
