@@ -452,17 +452,22 @@ const path = require("node:path");
         const key = "neurobot-progress-v1";
         const originalGet = Storage.prototype.getItem;
         const originalSet = Storage.prototype.setItem;
+        let corruptPending = mode === "corrupt";
         Storage.prototype.getItem = function (name) {
           if (this === window.localStorage && name === key) {
             if (mode === "blocked") throw new DOMException("Storage blocked", "SecurityError");
-            if (mode === "corrupt") return "{not-valid-json";
+            if (corruptPending) return "{not-valid-json";
           }
           return originalGet.call(this, name);
         };
         Storage.prototype.setItem = function (name, value) {
-          if (this === window.localStorage && name === key && mode !== "corrupt") {
-            const errorName = mode === "quota" ? "QuotaExceededError" : "SecurityError";
-            throw new DOMException("Storage write rejected", errorName);
+          if (this === window.localStorage && name === key) {
+            if (mode === "quota" || mode === "blocked") {
+              const errorName = mode === "quota" ? "QuotaExceededError" : "SecurityError";
+              throw new DOMException("Storage write rejected", errorName);
+            }
+            // Simular un almacenamiento que acepta la recuperación del JSON corrupto.
+            corruptPending = false;
           }
           return originalSet.call(this, name, value);
         };
