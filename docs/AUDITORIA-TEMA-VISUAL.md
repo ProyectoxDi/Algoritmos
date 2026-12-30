@@ -171,3 +171,8 @@ Se añade `tests/blockly-workspace-regression.cjs`, que construye workspaces con
 3. Comparar un sensor con `logic_compare` dentro de `controls_if` y emitir el resultado; salida esperada `BAJA`.
 
 El workflow incorpora esta regresión inmediatamente después del smoke test. La prueba exige estado Worker `completed`, salidas exactas, ausencia de errores de página y tipos Blockly presentes en el workspace. **Estado:** código y CI incorporados; pendiente que Actions ejecute y apruebe la nueva cabeza. No se considera cobertura cerrada hasta revisar ese resultado.
+
+
+### Resultado de la décima pasada
+
+La nueva regresión quedó aprobada en CI sobre `da5814a557816624517317ae61c74a7fd228c058`: push `52650981807` y pull request `52650987798`, ambos `completed/success`. Los tres workspaces reales generaron código y ejecutaron en el Worker aislado con las salidas esperadas: lista invertida `[3,2,1]`, acumulador de bucle `8` y condición de sensor `BAJA`. La ejecución también comprobó que los tipos de bloque usados pertenecen al workspace real. Esta cobertura técnica no convierte esos patrones en fixtures curriculares aprobados.
