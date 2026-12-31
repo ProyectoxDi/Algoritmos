@@ -21,6 +21,78 @@ const path = require("node:path");
     });
 
     browser = await chromium.launch({ headless: true });
+
+    // Comprobar que el curso sobrevive si falla el CDN primario de Blockly.
+    const fallbackPage = await browser.newPage();
+    const fallbackErrors = [];
+    const fallbackRequests = [];
+    const fallbackResponses = [];
+    fallbackPage.on("pageerror", error => fallbackErrors.push(error.message));
+    fallbackPage.on("console", message => {
+      if (message.type() === "error") fallbackErrors.push("console: " + message.text());
+    });
+    fallbackPage.on("requestfailed", request => {
+      if (request.url().includes("blockly@13.5.1/")) {
+        fallbackRequests.push({ url: request.url(), outcome: "failed", error: request.failure()?.errorText || "unknown" });
+      }
+    });
+    fallbackPage.on("request", request => {
+      if (request.url().includes("blockly@13.5.1/")) {
+        fallbackRequests.push({ url: request.url(), outcome: "requested" });
+      }
+    });
+    fallbackPage.on("response", response => {
+      if (response.url().includes("blockly@13.5.1/")) {
+        fallbackResponses.push({ url: response.url(), status: response.status() });
+      }
+    });
+    await fallbackPage.route("https://unpkg.com/blockly@13.5.1/**", route => route.abort());
+    await fallbackPage.goto("http://127.0.0.1:4173/curso.html", { waitUntil: "networkidle" });
+    try {
+      await fallbackPage.waitForFunction(() =>
+        !!document.querySelector(".blocklyMainBackground") &&
+        !!window.Blockly &&
+        !!window.javascript?.javascriptGenerator,
+        undefined,
+        { timeout: 90000 }
+      );
+    } catch (error) {
+      const diagnostic = await fallbackPage.evaluate(() => ({
+        readyState: document.readyState,
+        scripts: Array.from(document.scripts)
+          .filter(script => script.src.includes("blockly@13.5.1/"))
+          .map(script => ({ src: script.src, loaded: script.dataset.loaded || null })),
+        blocklyGlobal: typeof window.Blockly,
+        javascriptGlobal: typeof window.javascript,
+        generator: !!window.javascript?.javascriptGenerator,
+        workspaceGlobal: typeof window.workspace,
+        blocklyDiv: !!document.querySelector("#blocklyDiv"),
+        blocklySvg: !!document.querySelector("#blocklyDiv .blocklySvg"),
+        mainBackground: !!document.querySelector(".blocklyMainBackground"),
+        resourceEntries: performance.getEntriesByType("resource")
+          .filter(entry => entry.name.includes("blockly@13.5.1/"))
+          .map(entry => ({ name: entry.name, duration: Math.round(entry.duration), transferSize: entry.transferSize }))
+      }));
+      throw new Error("El fallback CDN no inicializó Blockly: " + JSON.stringify({
+        diagnostic, fallbackRequests, fallbackResponses, fallbackErrors, cause: error.message
+      }));
+    }
+    const fallbackLoaded = await fallbackPage.evaluate(() => ({
+      workspace: typeof workspace !== "undefined",
+      blockly: !!window.Blockly,
+      generator: !!window.javascript?.javascriptGenerator
+    }));
+    const fallbackJsdelivrRequests = fallbackRequests.filter(url => url.includes("cdn.jsdelivr.net"));
+    if (fallbackErrors.length || fallbackRequests.filter(url => url.includes("unpkg.com")).length !== 4 ||
+        fallbackJsdelivrRequests.length !== 4 || !fallbackLoaded.workspace ||
+        !fallbackLoaded.blockly || !fallbackLoaded.generator) {
+      throw new Error("El fallback CDN de Blockly no completó la carga: " + JSON.stringify({
+        fallbackLoaded, fallbackRequests, fallbackErrors
+      }));
+    }
+    console.log("Fallback CDN Blockly: 4 recursos alternativos cargados y workspace inicializado.");
+    await fallbackPage.close();
+
     const page = await browser.newPage();
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
@@ -383,6 +455,14 @@ const path = require("node:path");
         restoredProgression.topicOptions.some(option => option.disabled)) {
       throw new Error("La restauración o la independencia de temas no es correcta: " + JSON.stringify(restoredProgression));
     }
+    const evidenceAfterReload = await progressionPage.evaluate(() =>
+      JSON.parse(localStorage.getItem("neurobot-progress-v1"))
+    );
+    if (evidenceAfterReload.challenges?.["T1-N1"]?.attempts !== 2 ||
+        evidenceAfterReload.challenges?.["T1-N1"]?.passedAttempts !== 1 ||
+        evidenceAfterReload.challenges?.["T1-N1"]?.lastOutcome !== "needs-review") {
+      throw new Error("Recargar el curso no debe duplicar ni alterar intentos existentes: " + JSON.stringify(evidenceAfterReload));
+    }
     await progressionPage.evaluate(() => {
       const xml = '<xml xmlns="https://developers.google.com/blockly/xml"><block type="math_number" x="20" y="20"><field name="NUM">7</field></block></xml>';
       Blockly.Xml.domToWorkspace(Blockly.utils.xml.textToDom(xml), workspace);
@@ -434,6 +514,69 @@ const path = require("node:path");
     }
     console.log("Acceso independiente al Tema 6, inicio en Reto 1 y regreso al catálogo: aprobados.");
     await independentTopicPage.close();
+
+    // Persistencia real: almacenamiento bloqueado, cuota excedida y JSON corrupto.
+    for (const storageMode of ["blocked", "quota", "corrupt"]) {
+      const storagePage = await browser.newPage();
+      const storageErrors = [];
+      storagePage.on("pageerror", error => storageErrors.push(error.message));
+      await storagePage.addInitScript(mode => {
+        const key = "neurobot-progress-v1";
+        const originalGet = Storage.prototype.getItem;
+        const originalSet = Storage.prototype.setItem;
+        let corruptPending = mode === "corrupt";
+        Storage.prototype.getItem = function (name) {
+          if (this === window.localStorage && name === key) {
+            if (mode === "blocked") throw new DOMException("Storage blocked", "SecurityError");
+            if (corruptPending) return "{not-valid-json";
+          }
+          return originalGet.call(this, name);
+        };
+        Storage.prototype.setItem = function (name, value) {
+          if (this === window.localStorage && name === key) {
+            if (mode === "quota" || mode === "blocked") {
+              const errorName = mode === "quota" ? "QuotaExceededError" : "SecurityError";
+              throw new DOMException("Storage write rejected", errorName);
+            }
+            // Simular un almacenamiento que acepta la recuperación del JSON corrupto.
+            corruptPending = false;
+          }
+          return originalSet.call(this, name, value);
+        };
+      }, storageMode);
+      await storagePage.goto("http://127.0.0.1:4173/curso.html", { waitUntil: "networkidle" });
+      await storagePage.waitForSelector("#blocklyDiv .blocklySvg", { timeout: 90000 });
+      if (storageMode === "corrupt") {
+        const corruptNotice = await storagePage.locator("#learningEvidenceLabel").textContent();
+        if (!corruptNotice.includes("datos locales inválidos")) {
+          throw new Error("El JSON corrupto no se comunicó al iniciar: " + corruptNotice);
+        }
+      }
+      await storagePage.evaluate(xml => {
+        Blockly.Xml.domToWorkspace(Blockly.utils.xml.textToDom(xml), workspace);
+      }, challengeXml);
+      await storagePage.getByRole("button", { name: "Ejecutar algoritmo" }).click();
+      await storagePage.waitForFunction(() => document.querySelector("#statusMsg").textContent.includes("Nivel 1 completado"), { timeout: 15000 });
+      const storageState = await storagePage.evaluate(() => ({
+        label: document.querySelector("#learningEvidenceLabel").textContent,
+        status: document.querySelector("#statusMsg").textContent,
+        stored: (() => { try { return localStorage.getItem("neurobot-progress-v1"); } catch (error) { return null; } })()
+      }));
+      if (storageErrors.length || !storageState.label.includes("1 intentos registrados")) {
+        throw new Error("El curso falló al registrar un intento con storage " + storageMode + ": " + JSON.stringify({ storageState, storageErrors }));
+      }
+      if (storageMode === "corrupt") {
+        const recovered = JSON.parse(storageState.stored);
+        if (recovered.challenges?.["T1-N1"]?.attempts !== 1 ||
+            !storageState.label.includes("guardado local disponible")) {
+          throw new Error("No se recuperó el almacenamiento corrupto tras un guardado válido: " + JSON.stringify(storageState));
+        }
+      } else if (!storageState.label.includes("solo dura esta sesión") || storageState.stored !== null) {
+        throw new Error("El fallo de persistencia no se informó correctamente (" + storageMode + "): " + JSON.stringify(storageState));
+      }
+      console.log("Persistencia " + storageMode + ": el reto se ejecuta sin error y el estado de guardado es explícito.");
+      await storagePage.close();
+    }
 
 
   } finally {
