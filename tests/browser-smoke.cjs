@@ -26,26 +26,57 @@ const path = require("node:path");
     const fallbackPage = await browser.newPage();
     const fallbackErrors = [];
     const fallbackRequests = [];
+    const fallbackResponses = [];
     fallbackPage.on("pageerror", error => fallbackErrors.push(error.message));
+    fallbackPage.on("console", message => {
+      if (message.type() === "error") fallbackErrors.push("console: " + message.text());
+    });
     fallbackPage.on("requestfailed", request => {
-      if (request.url().includes("unpkg.com/blockly@13.5.1/")) {
-        fallbackRequests.push(request.url());
+      if (request.url().includes("blockly@13.5.1/")) {
+        fallbackRequests.push({ url: request.url(), outcome: "failed", error: request.failure()?.errorText || "unknown" });
       }
     });
     fallbackPage.on("request", request => {
-      if (request.url().includes("cdn.jsdelivr.net/npm/blockly@13.5.1/")) {
-        fallbackRequests.push(request.url());
+      if (request.url().includes("blockly@13.5.1/")) {
+        fallbackRequests.push({ url: request.url(), outcome: "requested" });
+      }
+    });
+    fallbackPage.on("response", response => {
+      if (response.url().includes("blockly@13.5.1/")) {
+        fallbackResponses.push({ url: response.url(), status: response.status() });
       }
     });
     await fallbackPage.route("https://unpkg.com/blockly@13.5.1/**", route => route.abort());
     await fallbackPage.goto("http://127.0.0.1:4173/curso.html", { waitUntil: "networkidle" });
-    await fallbackPage.waitForFunction(() =>
-      !!document.querySelector(".blocklyMainBackground") &&
-      !!window.Blockly &&
-      !!window.javascript?.javascriptGenerator,
-      undefined,
-      { timeout: 90000 }
-    );
+    try {
+      await fallbackPage.waitForFunction(() =>
+        !!document.querySelector(".blocklyMainBackground") &&
+        !!window.Blockly &&
+        !!window.javascript?.javascriptGenerator,
+        undefined,
+        { timeout: 90000 }
+      );
+    } catch (error) {
+      const diagnostic = await fallbackPage.evaluate(() => ({
+        readyState: document.readyState,
+        scripts: Array.from(document.scripts)
+          .filter(script => script.src.includes("blockly@13.5.1/"))
+          .map(script => ({ src: script.src, loaded: script.dataset.loaded || null })),
+        blocklyGlobal: typeof window.Blockly,
+        javascriptGlobal: typeof window.javascript,
+        generator: !!window.javascript?.javascriptGenerator,
+        workspaceGlobal: typeof window.workspace,
+        blocklyDiv: !!document.querySelector("#blocklyDiv"),
+        blocklySvg: !!document.querySelector("#blocklyDiv .blocklySvg"),
+        mainBackground: !!document.querySelector(".blocklyMainBackground"),
+        resourceEntries: performance.getEntriesByType("resource")
+          .filter(entry => entry.name.includes("blockly@13.5.1/"))
+          .map(entry => ({ name: entry.name, duration: Math.round(entry.duration), transferSize: entry.transferSize }))
+      }));
+      throw new Error("El fallback CDN no inicializó Blockly: " + JSON.stringify({
+        diagnostic, fallbackRequests, fallbackResponses, fallbackErrors, cause: error.message
+      }));
+    }
     const fallbackLoaded = await fallbackPage.evaluate(() => ({
       workspace: typeof workspace !== "undefined",
       blockly: !!window.Blockly,
